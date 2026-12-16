@@ -1,136 +1,67 @@
 export const jsonData = {
-  aboutMe: "Software engineer with 4 years of experience in Java, Spring Boot, and Angular. Skilled in optimizing\n" +
-    "high-load systems, AWS cloud, and resolving customer issues. Experienced in on-call support and mentoring junior developers.\n" +
-    "Focused on building scalable applications and improving system performance.",
+  aboutMe: "I build enterprise software with Java, Spring Boot, microservices and relational databases, " +
+    "and I work across the whole lifecycle: requirements, system design, development, testing, deployment and production support. " +
+    "What I care about most is that the result is maintainable, secure and fast.",
+
   socials: [
-    {
-      platform: 'linkedin',
-      label: 'bodrulamin',
-      value: 'https://linkedin.com/in/bodrulamin',
-      link: 'https://linkedin.com/in/bodrulamin',
-      icon: 'fa-brands fa-linkedin-in',
-      severity: 'info',
-      text: true
-    },
-    {
-      platform: 'email',
-      label: 'bodrulaminiu@gmail.com',
-      value: 'bodrulaminiu@gmail.com',
-      link: 'mailto:bodrulaminiu@gmail.com',
-      icon: 'fa fa-envelope',
-      severity: 'danger',
-      text: true
-    },
-    {
-      platform: 'github',
-      label: 'bodrulamin',
-      value: 'https://github.com/bodrulamin',
-      link: 'https://github.com/bodrulamin',
-      icon: 'fa-brands fa-github',
-      severity: 'secondary',
-      text: true
-    },
-    {
-      platform: 'phone',
-      label: '+8801725717136',
-      value: '+8801725717136',
-      link: 'tel:+8801725717136',
-      icon: 'fa fa-phone',
-      severity: 'success',
-      text: true
-    }
+    {platform: 'linkedin', label: 'linkedin.com/in/bodrulamin', link: 'https://linkedin.com/in/bodrulamin'},
+    {platform: 'github', label: 'github.com/bodrulamin', link: 'https://github.com/bodrulamin'},
+    {platform: 'phone', label: '+8801725717136', link: 'tel:+8801725717136'},
   ],
-  skill: [
-    "Java, Javascript, Typescript, Spring Boot, Hibernate, Angular, AngularJS, PostgreSQL, Oracle, Firestore"
+
+  expertise: [
+    {title: 'Core banking and financial systems', text: 'Backend services and business logic for Islamic banking workflows, plus parsing, validation and transformation of SWIFT financial messages.'},
+    {title: 'Microservices and REST APIs', text: 'Designing and building scalable services with Spring Boot, Spring MVC, JPA and Hibernate, and modularizing existing applications.'},
+    {title: 'Databases and performance', text: 'Relational schema design and complex SQL tuning on Oracle and PostgreSQL to make data access faster.'},
+    {title: 'Application security', text: 'Authentication and role-based authorization with Spring Security and JWT, built into enterprise workflows.'},
+    {title: 'Production support and delivery', text: 'Debugging, log analysis and root-cause work on live systems. Docker environments and CI/CD release workflows.'},
+    {title: 'Products from idea to launch', text: 'Architecture, database, backend and frontend for my own products, from education platforms to organization management.'},
   ],
+
+  projects: [
+    {title: 'AbabilNG', subtitle: 'Islamic core banking platform', description: 'A large-scale Java banking platform built on microservices. I develop backend services, REST APIs and database components, and work on security, performance and production issues.', tech: 'Java, Spring Boot, Microservices, Oracle', link: 'https://mislbd.com/ababil/'},
+    {title: 'SWIFT Middleware Integration', subtitle: 'Financial messaging', description: 'Integration components that move financial messages securely between middleware and core banking systems. I built the parsing, validation and transformation logic and optimized its throughput.', tech: 'Java, Spring Boot, SWIFT messaging', link: ''},
+    {title: 'EduCSP', subtitle: 'Campus solution platform', description: 'An education management platform for schools, madrasas and coaching institutions. I worked across product architecture, backend, database design and application workflows.', tech: 'Product architecture, Backend, Database design', link: 'https://educsp.com'},
+    {title: 'Shongothon', subtitle: 'Organization management', description: 'A multi-tenant web and mobile app for organizations with branches and committees: member directories, role-based access and messaging.', tech: 'Quarkus, PostgreSQL, Flutter', link: 'https://shongothon.com'},
+    {title: 'Shikkhon', subtitle: 'Educational Android app', description: 'An educational app with more than 10,000 downloads and a 4.9-star rating on Google Play.', tech: 'Mobile', link: 'https://play.google.com/store/apps/details?id=bodrulamin.shikkhon'},
+  ],
+
   experience: [
     {
       designation: 'Software Engineer',
       company: 'Millennium Information Solution Ltd.',
-      date: 'Sep 2024 – Present',
-      description: 'Working as a developer in an agile team, contributing to Ababil-NG, one of the top 3 Islamic Core Banking Solutions in Bangladesh.\n' +
-        'Responsibilities include designing, coding, and delivering new modules, adding new features, optimizing performance, and fixing bugs.\n' +
-        'Managing the Swift-Middleware project.\n' +
-        'Reviewing code from junior developers and mentoring them on best practices.',
-      image: null,
-      color: '#007BFF',
-      icon: 'pi pi-briefcase'
-    },
-    {
-      designation: 'Assistant Software Engineer',
-      company: 'Millennium Information Solution Ltd.',
-      date: 'May 2022 – Aug 2024',
-      description: 'Contributed to multiple microservice projects using Java Spring Boot, adding new features and improving performance.\n' +
-        'Developed 4 new libraries for Ababil-NG using Angular, JavaScript, and Typescript while optimizing existing libraries.',
-      image: null,
-      color: '#28A745',
-      icon: 'pi pi-code'
-    },
-    {
-      designation: 'Junior Software Engineer',
-      company: 'Al-Khwarizmi Software Lab',
-      date: 'Dec 2020 – Apr 2022',
-      description: 'Developed REST API-based web applications using Spring Boot.\n' +
-        'Built the Shikkhon Android application, a mobile library app. 20k downloads in playstore',
-      image: null,
-      color: '#17A2B8',
-      icon: 'pi pi-mobile'
+      date: 'May 2022 – Present',
+      points: [
+        'Develop and maintain AbabilNG, a large-scale Java-based Islamic core banking platform.',
+        'Design microservices and REST APIs with Java, Spring Boot, Spring MVC, JPA and Hibernate.',
+        'Design relational database structures and optimize complex SQL queries.',
+        'Implement authentication and role-based authorization with Spring Security and JWT.',
+        'Resolve production issues through log analysis, root-cause investigation and performance tuning.',
+        'Review code and give technical guidance to junior developers.',
+      ],
     },
   ],
 
-  portfolioProjects: [
-    {
-      title: 'CBXAM',
-      subtitle: 'Web Application',
-      description: 'Developed a comprehensive exam management software for both descriptive and MCQ-based exams, with features for\n' +
-        'examiner assessment and detailed evaluation.',
-      image: '/cbxam.png',
-      link: 'https://cbxam.com'
-    },
-    {
-      title: 'Shikkhon',
-      subtitle: 'Mobile App',
-      description: 'A mobile library with 32k downloads on the Google Play Store.',
-      image: 'https://play-lh.googleusercontent.com/lflNnYhYvsx-1KpjH6sOKGbN_jsUDgIj5aHdmGRC8bdJLazJwKpmYJ1ZJ4AsuosmNQ=w240-h480-rw',
-      link: 'https://play.google.com/store/apps/details?id=bodrulamin.shikkhon'
-    },
-    {
-      title: 'Shongothon',
-      subtitle: 'Web & Mobile App',
-      description: 'Organization management app.',
-      image: '/shongothon.png',
-      link: 'https://s.alkhwarizmilab.com'
-    },
-    {
-      title: 'Citizen Issue Solver',
-      subtitle: 'Web & Mobile App',
-      description: 'Instance Communication between emergency Service provider and Citizen made easy.',
-      image: 'https://bodrulamin.github.io/Citizen-Issue-Solver/assets/img/hero-img.png',
-      link: 'https://bodrulamin.github.io/Citizen-Issue-Solver/index.html'
-    }
-
+  skills: [
+    {group: 'Languages', items: 'Java, SQL, TypeScript, JavaScript'},
+    {group: 'Backend', items: 'Spring Boot, Spring MVC, Spring Data, JPA, Hibernate, REST APIs'},
+    {group: 'Architecture', items: 'Microservices, Clean Architecture, Enterprise application design'},
+    {group: 'Security', items: 'Spring Security, JWT, Role-based access control'},
+    {group: 'Databases', items: 'Oracle, PostgreSQL, MySQL'},
+    {group: 'Frontend', items: 'Angular, AngularJS, PrimeNG'},
+    {group: 'Cloud and DevOps', items: 'AWS (EC2, S3), Docker, CI/CD, Git, Linux'},
   ],
 
-  cirtification: [
-    {
-      "title": "Java",
-      "timeline": "Aug 2002 - present",
-      "institutionName": "HackerRank",
-      "keyPoints": [
-        "lorem ipsum dolor",
-        "lorem ipsum dolor"
-      ]
-    }
-  ],
   education: [
-    {
-      "title": "IsDB-BISEW IT Scholarship",
-      "timeline": "Aug 2002 - present",
-      "institutionName": "Millinnium Information Solution Ltd.",
-      "keyPoints": [
-        "lorem ipsum dolor",
-        "lorem ipsum dolor"
-      ]
-    }
-  ]
-}
+    {title: 'IsDB-BISEW IT Scholarship', text: 'Enterprise Systems Analysis & Design (JEE), 940 hours. A fully funded, competitive program.', link: 'https://www.isdb-bisew.org'},
+    {title: 'Islamic University, Kushtia', text: 'BSc and MSc', link: ''},
+  ],
+
+  certificates: [
+    {title: 'Java', by: 'HackerRank', link: 'https://www.hackerrank.com/certificates/79666e56a9e4'},
+    {title: 'SQL', by: 'HackerRank', link: 'https://www.hackerrank.com/certificates/eec31e67f4f7'},
+    {title: 'JavaScript', by: 'HackerRank', link: 'https://www.hackerrank.com/certificates/efdaa7d2b54e'},
+    {title: 'Angular', by: 'HackerRank', link: ''},
+    {title: 'Spring Data', by: 'LinkedIn Learning', link: 'https://www.linkedin.com/learning/certificates/fb9988867f08b1715eec2afb7407c8dea871be6f98630e7049251617c119853a'},
+  ],
+};

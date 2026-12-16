@@ -32,22 +32,9 @@
               }
             ],
             "styles": [
-              "src/styles.scss",
-              {
-                "input": "src/theme-dark.css",
-                "bundleName": "theme-dark",
-                "inject": false
-              },
-              {
-                "input": "src/theme-light.css",
-                "bundleName": "theme-light",
-                "inject": false
-              },
-              "node_modules/@fortawesome/fontawesome-free/css/all.css"
+              "src/styles.scss"
             ],
-            "scripts": [
-              "node_modules/@fortawesome/fontawesome-free/js/all.js"
-            ]
+            "scripts": []
           },
           "configurations": {
             "production": {

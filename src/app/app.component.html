@@ -1,183 +1,167 @@
-<p-toolbar>
-  <!-- Start Group -->
-  <div class="p-toolbar-group-start flex flex-grow-1">
-    <p-button (onClick)="nameClick()" [text]="true" icon="pi pi-web" label="Bodrul Amin"></p-button>
-  </div>
-  <!-- End Group for Desktop -->
-  <div class="p-toolbar-group-end hidden md:flex flex-wrap flex-grow-0">
-    <p-button [text]="true" (onClick)="scrollToSection('aboutMe')"
-      severity="secondary" label="About"></p-button>
-    <p-button [text]="true" (onClick)="scrollToSection('skill')"
-      severity="secondary" label="Skills"></p-button>
-    <p-button [text]="true" (onClick)="scrollToSection('experience')"
-      severity="secondary" label="Experience"></p-button>
-    <p-button [text]="true" (onClick)="scrollToSection('portfolio')"
-      severity="secondary" label="Portfolio"></p-button>
-    <p-button [text]="true" (onClick)="scrollToSection('contactMe')"
-      severity="secondary" label="Contact Me"></p-button>
-    <p-button [text]="true" severity="secondary" [icon]="isDarkMode ? 'pi pi-sun' : 'pi pi-moon'" [label]="isDarkMode ? 'Light Mode' : 'Dark Mode'"
-      (click)="toggleDarkMode()"></p-button>
-  </div>
-
-  <!-- Hamburger Menu for Mobile -->
-  <div class="p-toolbar-group-end flex flex-grow-0 md:hidden ">
-    <p-button icon="pi pi-bars" (click)="menu.toggle($event)" styleClass="p-button-rounded"></p-button>
-  </div>
-
-  <!-- Menu for Mobile -->
-  <p-menu #menu [popup]="true" [model]="menuItems"></p-menu>
-</p-toolbar>
-<div class="w-full mt-5">
-  <div class="flex flex-column align-items-center gap-2 justify-content-center">
-    <!-- Profile Picture -->
-    <div class="w-7rem h-7rem border-circle overflow-hidden shadow-8">
-      <img src="/photo.jpeg" class="w-full h-full object-cover" alt="Bodrul Amin Photo">
-    </div>
-
-    <!-- Name and Title -->
-    <div class="text-center font-bold mt-4 text-600 text-3xl">Bodrul Amin</div>
-    <div class="text-center text-400 text-1xl">Software Engineer</div>
-    <!-- Social Media Contacts -->
-    <div class="sm:col-10 md:col-8 lg:col-8 flex flex-wrap justify-content-center align-items-center gap-2 pt-2">
-      <p-button
-        @rotate
-        *ngFor="let social of jsonData.socials; let i = index"
-        [text]="social.text"
-        [label]="social.label"
-        [icon]="social.icon"
-        severity="{{social.severity}}"
-        (click)="onSocialClicked(social.link)" class=""
-      ></p-button>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" (click)="go($event, 'home')">Bodrul Amin</a>
+    <nav id="site-nav" [class.open]="menuOpen" aria-label="Main">
+      @for (n of nav; track n.id) {
+        <a [href]="'#' + n.id" (click)="go($event, n.id)">{{ n.label }}</a>
+      }
+    </nav>
+    <div class="top-actions">
+      <button class="quiet" type="button" (click)="toggleTheme()">
+        {{ theme === 'dark' ? 'Light' : 'Dark' }}<span class="sr"> theme</span>
+      </button>
+      <button class="quiet menu-btn" type="button" aria-controls="site-nav"
+              [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen">
+        {{ menuOpen ? 'Close' : 'Menu' }}
+      </button>
     </div>
   </div>
+</header>
 
-</div>
-<div class="flex justify-content-center line-height-3">
-  <div class="col-12 lg:col-8 md:col-10">
-    <div class="flex flex-column gap-3">
-      <p-card id="aboutMe" #aboutMe header="About Me" pAnimateOnScroll [enterClass]='enterClass' class="animation-duration-1000 animation-ease-out">
-        <div>{{ jsonData.aboutMe }}</div>
-      </p-card>
+<main id="home">
+  <section class="wrap hero">
+    <div class="hero-text">
+      <h1>Bodrul Amin</h1>
+      <p class="lede">I build core banking systems at work, and web and mobile products of my own.</p>
+      <p class="sub">Software engineer in Bangladesh, 4+ years with Java, Spring Boot and Angular.</p>
+      <div class="actions">
+        <a class="btn" href="#work" (click)="go($event, 'work')">See my work</a>
+        <a class="btn ghost" href="#contact" (click)="go($event, 'contact')">Get in touch</a>
+      </div>
+    </div>
+    <div class="khatam">
+      <svg class="lines" viewBox="-60 -60 120 120" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width=".35">
+          <rect x="-41" y="-41" width="82" height="82" />
+          <rect x="-41" y="-41" width="82" height="82" transform="rotate(45)" />
+          <circle r="58" />
+        </g>
+      </svg>
+      <img src="/photo.jpeg" alt="Bodrul Amin">
+    </div>
+  </section>
 
-      <!-- Skills Section -->
-      <p-card id="skill" #skill header="Skills"  pAnimateOnScroll [enterClass]='enterClass' class="animation-duration-1000 animation-ease-out">
-        <div class="flex flex-wrap justify-content-center">
-          <span *ngFor="let skill of jsonData?.skill">
-            <p-tag styleClass="m-1" [severity]="getSeverity(s)" *ngFor="let s of skill.split(',')"
-                   value="{{ s }}" />
-          </span>
-
-
+  <section class="wrap section" id="expertise">
+    <h2>What I'm good at</h2>
+    <p class="about">{{ data.aboutMe }}</p>
+    <div class="expertise">
+      @for (e of data.expertise; track e.title) {
+        <div>
+          <h3>{{ e.title }}</h3>
+          <p>{{ e.text }}</p>
         </div>
-
-      </p-card>
-
-      <!-- Portfolio Section -->
-      <p-card id="experience" #experience header="Experience" pAnimateOnScroll [enterClass]='enterClass' class="animation-duration-1000 animation-ease-out">
-
-        <p-timeline [value]="jsonData.experience">
-          <ng-template pTemplate="marker" let-event>
-            <span
-              class="flex my-4 w-2rem h-2rem align-items-center justify-content-center text-white border-circle z-1 shadow-1"
-              [style]="{ 'background-color': event.color }">
-              <i [class]="event.icon"></i>
-            </span>
-          </ng-template>
-          <ng-template pTemplate="content" let-event>
-            <p-card styleClass="shadow-none border-none" [header]="event.designation" [subheader]="event.company">
-              <small class="p-text-secondary">{{ event.date }}</small>
-              <ul style="margin-left:-20px">
-                <li style="padding-top:5px;padding-bottom:5px" *ngFor="let line of event.description.split('\n')">{{
-                  line }}</li>
-              </ul>
-            </p-card>
-
-
-          </ng-template>
-          <ng-template let-event>
-
-          </ng-template>
-
-        </p-timeline>
-
-
-      </p-card>
-      <p-card id="portfolio" #portfolio header="Portfolio" pAnimateOnScroll [enterClass]='enterClass' class="animation-duration-1000 animation-ease-out">
-        <p-carousel [value]="jsonData.portfolioProjects" [numVisible]="3" [numScroll]="1" [circular]="true"
-          [autoplayInterval]="3000" [responsiveOptions]="portfolioResponsiveOptions"
-          styleClass="custom-carousel h-full pb-3">
-          <ng-template pTemplate="item" let-project>
-            <div class="carousel-item p-2 h-full">
-              <p-card [header]="project.title"  [subheader]="project.subtitle" [style]="{ width: '330px',  }">
-                <ng-template pTemplate="header">
-                  <div class="h-12rem w-full">
-                    <img *ngIf="project.image" alt="Card" class="w-full h-full" src="{{project.image}}" />
-                  </div>
-                </ng-template>
-                <p class="h-8rem">
-                {{ project.description }}
-              </p>
-                <ng-template pTemplate="footer">
-                  <div class="flex gap-3 mt-1">
-                    <p-button (onClick)="window.open(project.link)" label="View Project" severity="secondary" class="w-full" styleClass="w-full" />
-                  </div>
-                </ng-template>
-              </p-card>
-
-            </div>
-          </ng-template>
-        </p-carousel>
-      </p-card>
-      <p-card id="contactMe" #contactMe header="Contact Me"  pAnimateOnScroll [enterClass]='enterClass' class="animation-duration-1000 animation-ease-out">
-        <form (ngSubmit)="onSubmit(contactForm)" #contactForm="ngForm" class="p-fluid">
-          <div class="grid formgrid">
-            <!-- Name -->
-            <div class="field col-12 md:col-6">
-              <label for="name">Name</label>
-              <input id="name" type="text" pInputText placeholder="Your Name" required [(ngModel)]="contactData.name"
-                name="name" #name="ngModel" class="p-inputtext">
-              <small *ngIf="name.invalid && name.touched" class="p-error">Name is required</small>
-            </div>
-
-            <!-- Email -->
-            <div class="field col-12 md:col-6">
-              <label for="email">Email</label>
-              <input id="email" type="email" pInputText placeholder="Your Email" required
-                [(ngModel)]="contactData.email" name="email" #email="ngModel" class="p-inputtext">
-              <small *ngIf="email.invalid && email.touched" class="p-error">Valid email is required</small>
-            </div>
-
-            <!-- Subject -->
-            <div class="field col-12">
-              <label for="subject">Subject</label>
-              <input id="subject" type="text" pInputText placeholder="Subject" required
-                [(ngModel)]="contactData.subject" name="subject" #subject="ngModel" class="p-inputtext">
-              <small *ngIf="subject.invalid && subject.touched" class="p-error">Subject is required</small>
-            </div>
-
-            <!-- Message -->
-            <div class="field col-12">
-              <label for="message">Message</label>
-              <textarea id="message" rows="5" pInputTextarea placeholder="Your Message" required
-                [(ngModel)]="contactData.message" name="message" #message="ngModel" class="p-inputtextarea">
-        </textarea>
-              <small *ngIf="message.invalid && message.touched" class="p-error">Message is required</small>
-            </div>
-
-            <!-- Submit Button -->
-            <div class="col-12 text-center">
-              <p-button label="Send Message" icon="pi pi-send" type="submit" [disabled]="contactForm.invalid"
-                class="p-button-rounded p-button-primary">
-              </p-button>
-            </div>
-          </div>
-        </form>
-      </p-card>
-
+      }
     </div>
-  </div>
-</div>
-<div class="flex justify-content-center m-2 pb-5">
-  <img src="https://komarev.com/ghpvc/?username=bodrulamin&label=Visitor%20Count&color=0e75b6&style=flat" alt="bodrulamin" />
+  </section>
 
-</div>
+  <section class="wrap section" id="work">
+    <h2>Selected work</h2>
+    <ul class="projects">
+      @for (p of data.projects; track p.title) {
+        <li>
+          <div>
+            <h3>{{ p.title }}</h3>
+            <p class="kind">{{ p.subtitle }}</p>
+          </div>
+          <div>
+            <p>{{ p.description }}</p>
+            <p class="tech">{{ p.tech }}</p>
+            @if (p.link) {
+              <a [href]="p.link" target="_blank" rel="noopener">Visit {{ p.title }}</a>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="wrap section" id="experience">
+    <h2>Experience</h2>
+    <ol class="jobs">
+      @for (job of data.experience; track job.date) {
+        <li>
+          <p class="when">{{ job.date }}</p>
+          <div>
+            <h3>{{ job.designation }}</h3>
+            <p class="company">{{ job.company }}</p>
+            <ul>
+              @for (line of job.points; track line) {
+                <li>{{ line }}</li>
+              }
+            </ul>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="wrap section" id="skills">
+    <h2>Technical skills</h2>
+    <dl class="skills">
+      @for (s of data.skills; track s.group) {
+        <div>
+          <dt>{{ s.group }}</dt>
+          <dd>{{ s.items }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <section class="wrap section" id="education">
+    <h2>Education and certificates</h2>
+    <div class="edu">
+      <div class="schools">
+        @for (e of data.education; track e.title) {
+          <div>
+            <h3>@if (e.link) {<a [href]="e.link" target="_blank" rel="noopener">{{ e.title }}</a>} @else {{{ e.title }}}</h3>
+            <p>{{ e.text }}</p>
+          </div>
+        }
+      </div>
+      <ul class="certs">
+        @for (c of data.certificates; track c.title) {
+          <li>
+            <span>{{ c.title }}, {{ c.by }}</span>
+            @if (c.link) { <a [href]="c.link" target="_blank" rel="noopener" [attr.aria-label]="'View ' + c.title + ' certificate'">View</a> }
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Have something to build?</h2>
+        <p>Write to me about a job, a project or software for your organization.</p>
+        <a class="mail" [href]="'mailto:' + email">{{ email }}</a>
+        <button class="quiet copy" type="button" (click)="copyEmail()">{{ copied ? 'Copied' : 'Copy email' }}</button>
+        <ul class="socials">
+          @for (s of socials; track s.platform) {
+            <li>
+              <span>{{ platformName(s.platform) }}</span>
+              <a [href]="s.link" target="_blank" rel="noopener">{{ s.label }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+      <form #f="ngForm" (ngSubmit)="send(f)" novalidate>
+        <label>Your name
+          <input name="name" [(ngModel)]="contact.name" required #name="ngModel" autocomplete="name">
+          @if (name.invalid && name.touched) { <small>Enter your name.</small> }
+        </label>
+        <label>Subject
+          <input name="subject" [(ngModel)]="contact.subject" required #subject="ngModel">
+          @if (subject.invalid && subject.touched) { <small>Enter a subject.</small> }
+        </label>
+        <label>Message
+          <textarea name="message" rows="5" [(ngModel)]="contact.message" required #message="ngModel"></textarea>
+          @if (message.invalid && message.touched) { <small>Write a message.</small> }
+        </label>
+        <button class="btn" type="submit">Open in email app</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">Bodrul Amin, Bangladesh</footer>
