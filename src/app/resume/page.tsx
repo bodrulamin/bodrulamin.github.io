@@ -56,8 +56,8 @@ export default function ResumePage() {
       </div>
 
       <article className="resume-sheet mx-auto max-w-[210mm] bg-raised px-5 py-7 text-[0.9rem] leading-[1.5] text-body sm:border sm:border-line sm:px-[13mm] sm:py-[12mm] sm:shadow-[0_1px_2px_rgba(14,27,51,0.06),0_12px_32px_-12px_rgba(14,27,51,0.14)]">
-        {/* Header: name and title on the left, contact on the right. */}
-        <header className="grid gap-4 border-b-2 border-ink pb-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-8">
+        {/* Header: name and title, then contact details in even columns underneath. */}
+        <header className="border-b-2 border-ink pb-4">
           <div>
             <h1 className="font-serif text-[2.35rem] font-medium leading-none tracking-[-0.015em] text-ink">{resume.name}</h1>
             <p className="mt-2 text-[1rem] text-ink">
@@ -65,8 +65,11 @@ export default function ResumePage() {
               <span className="text-muted">. {resume.focus}</span>
             </p>
           </div>
-          {/* Two left-aligned columns, so the icons line up; the block sits at the right edge. */}
-          <ul className="grid gap-x-6 gap-y-1 text-[0.8rem] sm:grid-cols-[auto_auto] sm:justify-self-end">
+          {/*
+            Equal columns that wrap with the width: three on a wide screen and
+            on paper, two on a tablet, one on a phone. Icons line up in each.
+          */}
+          <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-x-6 gap-y-1 text-[0.82rem]">
             {contacts.map((x) => (
               <li key={x.label}>
                 {x.href ? (
