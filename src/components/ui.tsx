@@ -78,7 +78,7 @@ export function SectionTitle({ id, children, aside }: { id?: string; children: R
  */
 export function ProjectGrid({ projects, className = "" }: { projects: readonly CaseStudy[]; className?: string }) {
   return (
-    <ul className={`grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 ${className}`}>
+    <ul className={`grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 ${className}`}>
       {projects.map((cs, i) => (
         <li key={cs.slug}>
           <Link href={`/work/${cs.slug}/`} className="group block">

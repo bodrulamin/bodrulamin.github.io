@@ -5,7 +5,7 @@ import { PageHeader, ProjectGrid, SectionTitle } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Case studies: EduCSP, Shongothon and Revolop Commerce, plus core banking work on AbabilNG.",
+  description: "Case studies: EduCSP, Shongothon, Revolop Commerce and HomeoChamber, plus core banking work on AbabilNG.",
   alternates: { canonical: "/work/" },
 };
 

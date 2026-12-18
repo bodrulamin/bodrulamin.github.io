@@ -71,6 +71,16 @@ const play = (file: string, alt: string, caption: string): Screen => ({
   height: 1920,
 });
 
+/** HomeoChamber's public landing-page screenshots (demo doctor, made-up patients). */
+const hc = (file: string, alt: string, caption: string): Screen => ({
+  src: `/work/homeochamber/${file}.webp`,
+  alt,
+  caption,
+  frame: "phone",
+  width: 720,
+  height: 1440,
+});
+
 export const caseStudies: readonly CaseStudy[] = [
   {
     slug: "educsp",
@@ -392,6 +402,103 @@ export const caseStudies: readonly CaseStudy[] = [
       width: 1200,
       height: 564,
     },
+    ],
+  },
+  {
+    slug: "homeochamber",
+    name: "HomeoChamber",
+    kind: "Practice management SaaS for doctors",
+    summary:
+      "Patients, consultations, prescriptions and follow-up reminders for individual homeopathic doctors, in Bangla and English.",
+    // From the commit history: the repository starts on 1 December 2026, every commit Bodrul's.
+    period: "December 2026 to present",
+    role: "Sole developer: architecture, Quarkus API, Next.js web app and deployment",
+    links: [{ label: "homeo.revolop.com", href: "https://homeo.revolop.com" }],
+    stack: ["Java 25", "Quarkus", "Hibernate Panache", "PostgreSQL", "Flyway", "Next.js", "TypeScript", "TanStack Query", "Docker", "GitLab CI"],
+    cover: hc("dash", "Today screen in Bangla, with a box to start the next patient's prescription", "Today. Demo doctor with made-up patients."),
+    overview:
+      "HomeoChamber is a self-service SaaS for a homeopathic doctor's chamber: patient records, consultations, a prescription builder, print designs for the doctor's own pad, and follow-up reminders by SMS and voice call. A doctor signs up, gets a 14-day trial and subscribes online. It is record-keeping software: the doctor makes every clinical decision.",
+    problem:
+      "Every doctor is a separate customer whose patient records must never be visible to another doctor. A prescription, once issued, has to stay exactly as it was handed to the patient. And a doctor must be able to sign up, pay and top up a reminder balance without anyone setting the account up by hand, with money credited exactly once.",
+    solution:
+      "One PostgreSQL database holds every doctor's data, and isolation is enforced in three independent layers: Hibernate, the database's own row-level security, and composite foreign keys. Issued prescriptions are stored as hashed versions that database triggers refuse to change. Payments go through Revolop Billing, and a balance changes only through an append-only ledger.",
+    architecture: {
+      diagram: `  Next.js web app          homeo.revolop.com
+  (Bangla and English)     Traefik: /api to the API, the rest to the web app
+          │  JWT
+          ▼
+  Quarkus API              Java 25, revolop-core: auth, RBAC, storage, SMS
+                           tenant taken from the verified token only
+                           Hibernate @TenantId filter          (layer 1)
+          │  tenant set on the database connection
+          ▼
+  PostgreSQL               one database, tenant_id on every clinical table
+                           FORCE row-level security            (layer 2)
+                           foreign keys on (tenant_id, id)     (layer 3)
+                           triggers keep issued prescriptions unchanged
+          ▲
+  Revolop Billing          SSLCommerz checkout, signed webhooks
+                           subscriptions and reminder top-ups`,
+      notes: [
+        "The tenant is resolved on the server from the verified token, never from anything the browser sends. With no tenant set, the database returns no rows.",
+        "Schema changes are Flyway migrations, including the repertory data, which a Java migration loads from compressed files.",
+        "Sign-in, roles and permissions, storage and SMS come from the shared Revolop Core library, which knows nothing about tenants.",
+        "Pushing a protected deploy branch builds the API and the web app in GitLab CI and deploys both with Docker Compose.",
+      ],
+    },
+    challenges: [
+      {
+        title: "Isolation that does not depend on remembering a filter",
+        body: "Every clinical table carries tenant_id. Hibernate adds the tenant filter to queries, the application's database role is subject to forced row-level security, and composite foreign keys stop a row from pointing at another tenant's row. Tests check isolation through the API and with raw SQL.",
+      },
+      {
+        title: "A prescription that cannot change once issued",
+        body: "A draft autosaves with conflict detection. Finalizing writes a version with a SHA-256 hash of its content. Amending or voiding needs a reason, and database triggers block updates and deletes on issued versions, even from raw SQL.",
+      },
+      {
+        title: "Money credited exactly once",
+        body: "Top-ups are paid on Revolop Billing's SSLCommerz page. The balance is credited when Billing confirms, by signed webhook, on the browser's return (the status is read from Billing, not from the URL) or by a periodic check, but only once per order and only for the amount ordered.",
+      },
+      {
+        title: "Reminder calls that stay cheap",
+        body: "Each patient's SMS is personal. The voice call plays one general message per doctor, generated by text-to-speech once per wording and reused for every call, so the cost does not grow with each patient. Unanswered calls are refunded.",
+      },
+    ],
+    decisions: [
+      {
+        decision: "A shared database with row-level security, not a database per tenant",
+        why: "Each tenant is one doctor, with a small amount of data. One database is easier to manage and back up than one per doctor.",
+        tradeoff: "Isolation depends on the tenant being set correctly on every connection, which is why it is enforced in three layers and tested at the SQL level. EduCSP made the opposite choice for larger, separate institutions.",
+      },
+      {
+        decision: "An expired subscription becomes read-only",
+        why: "A doctor's patient records must stay reachable whatever happens to the payment.",
+        tradeoff: "Every request that changes data checks the subscription state and is refused with 402 when it has ended.",
+      },
+      {
+        decision: "Record-keeping, not clinical advice",
+        why: "The doctor makes every clinical decision. The one aid is a repertory panel that lists remedies for the complaints, which the doctor reads and chooses from.",
+        tradeoff: "Features stop short of suggesting a diagnosis, potency or dose.",
+      },
+    ],
+    outcomes: [
+      "Live at homeo.revolop.com since December 2026, in Bangla and English. Early stage: no doctors use it yet",
+      "185 automated API tests, including tenant isolation at the API and raw SQL level, prescriptions, billing and reminders",
+      "A searchable repertory (Repertorium Publicum, 74,662 rubrics) and Boericke's materia medica, loaded by database migrations",
+    ],
+    screens: [
+      hc("history", "A patient's history grouped by visit, with the prescription from each", "Patient history"),
+      hc("dose", "A medicine line with dose shortcuts drawn from how this doctor wrote it before", "Prescription builder"),
+      hc("ranked", "Repertory results: remedies ranked by rubrics covered and score", "Repertory"),
+      hc("fu-dialog", "Follow-up reminder dialog with the SMS, the call message and the estimated cost", "Follow-up reminders"),
+      {
+        src: "/work/homeochamber/paper.webp",
+        alt: "A printed prescription on the doctor's letterhead, in Bangla",
+        caption: "Printed prescription",
+        frame: "tablet",
+        width: 720,
+        height: 1018,
+      },
     ],
   },
 ];

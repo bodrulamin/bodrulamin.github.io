@@ -26,7 +26,7 @@ const journey = [
   },
   {
     when: "Now",
-    text: "Alongside banking work, designing and building SaaS products: EduCSP, Shongothon and Revolop Commerce.",
+    text: "Alongside banking work, designing and building SaaS products: EduCSP, Shongothon, Revolop Commerce and HomeoChamber.",
   },
 ];
 
