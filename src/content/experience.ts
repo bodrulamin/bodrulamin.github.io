@@ -22,7 +22,7 @@ export const experience: readonly Role[] = [
     company: "Millennium Information Solution Ltd.",
     companyUrl: "https://mislbd.com",
     position: "Software Engineer",
-    location: "Kawran Bazar, Dhaka",
+    location: "Mirpur-2, Dhaka",
     start: "May 2022",
     end: null,
     summary:
