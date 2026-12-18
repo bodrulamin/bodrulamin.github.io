@@ -17,11 +17,11 @@ export const profile = {
   headlineAlt: "Building reliable software systems and scalable SaaS products.",
 
   intro:
-    "I'm a software engineer working mostly in Java and Spring Boot. I work on AbabilNG, an Islamic core banking platform, at Millennium Information Solution. I also founded Revolop Technologies, where we build and run our own SaaS products, including EduCSP for schools and Shongothon for organisations that run through branches.",
+    "I'm a software engineer working mostly in Java and Spring Boot. I work on AbabilNG, an Islamic core banking platform, at Millennium Information Solution. Outside it I design and build SaaS products: EduCSP for schools, Shongothon for organisations that run through branches, and Revolop Commerce for online shops.",
 
   /** Short line used in metadata and social previews. */
   description:
-    "Bodrul Amin is a software engineer in Bangladesh building backend systems in Java and Spring Boot: core banking at Millennium Information Solution, and SaaS products as founder of Revolop Technologies.",
+    "Bodrul Amin is a software engineer in Bangladesh building backend systems in Java and Spring Boot: core banking at Millennium Information Solution, and multi-tenant SaaS products such as EduCSP and Shongothon.",
 
   focus: ["Java", "Spring Boot", "Quarkus", "PostgreSQL", "Multi-tenant SaaS"],
 

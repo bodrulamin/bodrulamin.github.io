@@ -19,26 +19,6 @@ export type Role = {
  */
 export const experience: readonly Role[] = [
   {
-    company: "Revolop Technologies",
-    companyUrl: "https://www.revolop.com",
-    position: "Founder & CEO",
-    location: "Dhaka, Bangladesh",
-    start: todo("Month and year Revolop started, e.g. 'Mar 2024'"),
-    end: null,
-    summary:
-      "A software company that builds its own SaaS products and custom software for clients.",
-    responsibilities: [
-      "Lead product and engineering for EduCSP, Shongothon, Revolop Commerce and Revolop Ebook",
-      "Maintain Revolop Core, the shared Java and TypeScript library behind the products: authentication, role-based access, storage, configuration and a dynamic form engine",
-      "Deliver client projects, from proposal to launch and support",
-    ],
-    outcomes: [
-      "Client work live in production, including techsoukdhaka.com, bazarnibo.com and rofsansir.com",
-      todo("Verified figures you're happy to publish: number of institutions on EduCSP, organisations on Shongothon, team size"),
-    ],
-    stack: ["Java", "Quarkus", "PostgreSQL", "Next.js", "TypeScript", "Flutter", "Docker", "GitLab CI"],
-  },
-  {
     company: "Millennium Information Solution Ltd.",
     companyUrl: "https://mislbd.com",
     position: "Software Engineer",

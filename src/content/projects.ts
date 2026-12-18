@@ -79,7 +79,7 @@ export const caseStudies: readonly CaseStudy[] = [
     summary:
       "Admissions, attendance, fees, exams, guardian SMS and payroll in one system for schools, madrasas and coaching centres.",
     period: todo("When EduCSP started, and if it's still in active development, e.g. '2025 to present'"),
-    role: todo("Your role on EduCSP, e.g. 'Founder. Designed the architecture and built the backend.'"),
+    role: todo("Your role on EduCSP, e.g. 'Designed the architecture and built the backend.'"),
     links: [{ label: "educsp.com", href: "https://educsp.com" }],
     stack: ["Java", "Quarkus", "Hibernate", "PostgreSQL", "Next.js", "TypeScript", "Revolop Core"],
     cover: educspShot(
@@ -175,7 +175,7 @@ export const caseStudies: readonly CaseStudy[] = [
     summary:
       "Branches, committees and members for organisations that run through a national network, on Android and the web.",
     period: todo("When Shongothon started, e.g. '2024 to present'"),
-    role: todo("Your role on Shongothon, e.g. 'Founder. Built the Quarkus backend and the Flutter app.'"),
+    role: todo("Your role on Shongothon, e.g. 'Built the Quarkus backend and the Flutter app.'"),
     links: [
       { label: "shongothon.com", href: "https://shongothon.com" },
       { label: "Web app", href: "https://app.shongothon.com" },
@@ -270,90 +270,125 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
   },
   {
-    slug: "revolop",
-    name: "Revolop Technologies",
-    kind: "Software company",
+    slug: "revolop-commerce",
+    name: "Revolop Commerce",
+    kind: "E-commerce platform",
     summary:
-      "A software company in Dhaka that builds its own SaaS products and custom software for clients, on a shared core library.",
-    period: todo("Founding month and year, e.g. 'Since 2024'"),
-    role: "Founder & CEO",
-    links: [{ label: "revolop.com", href: "https://www.revolop.com" }],
-    stack: ["Java", "Quarkus", "PostgreSQL", "Next.js", "TypeScript", "Flutter", "Docker", "GitLab CI", "Caddy"],
+      "A storefront, merchant console and API for running an online shop, with payments, courier delivery and stock control built in.",
+    period: todo("When you started building Revolop Commerce, e.g. '2025 to present'"),
+    role: todo("Your role on Revolop Commerce, e.g. 'Designed the architecture and built the Quarkus API.'"),
+    links: [{ label: "techsoukdhaka.com", href: "https://techsoukdhaka.com" }],
+    stack: ["Java 25", "Quarkus", "Hibernate Panache", "PostgreSQL", "Next.js", "TypeScript", "TanStack Query", "Docker", "GitLab CI"],
     cover: {
       src: "/work/revolop/merchant-dashboard-light.webp",
-      alt: "Revolop Commerce merchant dashboard",
-      caption: "Revolop Commerce merchant dashboard, demo store.",
+      alt: "Merchant dashboard with sales, profit, inventory value and orders by status",
+      caption: "Merchant dashboard. Demo store with made-up data.",
       frame: "desktop",
       width: 1200,
       height: 564,
     },
     overview:
-      "Revolop builds and runs four products of its own: Revolop Commerce for stores and marketplaces, EduCSP for educational institutions, Shongothon for branch-based organisations, and Revolop Ebook for publishers. Alongside them it builds custom software for clients, from online stores to offline kiosk apps.",
+      "Revolop Commerce runs an online shop end to end: a customer storefront, a merchant console for the catalogue, orders, stock, coupons and reports, and one REST API behind both. Payments go through SSLCommerz or cash on delivery, and orders are handed to the Steadfast courier. TechSouk Dhaka runs its store on it.",
     problem:
-      "A small company that builds several products and client systems cannot afford to solve sign-in, roles, file storage, settings and forms again for every one of them. Each repeat is more code to secure and more bugs to fix in several places.",
+      "A retailer moving online needs more than a product page. Products come in variants with their own price and stock, orders have to reserve stock without overselling, payment and courier companies each have their own APIs, and staff need different permissions. Most shops are one seller with one warehouse, but the system should not have to be rebuilt the day one becomes a marketplace.",
     solution:
-      "The common platform is built once as Revolop Core, published as a Java library (com.revolop:revolop-core) and a TypeScript package (@revolop/core). It provides authentication, role-based access control, object storage, system configuration, feature flags, branding and a dynamic form engine. Products build their own domain on top of it.",
+      "One Quarkus API serves both the storefront and the merchant console. Stock is tracked per product variant and per warehouse, with on-hand, reserved and available counts. Payment providers and couriers plug in behind common interfaces. Sign-in, roles and permissions, file storage, system settings, feature flags and the dynamic form engine come from a shared core library, so the product code is only commerce.",
     architecture: {
-      diagram: `                 Revolop Core
-   com.revolop:revolop-core      @revolop/core
-   (Java, Quarkus)               (TypeScript, Next.js)
-   auth, roles, storage, config, feature flags, forms
-            │                          │
-     ┌──────┴────────┐          ┌──────┴────────┐
-     │  EduCSP       │          │  Commerce     │
-     │  API + admin  │          │  API + admin  │
-     └───────────────┘          │  + storefront │
-                                └───────────────┘
-   Delivery: GitLab CI → Docker → Caddy / Traefik`,
+      diagram: `  Storefront (Next.js)        Merchant console (Next.js)
+  customers shop, pay,         catalogue, orders, stock,
+  track orders                 coupons, reports, users
+            │   JWT                    │   JWT
+            └────────────┬─────────────┘
+                         ▼
+              Quarkus REST API (Java 25)
+     catalogue · cart · orders · inventory · reports
+     payments: SSLCommerz, cash on delivery
+     delivery: Steadfast courier
+     shared core: auth, roles, storage, settings, forms
+                         │
+                         ▼
+              PostgreSQL, one per deployment
+  Delivery: push to a deploy branch → GitLab CI → Docker`,
       notes: [
-        "Revolop Commerce runs on Quarkus with Java 25 and PostgreSQL, with a Next.js merchant console and storefront, SSLCommerz payments and Steadfast courier integration.",
-        "Products pin a released version of Revolop Core, so a change to the core reaches a product only when that product upgrades.",
+        "Entities use Panache active record. REST resources stay thin: business rules live in services, and the API speaks in request and response DTOs, never entities.",
+        "Every record has an internal numeric id and a public UUID. Only the UUID leaves the API, so ids in URLs cannot be counted or guessed.",
+        "Each client runs its own stack with its own database, with separate test and production tiers. Deploying is pushing to that tier's branch.",
       ],
     },
     challenges: [
       {
-        title: "Keeping the core generic",
-        body: "The core is used by products with different needs; EduCSP is multi-tenant by database, Commerce is not. Anything product-shaped, tenancy included, stays out of the core so that it never forces one product's decisions onto another.",
+        title: "Stock that follows the order",
+        body: "Stock is held per variant and per warehouse as on-hand, reserved and damaged, and what can be sold is on-hand minus the other two. Confirming an order reserves its units, cancelling releases them, and shipping takes them off both on-hand and reserved. Every change is written as a stock movement with its before and after values, so any count can be traced back to the orders that changed it.",
       },
       {
-        title: "Showing work without exposing clients",
-        body: "Every screenshot published by the company comes from a demo tenant with made-up data, and a client who has not agreed to be named is never named, logo or branded screen included.",
+        title: "Products with different attributes",
+        body: "A phone has storage and colour, a fire alarm panel has loop capacity. Variants carry dynamic attributes, with predefined attributes where they exist and free-form values as a fallback, so a new kind of product needs no schema change.",
+      },
+      {
+        title: "Moving to a shared core without breaking a live store",
+        body: "Roles, permissions, settings and storage were moved out of the product into the shared core library while a store was live on it. Two migration bugs only appeared when the API booted against a database that already held the old role rows. An empty test database would never have shown them.",
       },
     ],
     decisions: [
       {
-        decision: "Invest in a shared core before a third product",
-        why: "Fixes and features in sign-in, permissions and forms reach every product, and a new product starts with them already working.",
-        tradeoff: "Time spent on the core is time not spent on features, and its API has to stay stable for its users.",
+        decision: "One seller and one warehouse by default",
+        why: "Most shops have exactly one of each. Asking them to choose from a dropdown with one option is a question they can't answer, and suggests a setup they don't have. Both are created automatically, and the choice stays hidden.",
+        tradeoff: "Marketplace mode is a deliberate setting, not something that appears by itself, and every new screen that touches vendors or warehouses has to follow the same rule.",
       },
       {
-        decision: "Static sites and containers on owned infrastructure",
-        why: "Predictable costs and full control over deployment for a small team.",
-        tradeoff: "Operations, backups and upgrades are the team's own responsibility.",
+        decision: "Permission checks, not role checks, in the API",
+        why: "Endpoints ask for a permission such as managing orders, not for a role name. A merchant can create a role for a packer or an accountant without a code change.",
+        tradeoff: "Permissions have to be seeded and kept in step with the code, and a missing grant shows up as a 403 rather than a compile error.",
+      },
+      {
+        decision: "Inventory reacts to order events instead of being called by the order code",
+        why: "Orders publish events such as confirmed, cancelled and shipped. Inventory listens and updates stock after the order is saved, so the order code knows nothing about warehouses.",
+        tradeoff: "Stock is updated in its own transaction after the order commits. If a reservation fails, the order is already confirmed, and the failure has to be noticed and handled separately.",
+      },
+      {
+        decision: "A database per client instead of one shared database",
+        why: "Each store's data, backups and upgrades are independent, and one client's load or mistake cannot reach another.",
+        tradeoff: "More databases to run and migrate as the number of clients grows.",
       },
     ],
     outcomes: [
-      "Products in production: educsp.com and shongothon.com",
-      "Client systems in production, including techsoukdhaka.com (a store on Revolop Commerce), bazarnibo.com (grocery delivery on web and mobile) and rofsansir.com",
-      todo("Facts you're happy to publish: team size, number of clients, year founded"),
+      "Live in production at techsoukdhaka.com, with a separate test environment for every change",
+      "Catalogue, variants, cart, orders, inventory, payments, shipping, reports, roles and feature flags are in production",
+      todo("Figures you're happy to publish, e.g. number of stores or orders processed"),
     ],
     screens: [
       {
-        src: "/work/revolop/orders-light.webp",
-        alt: "Revolop Commerce orders list with status and totals",
-        caption: "Commerce: orders",
-        frame: "desktop",
-        width: 1200,
-        height: 564,
-      },
+      src: "/work/revolop/storefront-home-light.webp",
+      alt: "Storefront home page as a customer sees it",
+      caption: "Storefront home",
+      frame: "desktop",
+      width: 1200,
+      height: 564,
+    },
       {
-        src: "/work/revolop/inventory-light.webp",
-        alt: "Revolop Commerce stock levels across products",
-        caption: "Commerce: inventory",
-        frame: "desktop",
-        width: 1200,
-        height: 564,
-      },
+      src: "/work/revolop/product-page-light.webp",
+      alt: "Product page with variant choice, price, discount and delivery timeline",
+      caption: "Product page with variants",
+      frame: "desktop",
+      width: 1200,
+      height: 564,
+    },
+      {
+      src: "/work/revolop/orders-light.webp",
+      alt: "Orders list with status and totals",
+      caption: "Orders",
+      frame: "desktop",
+      width: 1200,
+      height: 564,
+    },
+      {
+      src: "/work/revolop/inventory-light.webp",
+      alt: "Stock levels across products",
+      caption: "Inventory",
+      frame: "desktop",
+      width: 1200,
+      height: 564,
+    },
     ],
   },
 ];

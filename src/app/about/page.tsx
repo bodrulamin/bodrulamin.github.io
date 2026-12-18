@@ -26,14 +26,14 @@ const journey = [
   },
   {
     when: "Now",
-    text: "Founded Revolop Technologies to build SaaS products of our own: EduCSP, Shongothon, Revolop Commerce and Revolop Ebook.",
+    text: "Alongside banking work, designing and building SaaS products: EduCSP, Shongothon and Revolop Commerce.",
   },
 ];
 
 const principles = [
   {
     title: "Keep shared code ignorant of product decisions",
-    body: "Revolop Core handles sign-in, permissions, storage and forms for several products. Tenancy and other product-specific choices stay out of it, so one product's decisions never become another's constraints.",
+    body: "A shared core library handles sign-in, permissions, storage and forms for several products. Tenancy and other product-specific choices stay out of it, so one product's decisions never become another's constraints.",
   },
   {
     title: "Make the risky operation boring",
@@ -77,7 +77,7 @@ export default function AboutPage() {
             work on authorization with Spring Security and JWT, and help investigate production issues when they happen.
           </p>
           <p>
-            Outside it, I founded Revolop Technologies. That is where I learned the other half of the job: deciding what to build,
+            Outside it, I design and build SaaS products. That is where I learned the other half of the job: deciding what to build,
             designing for many customers at once, and running the systems afterwards. EduCSP and Shongothon are both multi-tenant
             products, and they made opposite tenancy choices for good reasons. The{" "}
             <Link href="/work/">case studies</Link> explain both.

@@ -7,7 +7,7 @@ import { period } from "@/lib/dates";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description: "Career timeline: Revolop Technologies and Millennium Information Solution.",
+  description: "Career timeline at Millennium Information Solution, with education and certificates.",
   alternates: { canonical: "/experience/" },
 };
 
@@ -16,7 +16,7 @@ export default function ExperiencePage() {
     <div className="shell">
       <PageHeader
         title="Experience"
-        lede="Six years of building software: core banking at work, SaaS products and client systems at my own company."
+        lede="Over four years building backend systems in Java, on core banking at Millennium Information Solution, with SaaS products designed and built alongside."
       />
 
       <ol className="mt-4">

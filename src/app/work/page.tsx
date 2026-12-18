@@ -6,7 +6,7 @@ import { PageHeader, SectionTitle, Shot } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Case studies: EduCSP, Shongothon and Revolop Technologies, plus core banking work on AbabilNG.",
+  description: "Case studies: EduCSP, Shongothon and Revolop Commerce, plus core banking work on AbabilNG.",
   alternates: { canonical: "/work/" },
 };
 

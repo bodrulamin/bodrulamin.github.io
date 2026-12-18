@@ -17,7 +17,7 @@ export const expertise = [
   {
     group: "Frameworks",
     items: ["Spring Boot", "Spring MVC", "Spring Security", "Spring Data JPA", "Hibernate", "Quarkus", "Angular", "Next.js", "Flutter"],
-    evidence: "Spring at Millennium, Quarkus and Next.js at Revolop",
+    evidence: "Spring at Millennium, Quarkus and Next.js in EduCSP and Revolop Commerce",
   },
   {
     group: "Databases",
@@ -32,6 +32,6 @@ export const expertise = [
   {
     group: "Infrastructure and delivery",
     items: ["Docker", "GitLab CI", "Linux servers", "Caddy and Traefik", "Cloudflare", "AWS EC2 and S3"],
-    evidence: "Revolop and Shongothon deployments",
+    evidence: "Revolop Commerce, EduCSP and Shongothon deployments",
   },
 ] as const;
