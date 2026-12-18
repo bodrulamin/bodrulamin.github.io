@@ -79,7 +79,8 @@ export const caseStudies: readonly CaseStudy[] = [
     summary:
       "Admissions, attendance, fees, exams, guardian SMS and payroll in one system for schools, madrasas and coaching centres.",
     period: todo("When EduCSP started, and if it's still in active development, e.g. '2025 to present'"),
-    role: todo("Your role on EduCSP, e.g. 'Designed the architecture and built the backend.'"),
+    // From the commit history: every commit in the EduCSP repositories and Revolop Core is Bodrul's.
+    role: "Sole developer: architecture, Quarkus API, Next.js admin app and the shared Revolop Core library",
     links: [{ label: "educsp.com", href: "https://educsp.com" }],
     stack: ["Java", "Quarkus", "Hibernate", "PostgreSQL", "Next.js", "TypeScript", "Revolop Core"],
     cover: educspShot(
@@ -175,7 +176,8 @@ export const caseStudies: readonly CaseStudy[] = [
     summary:
       "Branches, committees and members for organisations that run through a national network, on Android and the web.",
     period: todo("When Shongothon started, e.g. '2024 to present'"),
-    role: todo("Your role on Shongothon, e.g. 'Built the Quarkus backend and the Flutter app.'"),
+    // From the commit history: 503 of 505 commits are Bodrul's; another developer made two.
+    role: "Main developer: architecture, Quarkus backend and Flutter app. Another developer made a few small contributions",
     links: [
       { label: "shongothon.com", href: "https://shongothon.com" },
       { label: "Web app", href: "https://app.shongothon.com" },
@@ -275,8 +277,9 @@ export const caseStudies: readonly CaseStudy[] = [
     kind: "E-commerce platform",
     summary:
       "A storefront, merchant console and API for running an online shop, with payments, courier delivery and stock control built in.",
-    period: todo("When you started building Revolop Commerce, e.g. '2025 to present'"),
-    role: todo("Your role on Revolop Commerce, e.g. 'Designed the architecture and built the Quarkus API.'"),
+    // From the commit history: the repositories start in June 2026, all commits Bodrul's.
+    period: "2026 to present",
+    role: "Sole developer: architecture, Quarkus API, merchant console and storefront",
     links: [{ label: "techsoukdhaka.com", href: "https://techsoukdhaka.com" }],
     stack: ["Java 25", "Quarkus", "Hibernate Panache", "PostgreSQL", "Next.js", "TypeScript", "TanStack Query", "Docker", "GitLab CI"],
     cover: {

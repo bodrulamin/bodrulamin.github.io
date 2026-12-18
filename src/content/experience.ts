@@ -26,20 +26,33 @@ export const experience: readonly Role[] = [
     start: "May 2022",
     end: null,
     summary:
-      "Work on AbabilNG, a large-scale Java-based Islamic core banking platform, and the middleware that connects it to SWIFT.",
+      "Backend engineer on AbabilNG, a large-scale Java platform for Islamic core banking, and on the middleware that connects it to the SWIFT network.",
     responsibilities: [
-      "Design and build microservices and REST APIs with Java, Spring Boot, Spring MVC, JPA and Hibernate",
-      "Implement business logic, validation, authorization and data access for banking workflows",
+      "Build and maintain microservices and REST APIs for core banking modules in Java, Spring Boot, Spring MVC, JPA and Hibernate",
+      "Turn banking rules into business logic, with validation, authorization and data access for each workflow",
+      "Integrate with SWIFT: validate, parse and transform financial messages between the middleware and the core banking system",
       "Design relational schemas and optimise complex SQL on Oracle and PostgreSQL",
-      "Implement authentication and role-based authorization with Spring Security and JWT",
-      "Build SWIFT message validation, parsing and transformation between middleware and core banking",
-      "Production support: debugging, log analysis, root-cause investigation and performance tuning",
-      "Code reviews and technical guidance for junior developers",
+      "Secure APIs with Spring Security, JWT and role-based access control",
+      "Resolve production issues through log analysis, root-cause investigation and performance tuning",
+      "Keep the codebase maintainable through code reviews and technical guidance for junior developers",
+      "Work across the full development cycle, from requirements to release, with Docker and CI/CD",
     ],
     outcomes: [],
     stack: ["Java", "Spring Boot", "Spring Security", "JPA", "Hibernate", "Oracle", "PostgreSQL", "Angular", "Docker"],
   },
 ];
+
+/**
+ * Independent product work, done alongside the job. Shown as products, not
+ * as a company role (Bodrul's decision, 18 Dec 2026). Roles come from the
+ * repositories' commit history.
+ */
+export const independentWork = {
+  title: "Independent SaaS product development",
+  summary:
+    "Alongside my job I design, build and run SaaS products in production, from the architecture and the Java backend to the web and mobile apps and the deployments.",
+  products: ["educsp", "shongothon", "revolop-commerce"],
+} as const;
 
 export const education = [
   {

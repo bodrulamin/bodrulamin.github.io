@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, Download } from "lucide-react";
-import { profile } from "@/content/profile";
+import { profile, yearsOfExperience } from "@/content/profile";
 import { caseStudies, otherWork } from "@/content/projects";
-import { experience } from "@/content/experience";
+import { experience, independentWork } from "@/content/experience";
 import { expertise } from "@/content/expertise";
 import { getNotes, formatDate } from "@/lib/notes";
 import { Button, ProjectGrid, SectionTitle, Status } from "@/components/ui";
@@ -20,7 +20,14 @@ export default function Home() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
           <div className="settle">
             {profile.openToOpportunities && <Status />}
-            <h1 className="mt-5 max-w-[26ch] text-hero">{profile.headline}</h1>
+            <p className="mt-5 text-[0.98rem] text-ink">
+              <span className="font-semibold">{profile.name}</span>, {profile.role}
+              <span className="block text-muted sm:inline">
+                <span className="hidden sm:inline">. </span>
+                {profile.positioning}
+              </span>
+            </p>
+            <h1 className="mt-3 max-w-[26ch] text-hero">{profile.headline}</h1>
             <p className="mt-5 max-w-[38rem] text-[1.0625rem] leading-relaxed text-body md:text-lg">{profile.intro}</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button href="/work/">View my work</Button>
@@ -67,8 +74,10 @@ export default function Home() {
               <dd className="mt-1 text-ink">{profile.focus.join(", ")}</dd>
             </div>
             <div className="border-b border-line py-2.5">
-              <dt className="text-muted">Building software since</dt>
-              <dd className="mt-1 text-ink">{profile.careerStartYear}</dd>
+              <dt className="text-muted">Experience</dt>
+              <dd className="mt-1 text-ink">
+                {yearsOfExperience()}+ years, since {profile.careerStart}
+              </dd>
             </div>
             <div className="py-2.5">
               <dt className="text-muted">Based in</dt>
@@ -141,6 +150,21 @@ export default function Home() {
               <p className="text-[0.95rem] text-muted md:text-right">{r.stack.slice(0, 3).join(", ")}</p>
             </li>
           ))}
+          <li className="grid gap-1 border-b border-line py-3.5 md:grid-cols-[12rem_1fr_auto] md:gap-8">
+            <p className="text-[0.95rem] text-muted">Alongside</p>
+            <p className="text-ink">
+              <span className="font-medium">{independentWork.title}</span>:{" "}
+              {caseStudies.map((cs, i) => (
+                <span key={cs.slug}>
+                  {i > 0 && (i === caseStudies.length - 1 ? " and " : ", ")}
+                  <Link href={`/work/${cs.slug}/`} className="link">
+                    {cs.name}
+                  </Link>
+                </span>
+              ))}
+            </p>
+            <p className="text-[0.95rem] text-muted md:text-right">Java, Quarkus, PostgreSQL</p>
+          </li>
         </ul>
       </section>
 

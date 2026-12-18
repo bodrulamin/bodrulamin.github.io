@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import { certificates, education, experience } from "@/content/experience";
+import Link from "next/link";
+import { certificates, education, experience, independentWork } from "@/content/experience";
+import { caseStudies } from "@/content/projects";
+import { yearsOfExperience } from "@/content/profile";
+import { known } from "@/lib/todo";
 import { PageHeader, SectionTitle } from "@/components/ui";
 import { Known } from "@/components/Todo";
 import { period } from "@/lib/dates";
@@ -16,12 +20,12 @@ export default function ExperiencePage() {
     <div className="shell">
       <PageHeader
         title="Experience"
-        lede="Over four years building backend systems in Java, on core banking at Millennium Information Solution, with SaaS products designed and built alongside."
+        lede={`${yearsOfExperience()}+ years building backend systems in Java: core banking at Millennium Information Solution, and SaaS products designed, built and run alongside.`}
       />
 
       <ol className="mt-4">
         {experience.map((r) => (
-          <li key={r.company} className="grid gap-4 border-b border-line py-12 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-12">
+          <li key={r.company} className="grid gap-4 border-b border-line py-10 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-12">
             <div className="text-[0.95rem]">
               <p className="tabular-nums text-ink">
                 {period(r.start, r.end)}
@@ -76,6 +80,27 @@ export default function ExperiencePage() {
             </div>
           </li>
         ))}
+        <li className="grid gap-4 border-b border-line py-10 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-12">
+          <div className="text-[0.95rem]">
+            <p className="text-ink">Alongside</p>
+            <p className="mt-1 text-muted">Independent</p>
+          </div>
+          <div>
+            <h2 className="text-[1.75rem] leading-tight">{independentWork.title}</h2>
+            <p className="mt-4 max-w-2xl">{independentWork.summary}</p>
+            <ul className="mt-5 max-w-2xl divide-y divide-line border-y border-line">
+              {caseStudies.map((cs) => (
+                <li key={cs.slug} className="py-3">
+                  <Link href={`/work/${cs.slug}/`} className="link font-medium">
+                    {cs.name}
+                  </Link>
+                  <span className="ml-2 text-[0.95rem] text-muted">{cs.kind}</span>
+                  {known(cs.role) && <span className="mt-0.5 block text-[0.95rem]">{cs.role}.</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
       </ol>
 
       <section className="mt-14 grid gap-10 md:grid-cols-2 md:gap-16" aria-label="Education and certificates">

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Download, Printer } from "lucide-react";
 import { profile, primaryEmail } from "@/content/profile";
-import { certificates, education, experience } from "@/content/experience";
+import { certificates, education, experience, independentWork } from "@/content/experience";
+import { known } from "@/lib/todo";
 import { caseStudies, otherWork } from "@/content/projects";
 import { expertise } from "@/content/expertise";
-import { Button } from "@/components/ui";
+import { Button, Status } from "@/components/ui";
 import { Known } from "@/components/Todo";
 import { period } from "@/lib/dates";
 import { PrintButton } from "@/components/PrintButton";
@@ -37,7 +38,9 @@ export default function ResumePage() {
 
       <header className="pt-12">
         <h1 className="text-[clamp(2.4rem,1.8rem+2.4vw,3.4rem)] leading-none">{profile.name}</h1>
-        <p className="mt-3 text-lg text-ink">{profile.role}, backend and SaaS</p>
+        <p className="mt-3 text-lg text-ink">
+          {profile.role}. {profile.positioning}.
+        </p>
         <p className="mt-3 text-[0.95rem] text-muted">
           {profile.location} &middot;{" "}
           <a className="link" href={`mailto:${email}`}>
@@ -53,6 +56,12 @@ export default function ResumePage() {
           </a>
         </p>
         <p className="mt-6 max-w-3xl">{profile.intro}</p>
+        {profile.openToOpportunities && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <Status />
+            <span className="text-[0.95rem] text-muted">{profile.opportunityNote}</span>
+          </div>
+        )}
       </header>
 
       <section className="mt-10">
@@ -74,6 +83,10 @@ export default function ResumePage() {
             </ul>
           </div>
         ))}
+        <div className="mt-5 break-inside-avoid">
+          <h3 className="font-sans text-lg font-semibold">{independentWork.title}</h3>
+          <p className="mt-1">{independentWork.summary}</p>
+        </div>
       </section>
 
       <section className="mt-10">
@@ -82,6 +95,7 @@ export default function ResumePage() {
           {caseStudies.map((cs) => (
             <li key={cs.slug}>
               <span className="font-semibold text-ink">{cs.name}.</span> {cs.summary}{" "}
+              {known(cs.role) && <span>{cs.role}. </span>}
               <span className="text-muted">{cs.stack.slice(0, 5).join(", ")}.</span>
             </li>
           ))}

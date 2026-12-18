@@ -20,7 +20,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${cs.name}: case study`,
     description: cs.summary,
     alternates: { canonical: `/work/${cs.slug}/` },
-    openGraph: { title: `${cs.name}: case study`, description: cs.summary, url: `/work/${cs.slug}/` },
+    openGraph: {
+      title: `${cs.name}: case study`,
+      description: cs.summary,
+      url: `/work/${cs.slug}/`,
+      // Setting openGraph here replaces the site default, so the share image is repeated.
+      images: ["/og.png"],
+    },
   };
 }
 
@@ -128,7 +134,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <dl className="space-y-3 border-line text-[0.95rem] lg:border-l lg:pl-10">
             {(known(cs.role) || showTodos) && (
               <div>
-                <dt className="text-muted">Role</dt>
+                <dt className="text-muted">My role</dt>
                 <dd className="mt-0.5 text-ink">
                   <Known value={cs.role} render={(v) => v} />
                 </dd>

@@ -4,6 +4,15 @@ import { todo, type Maybe } from "@/lib/todo";
  * Who Bodrul is, in one place. Every page reads from here.
  * Rule: facts only. Anything not yet confirmed is a `todo(...)`.
  */
+/**
+ * Whole years since May 2022, the start at Millennium. Worked out at build
+ * time, so the figure moves on by itself with each deploy.
+ */
+export function yearsOfExperience(now = new Date()): number {
+  const months = (now.getFullYear() - 2022) * 12 + (now.getMonth() - 4);
+  return Math.floor(months / 12);
+}
+
 export const profile = {
   name: "Bodrul Amin",
   role: "Software Engineer",
@@ -11,24 +20,27 @@ export const profile = {
   location: "Bangladesh",
   /** Professional experience starts at Millennium, May 2022 (as on the resume). */
   careerStartYear: 2022,
+  careerStart: "May 2022",
+  /** Shown under the name: the positioning line from the brief. */
+  positioning: "Java and Spring Boot backend engineering for banking and SaaS systems",
 
   headline: "I build backend systems for banking platforms and SaaS products.",
   /** The headline from the brief, kept for an easy switch. */
   headlineAlt: "Building reliable software systems and scalable SaaS products.",
 
   intro:
-    "I'm a software engineer working mostly in Java and Spring Boot. I work on AbabilNG, an Islamic core banking platform, at Millennium Information Solution. Outside it I design and build SaaS products: EduCSP for schools, Shongothon for organisations that run through branches, and Revolop Commerce for online shops.",
+    `Software engineer with ${yearsOfExperience()}+ years in Java and Spring Boot. At Millennium Information Solution I work on AbabilNG, an Islamic core banking platform. Alongside it I design and build SaaS products end to end: EduCSP for schools, Shongothon for organisations that run through branches, and Revolop Commerce for online shops.`,
 
   /** Short line used in metadata and social previews. */
   description:
-    "Bodrul Amin is a software engineer in Bangladesh building backend systems in Java and Spring Boot: core banking at Millennium Information Solution, and multi-tenant SaaS products such as EduCSP and Shongothon.",
+    `Bodrul Amin is a software engineer in Bangladesh with ${yearsOfExperience()}+ years building backend systems in Java and Spring Boot: core banking at Millennium Information Solution, and multi-tenant SaaS products such as EduCSP, Shongothon and Revolop Commerce.`,
 
-  focus: ["Java", "Spring Boot", "Quarkus", "PostgreSQL", "Multi-tenant SaaS"],
+  focus: ["Java", "Spring Boot", "Quarkus", "Hibernate", "PostgreSQL", "Oracle"],
 
   openToOpportunities: true,
   /** Shown next to the status. Keep it honest and short. */
   opportunityNote:
-    "Open to backend and full-stack roles in Bangladesh and remote-first teams.",
+    "Open to backend engineering roles at established software companies in Bangladesh, and to remote roles with international teams.",
 
   email: "bodrulaminiu@gmail.com",
   /** A hello@bodrulamin.com address would look more professional. */

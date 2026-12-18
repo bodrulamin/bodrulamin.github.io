@@ -2,12 +2,31 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getNotes, formatDate } from "@/lib/notes";
 import { PageHeader } from "@/components/ui";
+import { showTodos } from "@/lib/todo";
 
-export const metadata: Metadata = {
-  title: "Engineering notes",
-  description: "Notes on backend engineering, Java and Spring Boot, databases and SaaS architecture, from real projects.",
-  alternates: { canonical: "/notes/" },
-};
+export function generateMetadata(): Metadata {
+  const published = getNotes().some((n) => !n.draft);
+  return {
+    title: "Engineering notes",
+    description: "Notes on backend engineering, Java and Spring Boot, databases and SaaS architecture, from real projects.",
+    alternates: { canonical: "/notes/" },
+    // Until a note is published the page has nothing to offer a search engine.
+    ...(published ? {} : { robots: { index: false, follow: true } }),
+  };
+}
+
+/**
+ * Topics Bodrul may write about. Shown only in `npm run dev`, as a writing
+ * list; never on the live site, so nothing claims an article that does not exist.
+ */
+const planned = [
+  "Understanding Spring transaction management",
+  "Designing multi-tenant SaaS applications",
+  "Database per tenant or a shared database",
+  "Java concurrency in production applications",
+  "Optimising SQL queries in enterprise systems",
+  "Designing reliable backend APIs",
+];
 
 export default function NotesPage() {
   const notes = getNotes();
@@ -17,6 +36,16 @@ export default function NotesPage() {
         title="Engineering notes"
         lede="Backend engineering, databases and SaaS architecture, written from projects I've worked on."
       />
+      {showTodos && (
+        <aside className="mt-8 rounded-[4px] border border-todo-line bg-todo p-5 text-[0.95rem] text-ink">
+          <p className="font-semibold">Writing list (development only, never published)</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {planned.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </aside>
+      )}
       {notes.length === 0 ? (
         <p className="mt-10 text-lg">The first notes are being written. In the meantime, the case studies cover the same ground.</p>
       ) : (
