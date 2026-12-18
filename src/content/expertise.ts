@@ -12,7 +12,7 @@ export const expertise = [
   {
     group: "Languages",
     items: ["Java", "SQL", "TypeScript", "JavaScript", "Dart"],
-    evidence: "Java daily since 2020",
+    evidence: "Java daily since 2022",
   },
   {
     group: "Frameworks",

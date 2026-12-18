@@ -17,10 +17,6 @@ export const metadata: Metadata = {
  */
 const journey = [
   {
-    when: "2020",
-    text: "Started as a junior software engineer at Al-Khwarizmi Software Lab, building Android apps in Java.",
-  },
-  {
     when: "2021",
     text: "Completed the IsDB-BISEW IT Scholarship: 940 hours of enterprise Java, Spring, Hibernate and system design.",
   },

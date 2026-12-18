@@ -15,8 +15,7 @@ export type Role = {
 };
 
 /**
- * Career, newest first. Sources: the December 2026 resume and the bdjobs
- * profile. Nothing here is inferred.
+ * Career, newest first. Source: the December 2026 resume. Nothing here is inferred.
  */
 export const experience: readonly Role[] = [
   {
@@ -59,19 +58,6 @@ export const experience: readonly Role[] = [
     ],
     outcomes: [],
     stack: ["Java", "Spring Boot", "Spring Security", "JPA", "Hibernate", "Oracle", "PostgreSQL", "Angular", "Docker"],
-  },
-  {
-    company: "Al-Khwarizmi Software Lab",
-    position: "Junior Software Engineer",
-    location: "Kalyanpur, Dhaka",
-    start: "Dec 2020",
-    end: "Apr 2022",
-    summary: "Android application development in Java.",
-    responsibilities: [
-      todo("Two or three lines on what you built at Al-Khwarizmi Software Lab"),
-    ],
-    outcomes: [],
-    stack: ["Java", "Android"],
   },
 ];
 

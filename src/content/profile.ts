@@ -9,8 +9,8 @@ export const profile = {
   role: "Software Engineer",
   url: "https://bodrulamin.com",
   location: "Bangladesh",
-  /** Building software professionally since December 2020. */
-  careerStartYear: 2020,
+  /** Professional experience starts at Millennium, May 2022 (as on the resume). */
+  careerStartYear: 2022,
 
   headline: "I build backend systems for banking platforms and SaaS products.",
   /** The headline from the brief, kept for an easy switch. */

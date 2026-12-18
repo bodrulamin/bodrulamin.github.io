@@ -7,7 +7,7 @@ import { period } from "@/lib/dates";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description: "Career timeline: Revolop Technologies, Millennium Information Solution and Al-Khwarizmi Software Lab.",
+  description: "Career timeline: Revolop Technologies and Millennium Information Solution.",
   alternates: { canonical: "/experience/" },
 };
 
