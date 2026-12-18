@@ -1,156 +1,205 @@
 import type { Metadata } from "next";
-import { Download, Printer } from "lucide-react";
-import { profile, primaryEmail } from "@/content/profile";
-import { certificates, education, experience, independentWork } from "@/content/experience";
-import { known } from "@/lib/todo";
-import { caseStudies, otherWork } from "@/content/projects";
-import { expertise } from "@/content/expertise";
-import { Button, Status } from "@/components/ui";
-import { Known } from "@/components/Todo";
-import { period } from "@/lib/dates";
+import { Download, Globe, Mail, MapPin, Phone, Printer } from "lucide-react";
+import { resume } from "@/content/resume";
+import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { PrintButton } from "@/components/PrintButton";
 
 export const metadata: Metadata = {
   title: "Resume",
-  description: "Resume of Bodrul Amin, software engineer: experience, projects, skills and education.",
+  description:
+    "One-page resume of Bodrul Amin, software engineer: Java and Spring Boot, core banking at Millennium Information Solution, and SaaS products.",
   alternates: { canonical: "/resume/" },
 };
 
-function H({ children }: { children: React.ReactNode }) {
-  return <h2 className="border-b border-ink pb-1.5 font-sans text-[0.95rem] font-semibold text-ink">{children}</h2>;
+/** Section heading: small navy label with a rule that runs to the edge. */
+function Heading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="flex items-center gap-3 font-serif text-[1.05rem] font-semibold leading-tight text-accent">
+      {children}
+      <span aria-hidden="true" className="h-px flex-1 bg-line-strong" />
+    </h2>
+  );
 }
 
+/**
+ * A one-page A4 resume. On screen it sits on the page as a sheet; in print
+ * (and in the PDF made from it) the site chrome disappears and the sheet
+ * fills the paper. Content lives in src/content/resume.ts.
+ */
 export default function ResumePage() {
-  const email = primaryEmail();
+  const c = resume.contact;
+  const contacts = [
+    { icon: <Phone size={13} aria-hidden="true" />, label: c.phone, href: `tel:${c.phone}` },
+    { icon: <Mail size={13} aria-hidden="true" />, label: c.email, href: `mailto:${c.email}` },
+    { icon: <Globe size={13} aria-hidden="true" />, label: c.website.label, href: c.website.href },
+    { icon: <LinkedInIcon size={12} />, label: c.linkedin.label, href: c.linkedin.href },
+    { icon: <GitHubIcon size={12} />, label: c.github.label, href: c.github.href },
+    { icon: <MapPin size={13} aria-hidden="true" />, label: c.location, href: null },
+  ];
+
   return (
-    <div className="shell max-w-4xl">
-      <div className="no-print flex flex-wrap items-center justify-between gap-4 border-b border-line py-6">
-        <p className="text-[0.95rem] text-muted">The same content as the PDF, readable on any screen.</p>
-        <div className="flex flex-wrap gap-3">
-          <Button href={profile.resumePdf} download="Bodrul_Amin_resume.pdf">
-            <Download size={16} aria-hidden="true" /> Download PDF
-          </Button>
+    <div className="resume-page px-0 pb-16 pt-6 sm:px-5 md:pt-10">
+      <div className="no-print mx-auto mb-5 flex max-w-[210mm] flex-wrap items-center justify-between gap-3 px-5 sm:px-0">
+        <p className="text-[0.95rem] text-muted">One page. The PDF is printed from this same page.</p>
+        <div className="flex flex-wrap gap-2.5">
+          <a
+            href={resume.pdf}
+            download="Bodrul_Amin_resume.pdf"
+            className="inline-flex items-center gap-2 rounded-[3px] border border-ink bg-ink px-4 py-2 text-[0.92rem] font-medium text-paper transition-colors hover:border-accent hover:bg-accent"
+          >
+            <Download size={15} aria-hidden="true" /> Download PDF
+          </a>
           <PrintButton>
-            <Printer size={16} aria-hidden="true" /> Print
+            <Printer size={15} aria-hidden="true" /> Print
           </PrintButton>
         </div>
       </div>
 
-      <header className="pt-12">
-        <h1 className="text-[clamp(2.4rem,1.8rem+2.4vw,3.4rem)] leading-none">{profile.name}</h1>
-        <p className="mt-3 text-lg text-ink">
-          {profile.role}. {profile.positioning}.
-        </p>
-        <p className="mt-3 text-[0.95rem] text-muted">
-          {profile.location} &middot;{" "}
-          <a className="link" href={`mailto:${email}`}>
-            {email}
-          </a>{" "}
-          &middot;{" "}
-          <a className="link" href={profile.links.linkedin}>
-            linkedin.com/in/bodrulamin
-          </a>{" "}
-          &middot;{" "}
-          <a className="link" href={profile.links.github}>
-            github.com/bodrulamin
-          </a>
-        </p>
-        <p className="mt-6 max-w-3xl">{profile.intro}</p>
-        {profile.openToOpportunities && (
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Status />
-            <span className="text-[0.95rem] text-muted">{profile.opportunityNote}</span>
+      <article className="resume-sheet mx-auto max-w-[210mm] bg-raised px-5 py-7 text-[0.9rem] leading-[1.5] text-body sm:border sm:border-line sm:px-[13mm] sm:py-[12mm] sm:shadow-[0_1px_2px_rgba(14,27,51,0.06),0_12px_32px_-12px_rgba(14,27,51,0.14)]">
+        {/* Header: name and title on the left, contact on the right. */}
+        <header className="grid gap-4 border-b-2 border-ink pb-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-8">
+          <div>
+            <h1 className="font-serif text-[2.35rem] font-medium leading-none tracking-[-0.015em] text-ink">{resume.name}</h1>
+            <p className="mt-2 text-[1rem] text-ink">
+              <span className="font-semibold">{resume.title}</span>
+              <span className="text-muted">. {resume.focus}</span>
+            </p>
           </div>
-        )}
-      </header>
-
-      <section className="mt-10">
-        <H>Experience</H>
-        {experience.map((r) => (
-          <div key={r.company} className="mt-5 break-inside-avoid">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-6">
-              <h3 className="font-sans text-lg font-semibold">
-                {r.position}, {r.company}
-              </h3>
-              <p className="text-[0.95rem] tabular-nums text-muted">
-                {period(r.start, r.end)}
-              </p>
-            </div>
-            <ul className="mt-2 list-disc space-y-1 pl-5">
-              {r.responsibilities.map((item, i) => (
-                <Known key={i} value={item} render={(v) => <li>{v}</li>} />
-              ))}
-            </ul>
-          </div>
-        ))}
-        <div className="mt-5 break-inside-avoid">
-          <h3 className="font-sans text-lg font-semibold">{independentWork.title}</h3>
-          <p className="mt-1">{independentWork.summary}</p>
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <H>Selected projects</H>
-        <ul className="mt-4 space-y-3">
-          {caseStudies.map((cs) => (
-            <li key={cs.slug}>
-              <span className="font-semibold text-ink">{cs.name}.</span> {cs.summary}{" "}
-              {known(cs.role) && <span>{cs.role}. </span>}
-              <span className="text-muted">{cs.stack.slice(0, 5).join(", ")}.</span>
-            </li>
-          ))}
-          {otherWork.map((w) => (
-            <li key={w.name}>
-              <span className="font-semibold text-ink">{w.name}.</span> {w.body}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-10">
-        <H>Skills</H>
-        <dl className="mt-4 grid gap-y-2 sm:grid-cols-[13rem_1fr]">
-          {expertise.map((g) => (
-            <div key={g.group} className="contents">
-              <dt className="font-semibold text-ink">{g.group}</dt>
-              <dd>{g.items.join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="mt-10 grid gap-10 sm:grid-cols-2">
-        <div>
-          <H>Education and training</H>
-          <ul className="mt-4 space-y-3">
-            {education.map((e) => (
-              <li key={e.institution}>
-                <p className="font-semibold text-ink">{e.credential}</p>
-                <p>
-                  {e.institution}, {e.year}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <H>Certificates</H>
-          <ul className="mt-4 space-y-1">
-            {certificates.map((c) => (
-              <li key={c.title}>
-                {c.url ? (
-                  <a className="link" href={c.url}>
-                    {c.title}
+          <ul className="grid gap-x-5 gap-y-0.5 text-[0.8rem] sm:grid-cols-2 sm:text-right">
+            {contacts.map((x) => (
+              <li key={x.label} className="sm:justify-self-end">
+                {x.href ? (
+                  <a href={x.href} className="inline-flex items-center gap-1.5 text-ink hover:text-accent">
+                    <span className="text-muted">{x.icon}</span>
+                    {x.label}
                   </a>
                 ) : (
-                  c.title
+                  <span className="inline-flex items-center gap-1.5 text-ink">
+                    <span className="text-muted">{x.icon}</span>
+                    {x.label}
+                  </span>
                 )}
-                , {c.issuer}
               </li>
             ))}
           </ul>
+        </header>
+
+        <p className="mt-4 text-[0.92rem] leading-[1.55] text-ink">{resume.summary}</p>
+
+        <div className="mt-5 grid gap-6 sm:grid-cols-[minmax(0,1fr)_56mm] sm:gap-7">
+          {/* Main column: experience and projects. */}
+          <div className="min-w-0 space-y-5">
+            <section aria-labelledby="r-exp">
+              <Heading>
+                <span id="r-exp">Experience</span>
+              </Heading>
+              {resume.experience.map((job) => (
+                <div key={job.company} className="mt-2.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <h3 className="font-sans text-[0.98rem] font-semibold text-ink">
+                      {job.role},{" "}
+                      <a href={job.href} className="font-normal hover:text-accent">
+                        {job.company}
+                      </a>
+                    </h3>
+                    <p className="text-[0.82rem] tabular-nums text-muted">{job.period}</p>
+                  </div>
+                  <ul className="mt-1.5 space-y-[0.2rem]">
+                    {job.points.map((p) => (
+                      <li key={p} className="relative pl-3.5">
+                        <span aria-hidden="true" className="absolute left-0 top-[0.62em] h-[5px] w-[5px] rounded-full bg-accent/70" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </section>
+
+            <section aria-labelledby="r-proj">
+              <Heading>
+                <span id="r-proj">Selected projects</span>
+              </Heading>
+              <ul className="mt-2.5 space-y-2">
+                {resume.projects.map((p) => (
+                  <li key={p.name} className="break-inside-avoid">
+                    <p className="text-ink">
+                      <a href={p.href} className="font-semibold hover:text-accent">
+                        {p.name}
+                      </a>
+                      <span className="text-[0.82rem] text-muted"> {p.kind}</span>
+                    </p>
+                    <p>{p.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+
+          {/* Side column: skills, training, education, certificates. */}
+          <aside className="min-w-0 space-y-5 sm:border-l sm:border-line sm:pl-6">
+            <section aria-labelledby="r-skills">
+              <Heading>
+                <span id="r-skills">Skills</span>
+              </Heading>
+              <dl className="mt-2.5 space-y-1.5">
+                {resume.skills.map((s) => (
+                  <div key={s.group}>
+                    <dt className="text-[0.8rem] font-semibold text-ink">{s.group}</dt>
+                    <dd className="text-[0.85rem]">{s.items}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            <section aria-labelledby="r-train">
+              <Heading>
+                <span id="r-train">Training</span>
+              </Heading>
+              <div className="mt-2.5 text-[0.85rem]">
+                <p className="font-semibold text-ink">{resume.training.course}</p>
+                <p>
+                  <a href={resume.training.href} className="hover:text-accent">
+                    {resume.training.name}
+                  </a>
+                  , {resume.training.hours}
+                </p>
+                <p className="mt-1 text-muted">{resume.training.text}</p>
+              </div>
+            </section>
+
+            <section aria-labelledby="r-edu">
+              <Heading>
+                <span id="r-edu">Education</span>
+              </Heading>
+              <div className="mt-2.5 text-[0.85rem]">
+                <p className="font-semibold text-ink">{resume.education.degree}</p>
+                <p>{resume.education.name}</p>
+              </div>
+            </section>
+
+            <section aria-labelledby="r-cert">
+              <Heading>
+                <span id="r-cert">Certificates</span>
+              </Heading>
+              <ul className="mt-2.5 space-y-0.5 text-[0.85rem]">
+                {resume.certificates.map((x) => (
+                  <li key={x.name} className="flex justify-between gap-3">
+                    {x.href ? (
+                      <a href={x.href} className="font-medium text-ink hover:text-accent">
+                        {x.name}
+                      </a>
+                    ) : (
+                      <span className="font-medium text-ink">{x.name}</span>
+                    )}
+                    <span className="text-muted">{x.issuer}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </aside>
         </div>
-      </section>
+      </article>
     </div>
   );
 }

@@ -219,9 +219,40 @@
   }
 }
 
+/*
+ * Resume print: one A4 sheet. The site header, footer and toolbar are
+ * no-print; the sheet drops its frame and fills the paper.
+ */
+@page {
+  size: A4;
+  margin: 0;
+}
+
 @media print {
   .no-print {
     display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  /* Sizes on the sheet are in rem, so the whole sheet scales from here. */
+  html:has(.resume-sheet) {
+    font-size: 13.4px;
+  }
+  .resume-page {
+    padding: 0 !important;
+  }
+  .resume-sheet {
+    max-width: none !important;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 11mm 13mm !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   body {
     font-size: 10.5pt;
