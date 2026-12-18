@@ -42,5 +42,5 @@ screen, and never name a client that revolop.com keeps anonymous.
 ## Deploying
 
 Pushing to `master` runs `.github/workflows/deploy.yml`, which builds and publishes `out/` to the
-`gh-pages` branch. For a custom domain on GitHub Pages, add `public/CNAME` containing
-`bodrulamin.com`. On Cloudflare Pages instead: build command `npm run build`, output directory `out`.
+`gh-pages` branch with the custom domain bodrulamin.com. DNS is on Cloudflare: four A records for the
+apex pointing at GitHub Pages and a `www` CNAME to `bodrulamin.github.io`, all DNS only (not proxied).
