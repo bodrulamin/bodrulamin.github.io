@@ -28,6 +28,11 @@
   --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.02em;
+
+  /* Home headline: two lines on desktop so the buttons stay on the first screen. */
+  --text-hero: clamp(2.1rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-hero--line-height: 1.08;
+  --text-hero--letter-spacing: -0.02em;
 }
 
 @layer base {
@@ -95,8 +100,8 @@
   /* Long-form text: notes and case study bodies. */
   .prose {
     font-family: var(--font-serif);
-    font-size: 1.1875rem;
-    line-height: 1.7;
+    font-size: 1.125rem;
+    line-height: 1.65;
     color: var(--color-body);
     max-width: 40rem;
   }
@@ -106,7 +111,7 @@
   .prose h2 {
     font-size: 1.65rem;
     line-height: 1.25;
-    margin-top: 2.2em;
+    margin-top: 1.8em;
   }
   .prose h3 {
     font-size: 1.3rem;

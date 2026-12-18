@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JetBrains_Mono, Newsreader, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
+import { BackToTop } from "@/components/BackToTop";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { nav, primaryEmail, profile } from "@/content/profile";
 import { getNotes } from "@/lib/notes";
@@ -78,8 +79,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="flex-1">
           {children}
         </main>
-        <footer className="no-print mt-24 border-t border-line">
-          <div className="shell flex flex-col gap-6 py-10 text-[0.95rem] text-muted md:flex-row md:items-center md:justify-between">
+        <BackToTop />
+        <footer className="no-print mt-16 border-t border-line">
+          <div className="shell flex flex-col gap-4 py-8 text-[0.95rem] text-muted md:flex-row md:items-center md:justify-between">
             <p>
               {profile.name}. Software engineer in {profile.location}.
             </p>

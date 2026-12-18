@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { Screen } from "@/content/projects";
+import type { CaseStudy, Screen } from "@/content/projects";
 
 /** "Open to opportunities" with a steady green dot. */
 export function Status({ label = "Open to opportunities" }: { label?: string }) {
@@ -51,9 +51,9 @@ export function Button({ href, children, variant = "primary", download, external
 /** Page title block used by every inner page. */
 export function PageHeader({ title, lede, children }: { title: string; lede?: string; children?: React.ReactNode }) {
   return (
-    <header className="border-b border-line pb-10 pt-14 md:pb-14 md:pt-20">
-      <h1 className="text-[clamp(2.2rem,1.6rem+2.4vw,3.4rem)] leading-[1.08] tracking-[-0.015em]">{title}</h1>
-      {lede && <p className="mt-5 max-w-2xl text-lg text-body">{lede}</p>}
+    <header className="border-b border-line pb-8 pt-10 md:pb-10 md:pt-14">
+      <h1 className="text-[clamp(2rem,1.5rem+2vw,3rem)] leading-[1.08] tracking-[-0.015em]">{title}</h1>
+      {lede && <p className="mt-4 max-w-2xl text-[1.0625rem] text-body md:text-lg">{lede}</p>}
       {children}
     </header>
   );
@@ -68,6 +68,58 @@ export function SectionTitle({ id, children, aside }: { id?: string; children: R
       </h2>
       {aside}
     </div>
+  );
+}
+
+/**
+ * Case studies as a compact grid: every project visible at once, one click
+ * to the full write-up. Desktop covers are cropped to the top of the screen;
+ * phone apps show two screens side by side on a tinted panel.
+ */
+export function ProjectGrid({ projects, className = "" }: { projects: readonly CaseStudy[]; className?: string }) {
+  return (
+    <ul className={`grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 ${className}`}>
+      {projects.map((cs, i) => (
+        <li key={cs.slug}>
+          <Link href={`/work/${cs.slug}/`} className="group block">
+            <div className="aspect-[16/10] overflow-hidden rounded-[4px] border border-line bg-sunken">
+              {cs.cover.frame === "phone" ? (
+                <div className="flex h-full items-center justify-center gap-3 pt-4">
+                  {[cs.cover, cs.screens[0] ?? cs.cover].map((s) => (
+                    <Image
+                      key={s.src}
+                      src={s.src}
+                      alt=""
+                      width={s.width}
+                      height={s.height}
+                      sizes="140px"
+                      className="h-[110%] w-auto self-start rounded-[12px] border border-line"
+                    />
+                  ))}
+                </div>
+              ) : (
+                <Image
+                  src={cs.cover.src}
+                  alt=""
+                  width={cs.cover.width}
+                  height={cs.cover.height}
+                  priority={i === 0}
+                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                  className="h-full w-full object-cover object-left-top transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              )}
+            </div>
+            <p className="mt-4 text-sm text-muted">{cs.kind}</p>
+            <h3 className="mt-1 text-2xl leading-tight group-hover:text-accent">{cs.name}</h3>
+            <p className="mt-2 text-[0.98rem] leading-relaxed">{cs.summary}</p>
+            <p className="mt-2 text-sm text-muted">{cs.stack.slice(0, 4).join(", ")}</p>
+            <span className="mt-3 inline-block text-[0.95rem] font-medium text-ink underline decoration-line-strong underline-offset-[0.35em] group-hover:decoration-ink">
+              Read the case study<span className="sr-only"> for {cs.name}</span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

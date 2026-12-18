@@ -5,7 +5,7 @@ import { caseStudies, otherWork } from "@/content/projects";
 import { experience } from "@/content/experience";
 import { expertise } from "@/content/expertise";
 import { getNotes, formatDate } from "@/lib/notes";
-import { Button, SectionTitle, Shot, Status } from "@/components/ui";
+import { Button, ProjectGrid, SectionTitle, Status } from "@/components/ui";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { period } from "@/lib/dates";
 
@@ -16,13 +16,13 @@ export default function Home() {
   return (
     <>
       {/* Hero: who, what, and the two things a visitor came to do. */}
-      <section className="shell pb-16 pt-14 md:pb-24 md:pt-24">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
+      <section className="shell pb-12 pt-10 md:pb-16 md:pt-14">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
           <div className="settle">
             {profile.openToOpportunities && <Status />}
-            <h1 className="mt-6 max-w-[16ch] text-display">{profile.headline}</h1>
-            <p className="mt-7 max-w-[36rem] text-lg leading-relaxed text-body md:text-xl">{profile.intro}</p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <h1 className="mt-5 max-w-[26ch] text-hero">{profile.headline}</h1>
+            <p className="mt-5 max-w-[38rem] text-[1.0625rem] leading-relaxed text-body md:text-lg">{profile.intro}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button href="/work/">View my work</Button>
               <Button href={profile.resumePdf} variant="secondary" download="Bodrul_Amin_resume.pdf">
                 <Download size={16} aria-hidden="true" /> Download resume
@@ -51,8 +51,8 @@ export default function Home() {
           </div>
 
           {/* A short spec sheet: the facts a recruiter scans for. */}
-          <dl className="settle-late self-end border-t border-ink text-[0.95rem]">
-            <div className="border-b border-line py-3.5">
+          <dl className="settle-late self-end border-t border-ink text-[0.92rem]">
+            <div className="border-b border-line py-2.5">
               <dt className="text-muted">Now</dt>
               <dd className="mt-1 space-y-1 text-ink">
                 {current.map((r) => (
@@ -62,15 +62,15 @@ export default function Home() {
                 ))}
               </dd>
             </div>
-            <div className="border-b border-line py-3.5">
+            <div className="border-b border-line py-2.5">
               <dt className="text-muted">Works with</dt>
               <dd className="mt-1 text-ink">{profile.focus.join(", ")}</dd>
             </div>
-            <div className="border-b border-line py-3.5">
+            <div className="border-b border-line py-2.5">
               <dt className="text-muted">Building software since</dt>
               <dd className="mt-1 text-ink">{profile.careerStartYear}</dd>
             </div>
-            <div className="py-3.5">
+            <div className="py-2.5">
               <dt className="text-muted">Based in</dt>
               <dd className="mt-1 text-ink">{profile.location}, open to remote</dd>
             </div>
@@ -91,53 +91,14 @@ export default function Home() {
           Selected work
         </SectionTitle>
 
-        <ol className="mt-4">
-          {caseStudies.map((cs, i) => (
-            <li key={cs.slug} className="border-b border-line py-10 md:py-14">
-              <article className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
-                <div className={`md:col-span-5 ${i % 2 ? "md:order-2" : ""}`}>
-                  <p className="text-[0.95rem] text-muted">{cs.kind}</p>
-                  <h3 className="mt-2 text-[2rem] leading-tight md:text-[2.4rem]">
-                    <Link href={`/work/${cs.slug}/`} className="hover:text-accent">
-                      {cs.name}
-                    </Link>
-                  </h3>
-                  <p className="mt-4 text-body">{cs.summary}</p>
-                  <p className="mt-4 text-[0.92rem] text-muted">{cs.stack.slice(0, 5).join(", ")}</p>
-                  <Link
-                    href={`/work/${cs.slug}/`}
-                    className="mt-6 inline-flex items-center gap-1 font-medium text-ink underline decoration-line-strong underline-offset-[0.35em] hover:decoration-ink"
-                  >
-                    Read the case study
-                    <span className="sr-only"> for {cs.name}</span>
-                  </Link>
-                </div>
-                <Link
-                  href={`/work/${cs.slug}/`}
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  className={`block md:col-span-7 ${cs.cover.frame === "phone" ? "md:px-16 lg:px-24" : ""}`}
-                >
-                  {cs.cover.frame === "phone" ? (
-                    <div className="mx-auto grid max-w-[30rem] grid-cols-2 gap-4">
-                      <Shot screen={cs.cover} />
-                      <Shot screen={cs.screens[0] ?? cs.cover} className="mt-10" />
-                    </div>
-                  ) : (
-                    <Shot screen={cs.cover} priority={i === 0} />
-                  )}
-                </Link>
-              </article>
-            </li>
-          ))}
-        </ol>
+        <ProjectGrid projects={caseStudies} className="mt-6" />
 
-        <div className="mt-14">
+        <div className="mt-10">
           <h3 className="font-sans text-base font-semibold text-ink">Also</h3>
-          <ul className="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-3">
+          <ul className="mt-3 grid gap-x-10 gap-y-4 md:grid-cols-3">
             {otherWork.map((w) => (
-              <li key={w.name} className="border-t border-line pt-4">
-                <p className="font-serif text-xl text-ink">
+              <li key={w.name} className="border-t border-line pt-3">
+                <p className="font-serif text-lg text-ink">
                   {w.href ? (
                     <a href={w.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-accent">
                       {w.name}
@@ -149,7 +110,7 @@ export default function Home() {
                   )}
                 </p>
                 <p className="text-sm text-muted">{w.context}</p>
-                <p className="mt-2 text-[0.98rem]">{w.body}</p>
+                <p className="mt-1 text-[0.95rem]">{w.body}</p>
               </li>
             ))}
           </ul>
@@ -157,7 +118,7 @@ export default function Home() {
       </section>
 
       {/* Experience snapshot */}
-      <section className="shell mt-24" aria-labelledby="experience">
+      <section className="shell mt-16" aria-labelledby="experience">
         <SectionTitle
           id="experience"
           aside={
@@ -170,7 +131,7 @@ export default function Home() {
         </SectionTitle>
         <ul className="mt-2">
           {experience.map((r) => (
-            <li key={r.company} className="grid gap-1 border-b border-line py-5 md:grid-cols-[12rem_1fr_auto] md:gap-8">
+            <li key={r.company} className="grid gap-1 border-b border-line py-3.5 md:grid-cols-[12rem_1fr_auto] md:gap-8">
               <p className="text-[0.95rem] tabular-nums text-muted">
                 {period(r.start, r.end)}
               </p>
@@ -184,14 +145,16 @@ export default function Home() {
       </section>
 
       {/* Expertise */}
-      <section className="shell mt-24" aria-labelledby="expertise">
+      <section className="shell mt-16" aria-labelledby="expertise">
         <SectionTitle id="expertise">Technical expertise</SectionTitle>
-        <dl className="mt-8 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-2">
           {expertise.map((g) => (
-            <div key={g.group}>
+            <div key={g.group} className="grid gap-x-8 gap-y-1 border-b border-line py-3 md:grid-cols-[13rem_1fr]">
               <dt className="font-sans font-semibold text-ink">{g.group}</dt>
-              <dd className="mt-2 leading-relaxed">{g.items.join(", ")}</dd>
-              <dd className="mt-2 text-sm text-muted">In: {g.evidence}</dd>
+              <dd className="text-[0.98rem]">
+                {g.items.join(", ")}
+                <span className="block text-sm text-muted">In: {g.evidence}</span>
+              </dd>
             </div>
           ))}
         </dl>
@@ -199,7 +162,7 @@ export default function Home() {
 
       {/* Notes, only when something is published */}
       {notes.length > 0 && (
-        <section className="shell mt-24" aria-labelledby="notes">
+        <section className="shell mt-16" aria-labelledby="notes">
           <SectionTitle
             id="notes"
             aside={
@@ -212,7 +175,7 @@ export default function Home() {
           </SectionTitle>
           <ul className="mt-2">
             {notes.map((n) => (
-              <li key={n.slug} className="border-b border-line py-6">
+              <li key={n.slug} className="border-b border-line py-4">
                 <Link href={`/notes/${n.slug}/`} className="group grid gap-2 md:grid-cols-[12rem_1fr] md:gap-8">
                   <span className="text-[0.95rem] text-muted">{formatDate(n.date)}</span>
                   <span>
@@ -230,8 +193,8 @@ export default function Home() {
       )}
 
       {/* Contact */}
-      <section className="shell mt-24" aria-labelledby="contact">
-        <div className="border-t border-ink pt-10 md:grid md:grid-cols-12 md:gap-12">
+      <section className="shell mt-16" aria-labelledby="contact">
+        <div className="border-t border-ink pt-8 md:grid md:grid-cols-12 md:gap-12">
           <h2 id="contact" className="text-[clamp(1.9rem,1.4rem+2vw,2.9rem)] leading-[1.1] md:col-span-7">
             Hiring for a backend or full-stack role? I&rsquo;d like to hear about it.
           </h2>

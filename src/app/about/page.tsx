@@ -53,23 +53,23 @@ export default function AboutPage() {
   return (
     <div className="shell">
       <PageHeader title="About">
-        <div className="mt-8 flex items-center gap-5">
+        <div className="mt-6 flex items-center gap-5">
           <Image
             src={profile.photo}
             alt={`Portrait of ${profile.name}`}
             width={200}
             height={200}
-            className="h-20 w-20 rounded-full border border-line object-cover"
+            className="h-16 w-16 rounded-full border border-line object-cover"
             priority
           />
-          <p className="max-w-xl text-lg">
+          <p className="max-w-xl text-[1.0625rem] md:text-lg">
             I&rsquo;m a backend-focused software engineer in {profile.location}. I like systems that keep working when nobody is watching
             them, and I like being responsible for them after launch.
           </p>
         </div>
       </PageHeader>
 
-      <section className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20" aria-label="Background">
+      <section className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16" aria-label="Background">
         <div className="prose">
           <p>
             My day job is core banking. At Millennium Information Solution I work on AbabilNG, a large Java platform used by Islamic
@@ -91,7 +91,7 @@ export default function AboutPage() {
           <SectionTitle>Path so far</SectionTitle>
           <ol className="mt-2">
             {journey.map((j) => (
-              <li key={j.text} className="grid grid-cols-[4.5rem_1fr] gap-4 border-b border-line py-4">
+              <li key={j.text} className="grid grid-cols-[4.5rem_1fr] gap-4 border-b border-line py-3">
                 <span className="tabular-nums text-muted">{j.when}</span>
                 <span>{j.text}</span>
               </li>
@@ -100,21 +100,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mt-20" aria-labelledby="how">
+      <section className="mt-14" aria-labelledby="how">
         <SectionTitle id="how">How I work</SectionTitle>
-        <div className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
+        <div className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
           {principles.map((p) => (
             <div key={p.title}>
-              <h3 className="text-xl">{p.title}</h3>
-              <p className="mt-2 leading-relaxed">{p.body}</p>
+              <h3 className="text-lg">{p.title}</h3>
+              <p className="mt-1 text-[0.98rem] leading-relaxed">{p.body}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mt-20" aria-labelledby="interests">
+      <section className="mt-14" aria-labelledby="interests">
         <SectionTitle id="interests">What I&rsquo;m interested in</SectionTitle>
-        <p className="mt-6 max-w-2xl">
+        <p className="mt-4 max-w-2xl">
           Multi-tenant SaaS architecture, database design and performance, permission models for hierarchical organisations, and
           the operational side of running small products well.
         </p>

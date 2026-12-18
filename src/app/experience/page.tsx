@@ -78,7 +78,7 @@ export default function ExperiencePage() {
         ))}
       </ol>
 
-      <section className="mt-20 grid gap-16 md:grid-cols-2" aria-label="Education and certificates">
+      <section className="mt-14 grid gap-10 md:grid-cols-2 md:gap-16" aria-label="Education and certificates">
         <div>
           <SectionTitle>Education and training</SectionTitle>
           <ul className="mt-2">
