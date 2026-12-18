@@ -1,0 +1,127 @@
+import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
+import { certificates, education, experience } from "@/content/experience";
+import { PageHeader, SectionTitle } from "@/components/ui";
+import { Known } from "@/components/Todo";
+import { period } from "@/lib/dates";
+
+export const metadata: Metadata = {
+  title: "Experience",
+  description: "Career timeline: Revolop Technologies, Millennium Information Solution and Al-Khwarizmi Software Lab.",
+  alternates: { canonical: "/experience/" },
+};
+
+export default function ExperiencePage() {
+  return (
+    <div className="shell">
+      <PageHeader
+        title="Experience"
+        lede="Six years of building software: core banking at work, SaaS products and client systems at my own company."
+      />
+
+      <ol className="mt-4">
+        {experience.map((r) => (
+          <li key={r.company} className="grid gap-4 border-b border-line py-12 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-12">
+            <div className="text-[0.95rem]">
+              <p className="tabular-nums text-ink">
+                {period(r.start, r.end)}
+              </p>
+              <p className="mt-1 text-muted">
+                <Known value={r.location} inline render={(s) => s} />
+              </p>
+            </div>
+            <div>
+              <h2 className="text-[1.75rem] leading-tight">{r.position}</h2>
+              <p className="mt-1 text-lg text-ink">
+                {r.companyUrl ? (
+                  <a href={r.companyUrl} target="_blank" rel="noopener" className="link inline-flex items-center gap-1">
+                    {r.company} <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                ) : (
+                  r.company
+                )}
+              </p>
+              <p className="mt-4 max-w-2xl">{r.summary}</p>
+
+              <ul className="mt-5 max-w-2xl space-y-2">
+                {r.responsibilities.map((item, i) => (
+                  <li key={i} className="flex gap-3">
+                    <Known
+                      value={item}
+                      render={(v) => (
+                        <>
+                          <span aria-hidden="true" className="mt-[0.8em] h-px w-3 shrink-0 bg-muted" />
+                          <span>{v}</span>
+                        </>
+                      )}
+                    />
+                  </li>
+                ))}
+              </ul>
+
+              {r.outcomes.length > 0 && (
+                <div className="mt-6">
+                  <h3 className="font-sans text-base font-semibold text-ink">Outcomes</h3>
+                  <ul className="mt-2 max-w-2xl space-y-2">
+                    {r.outcomes.map((o, i) => (
+                      <li key={i}>
+                        <Known value={o} render={(v) => v} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <p className="mt-6 text-[0.95rem] text-muted">{r.stack.join(", ")}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <section className="mt-20 grid gap-16 md:grid-cols-2" aria-label="Education and certificates">
+        <div>
+          <SectionTitle>Education and training</SectionTitle>
+          <ul className="mt-2">
+            {education.map((e) => (
+              <li key={e.institution} className="border-b border-line py-5">
+                <p className="text-ink">
+                  <span className="font-medium">{e.credential}</span>
+                  <span className="text-muted">, {e.year}</span>
+                </p>
+                <p>
+                  {"url" in e && e.url ? (
+                    <a href={e.url} target="_blank" rel="noopener" className="link">
+                      {e.institution}
+                    </a>
+                  ) : (
+                    e.institution
+                  )}
+                </p>
+                <div className="mt-2 text-[0.95rem] text-muted">
+                  <Known value={e.detail} render={(v) => v} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <SectionTitle>Certificates</SectionTitle>
+          <ul className="mt-2">
+            {certificates.map((c) => (
+              <li key={c.title} className="flex items-baseline justify-between gap-4 border-b border-line py-4">
+                <span className="text-ink">{c.title}</span>
+                {c.url ? (
+                  <a href={c.url} target="_blank" rel="noopener" className="link inline-flex items-center gap-1 text-[0.95rem]">
+                    {c.issuer} <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span className="text-[0.95rem] text-muted">{c.issuer}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
+  );
+}

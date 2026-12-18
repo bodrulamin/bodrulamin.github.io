@@ -1,0 +1,363 @@
+import { todo, type Maybe } from "@/lib/todo";
+
+/**
+ * Case studies, written as engineering design docs.
+ *
+ * Sources: the product repos (revolop-institute-workspace, shongothon,
+ * revolop-commerce) and the public copy on revolop.com. Revolop's own
+ * publishing rules apply here too:
+ *   - screenshots come from demo tenants with made-up data, never a customer's
+ *   - a client that revolop.com keeps anonymous is never named
+ * Unknown facts (dates, your exact role, usage figures) are `todo(...)`.
+ */
+
+export type Screen = {
+  src: string;
+  alt: string;
+  caption: string;
+  /** desktop = 16:9-ish capture, phone/tablet = portrait device capture */
+  frame: "desktop" | "phone" | "tablet";
+  width: number;
+  height: number;
+};
+
+export type CaseStudy = {
+  slug: string;
+  name: string;
+  kind: string;
+  /** One line: what it is and who it's for. */
+  summary: string;
+  period: Maybe<string>;
+  role: Maybe<string>;
+  links: { label: string; href: string }[];
+  stack: readonly string[];
+  cover: Screen;
+  overview: string;
+  problem: string;
+  solution: string;
+  /** Plain-text diagram, rendered in a monospace figure. */
+  architecture: { diagram: string; notes: readonly string[] };
+  challenges: readonly { title: string; body: string }[];
+  decisions: readonly { decision: string; why: string; tradeoff: string }[];
+  outcomes: readonly Maybe<string>[];
+  screens: readonly Screen[];
+};
+
+const educspShot = (file: string, alt: string, caption: string): Screen => ({
+  src: `/work/educsp/${file}.webp`,
+  alt,
+  caption,
+  frame: "desktop",
+  width: 1440,
+  height: 780,
+});
+
+const phone = (file: string, alt: string, caption: string): Screen => ({
+  src: `/work/shongothon/${file}.webp`,
+  alt,
+  caption,
+  frame: "phone",
+  width: 780,
+  height: 1688,
+});
+
+export const caseStudies: readonly CaseStudy[] = [
+  {
+    slug: "educsp",
+    name: "EduCSP",
+    kind: "Multi-tenant SaaS for education",
+    summary:
+      "Admissions, attendance, fees, exams, guardian SMS and payroll in one system for schools, madrasas and coaching centres.",
+    period: todo("When EduCSP started, and if it's still in active development, e.g. '2025 to present'"),
+    role: todo("Your role on EduCSP, e.g. 'Founder. Designed the architecture and built the backend.'"),
+    links: [{ label: "educsp.com", href: "https://educsp.com" }],
+    stack: ["Java", "Quarkus", "Hibernate", "PostgreSQL", "Next.js", "TypeScript", "Revolop Core"],
+    cover: educspShot(
+      "dashboard",
+      "EduCSP admin dashboard with quick actions, today's attendance, classes running now and bills due",
+      "Admin dashboard. Demo institution with made-up data.",
+    ),
+    overview:
+      "EduCSP runs an educational institution end to end: student records and online admission, class and staff attendance, monthly fee billing with online payment, exams and results, SMS to guardians, payroll, accounts, and the institution's own public website. Each institution gets its own isolated tenant on its own subdomain.",
+    problem:
+      "A school, madrasa or coaching centre handles admissions, attendance, fees, exams and messages to guardians every working day. Kept in separate registers and tools, the same student is entered several times and the office spends its time reconciling them. The product had to serve very different kinds of institution without becoming a separate codebase for each, and adding a new institution had to be an everyday operation, not a deployment.",
+    solution:
+      "One codebase and one Docker image serve every institution, with one PostgreSQL database per tenant. New tenants are created from the platform admin screen while the system is running. The domain model is deliberately generic: academic sessions, levels and groups describe a school class, a coaching batch or a madrasa level alike, so there is no branching by institution type anywhere in the code. Optional modules such as payroll and funds are switched on per subscription with feature flags.",
+    architecture: {
+      diagram: `  <institution>.educsp.com
+            │
+            ▼
+  Next.js admin dashboard          TypeScript, @revolop/core
+            │  JWT
+            ▼
+  Quarkus API                      Java, com.revolop:revolop-core
+            │  tenant resolver, in order:
+            │   1. admin override (provisioning)
+            │   2. issuer of the verified JWT
+            │   3. tenant subdomain
+            │   4. ?tenant=  (before login only)
+            │   5. platform tenant
+            ▼
+  PostgreSQL   institute_<slug>    one database per institution`,
+      notes: [
+        "Hibernate database-per-tenant multi-tenancy, with datasources built at runtime as tenants are created.",
+        "On a tenant subdomain, a token whose issuer names a different tenant is rejected with 401.",
+        "Authentication, role-based access, storage, configuration and the dynamic form engine come from Revolop Core, the shared library also used by Revolop Commerce.",
+      ],
+    },
+    challenges: [
+      {
+        title: "Tenancy without leaking into shared code",
+        body: "Revolop Core is shared with another product, so it must not know tenants exist: no tenant_id columns and no tenant context inside it. All tenant machinery lives in EduCSP's own platform package. The shared library stays reusable, and tenancy stays a decision each product makes for itself.",
+      },
+      {
+        title: "Adding an institution without a deployment",
+        body: "Creating a tenant builds its database and datasource while the API keeps serving everyone else. No restart and no SSH session, which matters when onboarding is done by people who are not engineers.",
+      },
+      {
+        title: "Moving to subdomains without breaking logins",
+        body: "Institutions are moving from a shared domain with an institution code at login to their own subdomains. Both paths are supported at once, and the resolver order above is what lets them coexist.",
+      },
+      {
+        title: "One model for very different institutions",
+        body: "Schools, coaching centres and madrasas organise students differently. Instead of a code path per type, a small set of generic concepts (session, level, group, class offering) is configured per institution.",
+      },
+    ],
+    decisions: [
+      {
+        decision: "One database per tenant, not a tenant_id column",
+        why: "Strong isolation between institutions, simple queries with no tenant filter to forget, and an institution's data can be backed up or restored on its own.",
+        tradeoff: "More databases and connection pools to run, and every schema migration has to be applied to every tenant.",
+      },
+      {
+        decision: "Build on a shared core library",
+        why: "Login, permissions, storage and forms are solved once and fixed once for every product.",
+        tradeoff: "The library is versioned and pinned by each product, so changes to it need deliberate releases and upgrades.",
+      },
+      {
+        decision: "Feature flags for paid modules",
+        why: "Payroll and funds ship in the same build and are enabled per subscription, with no separate editions to maintain.",
+        tradeoff: "Every module must behave correctly when switched off, which has to be tested both ways.",
+      },
+    ],
+    outcomes: [
+      "In production at educsp.com, with each institution on its own subdomain",
+      "Integrated with SSLCommerz for online fee payment, ZKTeco fingerprint, card and face terminals for attendance, and SMS for guardians",
+      todo("Usage you can verify and are happy to publish, e.g. number of institutions or students"),
+    ],
+    screens: [
+      educspShot("students", "Student directory with IDs, classes and guardian contacts", "Students"),
+      educspShot(
+        "student-record",
+        "A student record with attendance, latest result and outstanding fees",
+        "Student record",
+      ),
+      educspShot("attendance", "Today's classes, each ready to take attendance", "Attendance"),
+      educspShot("fees", "Bills with billed, collected and unpaid totals", "Fees"),
+      educspShot("results", "Published results with merit positions, grades and GPA", "Results"),
+      educspShot("permissions", "A role's permissions grouped by module", "Role permissions"),
+    ],
+  },
+  {
+    slug: "shongothon",
+    name: "Shongothon",
+    kind: "Organisation management platform",
+    summary:
+      "Branches, committees and members for organisations that run through a national network, on Android and the web.",
+    period: todo("When Shongothon started, e.g. '2024 to present'"),
+    role: todo("Your role on Shongothon, e.g. 'Founder. Built the Quarkus backend and the Flutter app.'"),
+    links: [
+      { label: "shongothon.com", href: "https://shongothon.com" },
+      { label: "Web app", href: "https://app.shongothon.com" },
+    ],
+    stack: ["Java", "Quarkus", "PostgreSQL", "Flutter", "Cloudflare Workers", "GitLab CI"],
+    cover: phone(
+      "mobile-committee",
+      "A committee's member list with posts and contact buttons",
+      "Committee members. Fictional organisation and people.",
+    ),
+    overview:
+      "Shongothon gives an organisation one place for its structure: a tree of branches at configurable levels, committees at every branch, member records with their posts, and permissions that follow the hierarchy. Members reach each other through a contact directory, bulk SMS and voice calls. It runs on Android and the web from one Flutter codebase, and organisations can have their own branded app.",
+    problem:
+      "Membership organisations that operate through a branch network often keep each branch's records separately, on paper or in a spreadsheet a local officer maintains. There is no single place to see a branch's members, let alone the whole organisation's, and updating a member's details means finding whoever holds that branch's copy.",
+    solution:
+      "Every branch, committee and member lives in one system. Branches form a tree, and every record belongs to the branch that owns it. Rights are granted per action rather than by job title, and resolved against where a user sits in the tree, so authority in one branch does not reach upward into the branches above it.",
+    architecture: {
+      diagram: `  Flutter app             Branded WebView apps
+  (Android + web)         (one per organisation)
+          │                        │
+          └──── app.shongothon.com ┘   Cloudflare Worker:
+                       │               Flutter web + /api proxy
+                       │  JWT + organisation header
+                       ▼
+  Quarkus API          controller → service → repository
+                       permission calculation per request
+                       ▼
+  PostgreSQL           shared schema, rows scoped by organisation
+                       branch tree via parent_branch_id`,
+      notes: [
+        "Users can belong to several organisations, so the token carries identity only and the organisation context travels in a request header.",
+        "GET requests are cached by an interceptor in the app, network-first, so recently seen data stays readable on a weak connection.",
+        "The website and the web app are served from Cloudflare; the API and database run on a separate server deployed by GitLab CI.",
+      ],
+    },
+    challenges: [
+      {
+        title: "Permissions that follow the branch tree",
+        body: "What a user may do depends on where they sit relative to a branch, not only on their role. The resolver walks from the branch in question back towards the user's home branch, checking branch-specific and organisation-wide rights before allowing an action.",
+      },
+      {
+        title: "Each organisation's own vocabulary",
+        body: "Organisations name their levels, committees and posts differently. Each organisation can override any interface term, with a fallback from its own translation to the shared default to the key itself, cached per organisation and language.",
+      },
+      {
+        title: "A branded app without a separate codebase",
+        body: "Some organisations want an app under their own name and logo. A thin WebView shell is built per client from a small config file (name, application ID, colour, logo, starting branch). It opens the shared web app, so every web deploy reaches all of them at once; the shell is rebuilt only when it changes.",
+      },
+      {
+        title: "Testing on real-shaped data without real side effects",
+        body: "The test environment runs on a copy of the production database in a test mode: bulk SMS goes only to allow-listed numbers and voice calls are switched off, so a test cannot message real members.",
+      },
+    ],
+    decisions: [
+      {
+        decision: "Shared schema scoped by organisation, not a database per tenant",
+        why: "Members can belong to more than one organisation and switch between them in the app. One schema keeps that simple. EduCSP made the opposite choice because its tenants never overlap.",
+        tradeoff: "Isolation is enforced in code: every query must be scoped to the organisation, so access rules need careful review and tests.",
+      },
+      {
+        decision: "Flutter for Android and web from one codebase",
+        why: "One team can ship both platforms and keep features in step.",
+        tradeoff: "Flutter web is heavier on first load than a typical web app.",
+      },
+      {
+        decision: "WebView shells for branded apps",
+        why: "Each organisation gets its own app on the phone without a separate build of the whole product to maintain.",
+        tradeoff: "The shell needs native bridges for things a WebView cannot do alone: sharing generated files, the back button and file pickers.",
+      },
+    ],
+    outcomes: [
+      "Live at app.shongothon.com, with Shongothon Lite on Google Play",
+      "Branded apps delivered to client organisations from the same codebase",
+      todo("Usage you can verify and are happy to publish, e.g. organisations or members on the platform"),
+    ],
+    screens: [
+      phone("mobile-home", "Home screen listing the member's organisations", "Home"),
+      phone("mobile-members", "Scrolling a committee's members", "Member list"),
+      phone("mobile-branches", "A branch with its committees and child branches", "Branch"),
+    ],
+  },
+  {
+    slug: "revolop",
+    name: "Revolop Technologies",
+    kind: "Software company",
+    summary:
+      "A software company in Dhaka that builds its own SaaS products and custom software for clients, on a shared core library.",
+    period: todo("Founding month and year, e.g. 'Since 2024'"),
+    role: "Founder & CEO",
+    links: [{ label: "revolop.com", href: "https://www.revolop.com" }],
+    stack: ["Java", "Quarkus", "PostgreSQL", "Next.js", "TypeScript", "Flutter", "Docker", "GitLab CI", "Caddy"],
+    cover: {
+      src: "/work/revolop/merchant-dashboard-light.webp",
+      alt: "Revolop Commerce merchant dashboard",
+      caption: "Revolop Commerce merchant dashboard, demo store.",
+      frame: "desktop",
+      width: 1200,
+      height: 564,
+    },
+    overview:
+      "Revolop builds and runs four products of its own: Revolop Commerce for stores and marketplaces, EduCSP for educational institutions, Shongothon for branch-based organisations, and Revolop Ebook for publishers. Alongside them it builds custom software for clients, from online stores to offline kiosk apps.",
+    problem:
+      "A small company that builds several products and client systems cannot afford to solve sign-in, roles, file storage, settings and forms again for every one of them. Each repeat is more code to secure and more bugs to fix in several places.",
+    solution:
+      "The common platform is built once as Revolop Core, published as a Java library (com.revolop:revolop-core) and a TypeScript package (@revolop/core). It provides authentication, role-based access control, object storage, system configuration, feature flags, branding and a dynamic form engine. Products build their own domain on top of it.",
+    architecture: {
+      diagram: `                 Revolop Core
+   com.revolop:revolop-core      @revolop/core
+   (Java, Quarkus)               (TypeScript, Next.js)
+   auth, roles, storage, config, feature flags, forms
+            │                          │
+     ┌──────┴────────┐          ┌──────┴────────┐
+     │  EduCSP       │          │  Commerce     │
+     │  API + admin  │          │  API + admin  │
+     └───────────────┘          │  + storefront │
+                                └───────────────┘
+   Delivery: GitLab CI → Docker → Caddy / Traefik`,
+      notes: [
+        "Revolop Commerce runs on Quarkus with Java 25 and PostgreSQL, with a Next.js merchant console and storefront, SSLCommerz payments and Steadfast courier integration.",
+        "Products pin a released version of Revolop Core, so a change to the core reaches a product only when that product upgrades.",
+      ],
+    },
+    challenges: [
+      {
+        title: "Keeping the core generic",
+        body: "The core is used by products with different needs; EduCSP is multi-tenant by database, Commerce is not. Anything product-shaped, tenancy included, stays out of the core so that it never forces one product's decisions onto another.",
+      },
+      {
+        title: "Showing work without exposing clients",
+        body: "Every screenshot published by the company comes from a demo tenant with made-up data, and a client who has not agreed to be named is never named, logo or branded screen included.",
+      },
+    ],
+    decisions: [
+      {
+        decision: "Invest in a shared core before a third product",
+        why: "Fixes and features in sign-in, permissions and forms reach every product, and a new product starts with them already working.",
+        tradeoff: "Time spent on the core is time not spent on features, and its API has to stay stable for its users.",
+      },
+      {
+        decision: "Static sites and containers on owned infrastructure",
+        why: "Predictable costs and full control over deployment for a small team.",
+        tradeoff: "Operations, backups and upgrades are the team's own responsibility.",
+      },
+    ],
+    outcomes: [
+      "Products in production: educsp.com and shongothon.com",
+      "Client systems in production, including techsoukdhaka.com (a store on Revolop Commerce), bazarnibo.com (grocery delivery on web and mobile) and rofsansir.com",
+      todo("Facts you're happy to publish: team size, number of clients, year founded"),
+    ],
+    screens: [
+      {
+        src: "/work/revolop/orders-light.webp",
+        alt: "Revolop Commerce orders list with status and totals",
+        caption: "Commerce: orders",
+        frame: "desktop",
+        width: 1200,
+        height: 564,
+      },
+      {
+        src: "/work/revolop/inventory-light.webp",
+        alt: "Revolop Commerce stock levels across products",
+        caption: "Commerce: inventory",
+        frame: "desktop",
+        width: 1200,
+        height: 564,
+      },
+    ],
+  },
+];
+
+export function caseStudyBySlug(slug: string) {
+  return caseStudies.find((c) => c.slug === slug);
+}
+
+/** Smaller pieces of work, shown as a list rather than a case study. */
+export const otherWork = [
+  {
+    name: "AbabilNG",
+    context: "Millennium Information Solution",
+    body: "Backend services, REST APIs and data access for a large-scale Islamic core banking platform built on Java microservices.",
+    href: "https://mislbd.com/ababil/",
+  },
+  {
+    name: "SWIFT middleware integration",
+    context: "Millennium Information Solution",
+    body: "Validation, parsing and transformation of SWIFT financial messages between middleware and the core banking system, including work on processing performance.",
+    href: null as string | null,
+  },
+  {
+    name: "Shikkhon",
+    context: "Android app",
+    body: "An educational reading app with more than 10,000 downloads and a 4.9-star rating on Google Play.",
+    href: "https://play.google.com/store/apps/details?id=bodrulamin.shikkhon",
+  },
+] as const;

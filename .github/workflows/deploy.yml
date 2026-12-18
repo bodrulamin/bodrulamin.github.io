@@ -1,47 +1,32 @@
-name: deploy bodrulamin.github.io
+name: Deploy bodrulamin.com
 
+# Builds the static Next.js site and publishes out/ to the gh-pages branch.
+# Runs on pushes to master only (not on pull requests, so a PR never deploys).
 on:
   push:
-    branches:
-      - master
-  pull_request:
-    branches:
-      - master
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
-
     steps:
+      - uses: actions/checkout@v4
 
-      - name: Checkout Code
-        uses: actions/checkout@v3
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'npm'
+          node-version: 22
+          cache: npm
 
-      - name: Install Dependencies
-        run: npm ci
-
-      - name: Build Angular
-        run: npm run build -c=production
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: dist/bodrulamin.github.io/browser
-
-      - name: Deploy to firebase hosting
-        run: cd dist/bodrulamin.github.io/browser
-
-#      - uses: FirebaseExtended/action-hosting-deploy@v0
-#        with:
-#          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}"
-#          projectId: your-Firebase-project-ID
-#          channelId: live
-
-
+          publish_dir: out

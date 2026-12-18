@@ -1,27 +1,46 @@
-# BodrulaminWebApp
+# bodrulamin.com
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.3.
+Personal site of Bodrul Amin. Next.js 16, TypeScript, Tailwind CSS 4, fully static.
 
-## Development server
+```bash
+npm install
+npm run dev     # http://localhost:3000, shows placeholders and draft notes
+npm run build   # static export to out/
+```
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Updating content
 
-## Code scaffolding
+Everything on the site comes from `src/content/`. Components never hold copy.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+| File | What it controls |
+|---|---|
+| `profile.ts` | Name, headline, intro, email, links, "open to opportunities" status, contact form endpoint |
+| `experience.ts` | Career timeline, education, certificates |
+| `projects.ts` | Case studies (written as design docs) and the "other work" list |
+| `expertise.ts` | Technical expertise groups |
+| `notes/*.md` | Engineering notes. The file name is the URL. `draft: true` keeps a note off the live site |
 
-## Build
+### Placeholders
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Facts that aren't known yet are written as `todo("what is needed")`. In `npm run dev` each one
+shows as a yellow **Needs input** box; the production build hides them, so a placeholder never
+goes live. List them all with:
 
-## Running unit tests
+```bash
+grep -rn 'todo(' src/content
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Screenshots
 
-## Running end-to-end tests
+`public/work/` holds screenshots from demo tenants with made-up data. Never use a customer's
+screen, and never name a client that revolop.com keeps anonymous.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### Resume
 
-## Further help
+`public/Bodrul_Amin_resume.pdf` is what the Download resume buttons serve. Replace the file to update it.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Deploying
+
+Pushing to `master` runs `.github/workflows/deploy.yml`, which builds and publishes `out/` to the
+`gh-pages` branch. For a custom domain on GitHub Pages, add `public/CNAME` containing
+`bodrulamin.com`. On Cloudflare Pages instead: build command `npm run build`, output directory `out`.
