@@ -61,6 +61,16 @@ const phone = (file: string, alt: string, caption: string): Screen => ({
   height: 1688,
 });
 
+/** Shongothon Lite's Google Play screenshots (fictional "Test Organization"). */
+const play = (file: string, alt: string, caption: string): Screen => ({
+  src: `/work/shongothon/play-${file}.webp`,
+  alt,
+  caption,
+  frame: "phone",
+  width: 1080,
+  height: 1920,
+});
+
 export const caseStudies: readonly CaseStudy[] = [
   {
     slug: "educsp",
@@ -169,12 +179,13 @@ export const caseStudies: readonly CaseStudy[] = [
     links: [
       { label: "shongothon.com", href: "https://shongothon.com" },
       { label: "Web app", href: "https://app.shongothon.com" },
+      { label: "Google Play (Lite)", href: "https://play.google.com/store/apps/details?id=com.shongothon.lite" },
     ],
     stack: ["Java", "Quarkus", "PostgreSQL", "Flutter", "Cloudflare Workers", "GitLab CI"],
-    cover: phone(
-      "mobile-committee",
-      "A committee's member list with posts and contact buttons",
-      "Committee members. Fictional organisation and people.",
+    cover: play(
+      "home",
+      "Home screen of a fictional organisation: its committee and division branches with member counts",
+      "Home. From the Google Play listing, fictional organisation.",
     ),
     overview:
       "Shongothon gives an organisation one place for its structure: a tree of branches at configurable levels, committees at every branch, member records with their posts, and permissions that follow the hierarchy. Members reach each other through a contact directory, bulk SMS and voice calls. It runs on Android and the web from one Flutter codebase, and organisations can have their own branded app.",
@@ -238,13 +249,24 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
     outcomes: [
       "Live at app.shongothon.com, with Shongothon Lite on Google Play",
+      "Shongothon Lite sends notices, voice messages and PDF circulars to chosen branch levels and posts, shows who has seen each one, and reminds the rest by SMS",
       "Branded apps delivered to client organisations from the same codebase",
       todo("Usage you can verify and are happy to publish, e.g. organisations or members on the platform"),
     ],
     screens: [
-      phone("mobile-home", "Home screen listing the member's organisations", "Home"),
+      play(
+        "notice",
+        "A notice with how many members have seen it, who is coming, replies, and a button to remind the rest by SMS",
+        "Notice with read status",
+      ),
+      play(
+        "send",
+        "Choosing recipients by branch level and post before sending a notice, voice message or PDF circular",
+        "Choosing who receives it",
+      ),
+      play("notices", "Sent notices with how many recipients have seen each one", "Sent notices"),
+      phone("mobile-committee", "A committee's member list with posts and contact buttons", "Committee members"),
       phone("mobile-members", "Scrolling a committee's members", "Member list"),
-      phone("mobile-branches", "A branch with its committees and child branches", "Branch"),
     ],
   },
   {
