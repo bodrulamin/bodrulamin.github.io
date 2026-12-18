@@ -65,17 +65,18 @@ export default function ResumePage() {
               <span className="text-muted">. {resume.focus}</span>
             </p>
           </div>
-          <ul className="grid gap-x-5 gap-y-0.5 text-[0.8rem] sm:grid-cols-2 sm:text-right">
+          {/* Two left-aligned columns, so the icons line up; the block sits at the right edge. */}
+          <ul className="grid gap-x-6 gap-y-1 text-[0.8rem] sm:grid-cols-[auto_auto] sm:justify-self-end">
             {contacts.map((x) => (
-              <li key={x.label} className="sm:justify-self-end">
+              <li key={x.label}>
                 {x.href ? (
                   <a href={x.href} className="inline-flex items-center gap-1.5 text-ink hover:text-accent">
-                    <span className="text-muted">{x.icon}</span>
+                    <span className="inline-flex w-3.5 justify-center text-muted">{x.icon}</span>
                     {x.label}
                   </a>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 text-ink">
-                    <span className="text-muted">{x.icon}</span>
+                    <span className="inline-flex w-3.5 justify-center text-muted">{x.icon}</span>
                     {x.label}
                   </span>
                 )}
