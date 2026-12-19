@@ -14,7 +14,7 @@ function yearsSinceMay2022(now = new Date()) {
 export const resume = {
   name: "Bodrul Amin",
   title: "Software Engineer",
-  focus: "Full-stack: Java and Spring Boot backends, Angular and Next.js front ends, for banking and SaaS",
+  focus: "Full-stack, Java and Spring Boot backend, for banking and SaaS",
 
   contact: {
     phone: "+8801725717136",
