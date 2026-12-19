@@ -83,7 +83,7 @@ export default function AboutPage() {
             <Link href="/work/">case studies</Link> explain both.
           </p>
           <p>
-            I&rsquo;m now looking for a full-time role where I can bring both: careful backend engineering and an end-to-end view of how systems are built and operated.
+            The work I enjoy most brings both together: careful backend engineering and an end-to-end view of how systems are built and operated.
           </p>
         </div>
 

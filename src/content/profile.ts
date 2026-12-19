@@ -40,7 +40,7 @@ export const profile = {
   openToOpportunities: true,
   /** Shown next to the status. Keep it honest and short. */
   opportunityNote:
-    "Open to backend engineering roles at established software companies in Bangladesh, and to remote roles with international teams.",
+    "Happy to talk about backend engineering roles, in Bangladesh or remote.",
 
   email: "bodrulaminiu@gmail.com",
   /** A hello@bodrulamin.com address would look more professional. */

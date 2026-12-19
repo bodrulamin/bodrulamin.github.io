@@ -2,8 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { CaseStudy, Screen } from "@/content/projects";
 
-/** "Open to opportunities" with a steady green dot. */
-export function Status({ label = "Open to opportunities" }: { label?: string }) {
+/** "Open to conversations" with a steady green dot. */
+export function Status({ label = "Open to conversations" }: { label?: string }) {
   return (
     <span className="inline-flex items-center gap-2 text-[0.95rem] text-body">
       <span className="relative inline-flex h-2.5 w-2.5" aria-hidden="true">
