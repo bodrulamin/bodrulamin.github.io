@@ -37,7 +37,7 @@ export default function ExperiencePage() {
               </p>
             </div>
             <div>
-              <h2 className="text-[1.75rem] leading-tight">{r.position}</h2>
+              <h2 className="text-2xl leading-tight">{r.position}</h2>
               <p className="mt-1 text-lg text-ink">
                 {r.companyUrl ? (
                   <a href={r.companyUrl} target="_blank" rel="noopener" className="link inline-flex items-center gap-1">
@@ -99,7 +99,7 @@ export default function ExperiencePage() {
             <p className="mt-1 text-muted">Own time</p>
           </div>
           <div>
-            <h2 className="text-[1.75rem] leading-tight">{independentWork.title}</h2>
+            <h2 className="text-2xl leading-tight">{independentWork.title}</h2>
             <p className="mt-4 max-w-2xl">{independentWork.summary}</p>
             <ul className="mt-5 max-w-2xl divide-y divide-line border-y border-line">
               {caseStudies.map((cs) => (

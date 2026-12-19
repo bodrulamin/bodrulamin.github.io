@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <div className="shell py-24 md:py-32">
       <p className="text-base text-muted">404</p>
-      <h1 className="mt-3 max-w-[18ch] text-display">This page isn&rsquo;t here.</h1>
+      <h1 className="mt-3 max-w-[18ch] text-hero">This page isn&rsquo;t here.</h1>
       <p className="mt-6 max-w-xl text-lg">
         The link may be old or mistyped. Everything on the site is reachable from the pages below.
       </p>

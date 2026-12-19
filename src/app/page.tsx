@@ -1,100 +1,92 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Download } from "lucide-react";
-import { profile, yearsOfExperience } from "@/content/profile";
+import { Download, Mail, MapPin } from "lucide-react";
+import { primaryEmail, profile, yearsOfExperience } from "@/content/profile";
 import { caseStudies, otherWork } from "@/content/projects";
 import { experience, independentWork } from "@/content/experience";
 import { expertise } from "@/content/expertise";
 import { getNotes, formatDate } from "@/lib/notes";
-import { Button, ProjectGrid, SectionTitle } from "@/components/ui";
+import { Button, ProjectGrid, SectionTitle, WorkList } from "@/components/ui";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { period } from "@/lib/dates";
 
 export default function Home() {
   const notes = getNotes().slice(0, 3);
-  const current = experience.filter((r) => r.end === null).reverse();
+  const email = primaryEmail();
+
+  const facts = [
+    { value: `${yearsOfExperience()}+ years`, label: `Professional experience, since ${profile.careerStart}` },
+    { value: "Core banking", label: "AbabilNG, at Millennium Information Solution" },
+    { value: `${caseStudies.length} projects`, label: "Independent, built in my own time" },
+    { value: "Java, Spring Boot", label: "Main stack, with Quarkus and PostgreSQL" },
+  ];
+
+  const contactLink = "inline-flex items-center gap-1.5 hover:text-accent hover:underline";
+  const contacts = (
+    <>
+      <li className="inline-flex items-center gap-1.5">
+        <MapPin size={15} aria-hidden="true" className="text-accent" /> {profile.location}
+      </li>
+      <li>
+        <a href={`mailto:${email}`} className={contactLink}>
+          <Mail size={15} aria-hidden="true" className="text-accent" /> {email}
+        </a>
+      </li>
+      <li>
+        <a href={profile.links.linkedin} target="_blank" rel="me noopener" className={contactLink}>
+          <LinkedInIcon size={15} /> LinkedIn
+        </a>
+      </li>
+      <li>
+        <a href={profile.links.github} target="_blank" rel="me noopener" className={contactLink}>
+          <GitHubIcon size={15} /> GitHub
+        </a>
+      </li>
+    </>
+  );
 
   return (
     <>
-      {/* Hero: who, what, and the two things a visitor came to do. */}
-      <section className="shell pb-12 pt-10 md:pb-16 md:pt-14">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
-          <div className="settle">
-            <p className="text-base text-ink">
-              <span className="font-semibold">{profile.name}</span>, {profile.role}
-              <span className="block text-muted sm:inline">
-                <span className="hidden sm:inline">. </span>
-                {profile.positioning}
-              </span>
-            </p>
-            <h1 className="mt-3 max-w-[28ch] text-hero">{profile.headline}</h1>
-            <ul aria-label="Primary stack" className="mt-5 flex flex-wrap gap-2">
-              {profile.techLine.map((t) => (
-                <li key={t} className="rounded-[3px] border border-line-strong bg-raised px-2.5 py-0.5 text-sm font-medium text-ink">
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 max-w-[38rem] text-lg leading-relaxed text-body">{profile.intro}</p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Button href="/work/">View engineering work</Button>
-              <Button href={profile.resumePdf} variant="secondary" download="Bodrul_Amin_resume.pdf">
-                <Download size={16} aria-hidden="true" /> Download resume (PDF)
-              </Button>
-              <span className="ml-1 flex items-center gap-1">
-                <a
-                  href={profile.links.linkedin}
-                  target="_blank"
-                  rel="me noopener"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded text-muted hover:text-ink"
-                  aria-label="LinkedIn profile"
-                >
-                  <LinkedInIcon size={19} />
-                </a>
-                <a
-                  href={profile.links.github}
-                  target="_blank"
-                  rel="me noopener"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded text-muted hover:text-ink"
-                  aria-label="GitHub profile"
-                >
-                  <GitHubIcon size={19} />
-                </a>
-              </span>
-            </div>
+      {/* Who, what, and the two things a visitor came to do. */}
+      <section className="shell settle pt-8 md:pt-12" aria-label="Introduction">
+        <div className="flex items-start gap-4 sm:items-center sm:gap-5">
+          <Image
+            src={profile.photo}
+            alt={`Portrait of ${profile.name}`}
+            width={200}
+            height={200}
+            priority
+            className="h-[5.5rem] w-[4.6rem] shrink-0 rounded-[6px] border border-line-strong object-cover sm:h-28 sm:w-[5.9rem]"
+          />
+          <div className="min-w-0">
+            <h1 className="text-hero">{profile.name}</h1>
+            <p className="mt-1 text-lg font-semibold leading-snug text-body">{profile.headline}</p>
+            <ul className="mt-2.5 hidden flex-wrap gap-x-5 gap-y-1 text-base text-muted sm:flex">{contacts}</ul>
           </div>
+        </div>
+        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-base text-muted sm:hidden">{contacts}</ul>
 
-          {/* A short spec sheet: the facts a recruiter scans for. */}
-          <dl className="settle-late self-end border-t border-ink text-base">
-            <div className="border-b border-line py-2.5">
-              <dt className="text-muted">Now</dt>
-              <dd className="mt-1 space-y-1 text-ink">
-                {current.map((r) => (
-                  <p key={r.company}>
-                    {r.position}, {r.company}
-                  </p>
-                ))}
-              </dd>
+        <p className="mt-6 max-w-[46rem]">{profile.intro}</p>
+
+        <dl className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {facts.map((f) => (
+            <div key={f.value} className="flex flex-col rounded-[4px] border border-t-2 border-line border-t-accent bg-sunken px-3.5 py-2.5">
+              <dt className="order-2 mt-0.5 text-sm text-muted">{f.label}</dt>
+              <dd className="font-bold text-accent-dark">{f.value}</dd>
             </div>
-            <div className="border-b border-line py-2.5">
-              <dt className="text-muted">Works with</dt>
-              <dd className="mt-1 text-ink">{profile.focus.join(", ")}</dd>
-            </div>
-            <div className="border-b border-line py-2.5">
-              <dt className="text-muted">Experience</dt>
-              <dd className="mt-1 text-ink">
-                {yearsOfExperience()}+ years, since {profile.careerStart}
-              </dd>
-            </div>
-            <div className="py-2.5">
-              <dt className="text-muted">Based in</dt>
-              <dd className="mt-1 text-ink">{profile.location}</dd>
-            </div>
-          </dl>
+          ))}
+        </dl>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Button href="/work/">View engineering work</Button>
+          <Button href={profile.resumePdf} variant="secondary" download="Bodrul_Amin_resume.pdf">
+            <Download size={16} aria-hidden="true" /> Download resume (PDF)
+          </Button>
         </div>
       </section>
 
       {/* Selected work */}
-      <section className="shell" aria-labelledby="work">
+      <section className="shell mt-12" aria-labelledby="work">
         <SectionTitle
           id="work"
           aside={
@@ -108,32 +100,12 @@ export default function Home() {
 
         <ProjectGrid projects={caseStudies} className="mt-6" />
 
-        <div className="mt-10">
-          <h3 className="font-sans text-base font-semibold text-ink">Also</h3>
-          <ul className="mt-3 grid gap-x-10 gap-y-4 md:grid-cols-3">
-            {otherWork.map((w) => (
-              <li key={w.name} className="border-t border-line pt-3">
-                <p className="font-serif text-lg text-ink">
-                  {w.href ? (
-                    <a href={w.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-accent">
-                      {w.name}
-                      <ArrowUpRight size={16} aria-hidden="true" />
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    w.name
-                  )}
-                </p>
-                <p className="text-sm text-muted">{w.context}</p>
-                <p className="mt-1 text-base">{w.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <h3 className="mt-8 text-base">Also</h3>
+        <WorkList items={otherWork} className="mt-3" />
       </section>
 
       {/* Experience snapshot */}
-      <section className="shell mt-16" aria-labelledby="experience">
+      <section className="shell mt-12" aria-labelledby="experience">
         <SectionTitle
           id="experience"
           aside={
@@ -144,38 +116,29 @@ export default function Home() {
         >
           Experience
         </SectionTitle>
-        <ul className="mt-2">
+        <ul className="mt-4 space-y-5">
           {experience.map((r) => (
-            <li key={r.company} className="grid gap-1 border-b border-line py-3.5 md:grid-cols-[12rem_1fr_auto] md:gap-8">
-              <p className="text-base tabular-nums text-muted">
-                {period(r.start, r.end)}
-              </p>
-              <p className="text-ink">
-                <span className="font-medium">{r.position}</span>, {r.company}
-              </p>
-              <p className="text-base text-muted md:text-right">{r.stack.slice(0, 3).join(", ")}</p>
+            <li key={r.company}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 className="text-[1.0625rem] text-ink">{r.position}</h3>
+                <p className="text-base tabular-nums text-muted">{period(r.start, r.end)}</p>
+              </div>
+              <p className="text-base italic text-muted">{r.company}</p>
+              <p className="mt-1.5 max-w-[46rem]">{r.summary}</p>
             </li>
           ))}
-          <li className="grid gap-1 border-b border-line py-3.5 md:grid-cols-[12rem_1fr_auto] md:gap-8">
-            <p className="text-base text-muted">Outside work</p>
-            <p className="text-ink">
-              <span className="font-medium">{independentWork.title}</span>:{" "}
-              {caseStudies.map((cs, i) => (
-                <span key={cs.slug}>
-                  {i > 0 && (i === caseStudies.length - 1 ? " and " : ", ")}
-                  <Link href={`/work/${cs.slug}/`} className="link">
-                    {cs.name}
-                  </Link>
-                </span>
-              ))}
-            </p>
-            <p className="text-base text-muted md:text-right">Java, Quarkus, PostgreSQL</p>
+          <li>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+              <h3 className="text-[1.0625rem] text-ink">{independentWork.title}</h3>
+              <p className="text-base text-muted">Outside work</p>
+            </div>
+            <p className="mt-1.5 max-w-[46rem]">{independentWork.summary}</p>
           </li>
         </ul>
       </section>
 
       {/* Expertise */}
-      <section className="shell mt-16" aria-labelledby="expertise">
+      <section className="shell mt-12" aria-labelledby="expertise">
         <SectionTitle
           id="expertise"
           aside={
@@ -187,14 +150,14 @@ export default function Home() {
           Technical skills
         </SectionTitle>
         <p className="mt-3 text-base text-muted">The highlighted ones are my main skills.</p>
-        <dl className="mt-2">
+        <dl className="mt-4 grid gap-x-10 gap-y-5 md:grid-cols-2">
           {expertise.map((g) => (
-            <div key={g.group} className="grid gap-x-8 gap-y-1 border-b border-line py-3.5 md:grid-cols-[13rem_1fr]">
+            <div key={g.group}>
               <dt className="font-semibold text-ink">{g.group}</dt>
-              <dd className="max-w-3xl">
+              <dd className="mt-1 text-base leading-relaxed">
                 {g.primary?.map((t) => (
                   <span key={t}>
-                    <strong className="mr-1 rounded-[3px] bg-accent-soft px-1.5 py-0.5 font-semibold text-ink">{t}</strong>
+                    <strong className="mr-1 rounded-[3px] bg-accent-soft px-1.5 py-0.5 font-semibold text-accent">{t}</strong>
                     <span className="sr-only">,</span>{" "}
                   </span>
                 ))}
@@ -207,7 +170,7 @@ export default function Home() {
 
       {/* Notes, only when something is published */}
       {notes.length > 0 && (
-        <section className="shell mt-16" aria-labelledby="notes">
+        <section className="shell mt-12" aria-labelledby="notes">
           <SectionTitle
             id="notes"
             aside={
@@ -224,7 +187,7 @@ export default function Home() {
                 <Link href={`/notes/${n.slug}/`} className="group grid gap-2 md:grid-cols-[12rem_1fr] md:gap-8">
                   <span className="text-base text-muted">{formatDate(n.date)}</span>
                   <span>
-                    <span className="font-serif text-xl text-ink group-hover:text-accent">
+                    <span className="font-semibold text-xl text-ink group-hover:text-accent">
                       {n.title}
                       {n.draft && <span className="ml-2 align-middle font-sans text-sm text-muted">(draft)</span>}
                     </span>
@@ -238,20 +201,16 @@ export default function Home() {
       )}
 
       {/* Contact */}
-      <section className="shell mt-16" aria-labelledby="contact">
-        <div className="border-t border-ink pt-8 md:grid md:grid-cols-12 md:gap-12">
-          <h2 id="contact" className="text-[clamp(1.9rem,1.4rem+2vw,2.9rem)] leading-[1.1] md:col-span-7">
-            Get in touch
-          </h2>
-          <div className="mt-6 md:col-span-5 md:mt-1">
-            <p>Questions about a project, a case study or anything on this site are welcome. Email is the quickest way to reach me.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/contact/">Get in touch</Button>
-              <Button href="/resume/" variant="secondary">
-                Read my resume
-              </Button>
-            </div>
-          </div>
+      <section className="shell mt-12" aria-labelledby="contact">
+        <SectionTitle id="contact">Get in touch</SectionTitle>
+        <p className="mt-4 max-w-[46rem]">
+          Questions about a project, a case study or anything on this site are welcome. Email is the quickest way to reach me.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Button href="/contact/">Get in touch</Button>
+          <Button href="/resume/" variant="secondary">
+            Read my resume
+          </Button>
         </div>
       </section>
     </>

@@ -11,12 +11,11 @@ export const metadata = pageMetadata({
   path: "/resume/",
 });
 
-/** Section heading: small navy label with a rule that runs to the edge. */
+/** Section heading: navy, on a navy rule. */
 function Heading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="flex items-center gap-3 font-serif text-[1.05rem] font-semibold leading-tight text-accent">
+    <h2 className="border-b-[1.5px] border-accent pb-0.5 text-[1rem] font-bold leading-tight text-accent">
       {children}
-      <span aria-hidden="true" className="h-px flex-1 bg-line-strong" />
     </h2>
   );
 }
@@ -45,7 +44,7 @@ export default function ResumePage() {
           <a
             href={resume.pdf}
             download="Bodrul_Amin_resume.pdf"
-            className="inline-flex items-center gap-2 rounded-[3px] border border-ink bg-ink px-4 py-2 text-base font-medium text-paper transition-colors hover:border-accent hover:bg-accent"
+            className="inline-flex items-center gap-2 rounded-[6px] border border-accent bg-accent px-4 py-2 text-base font-medium text-paper transition-colors hover:border-accent-dark hover:bg-accent-dark"
           >
             <Download size={15} aria-hidden="true" /> Download PDF
           </a>
@@ -59,7 +58,7 @@ export default function ResumePage() {
         {/* Header: name and title, then contact details in even columns underneath. */}
         <header className="border-b-2 border-ink pb-4">
           <div>
-            <h1 className="font-serif text-[2.35rem] font-medium leading-none tracking-[-0.015em] text-ink">{resume.name}</h1>
+            <h1 className="text-[2.1rem] font-bold leading-none text-accent">{resume.name}</h1>
             <p className="mt-2 text-[1rem] text-ink">
               <span className="font-semibold">{resume.title}</span>
               <span className="text-muted">. {resume.focus}</span>

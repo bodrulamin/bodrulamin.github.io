@@ -5,7 +5,7 @@ export function PrintButton({ children }: { children: React.ReactNode }) {
     <button
       type="button"
       onClick={() => window.print()}
-      className="inline-flex items-center gap-2 rounded-[3px] border border-line-strong px-5 py-2.5 text-base font-medium text-ink transition-colors hover:border-ink"
+      className="inline-flex items-center gap-2 rounded-[6px] border border-accent bg-paper px-4 py-2 text-base font-semibold text-accent transition-colors hover:border-ink"
     >
       {children}
     </button>

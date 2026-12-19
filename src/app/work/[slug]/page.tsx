@@ -47,7 +47,7 @@ function Section({
   collapsible?: boolean;
 }) {
   const heading = (
-    <h2 id={id} className="flex scroll-mt-28 items-baseline gap-4 text-[1.45rem] leading-tight">
+    <h2 id={id} className="flex scroll-mt-28 items-baseline gap-4 text-xl leading-tight">
       <span className="w-7 shrink-0 font-sans text-base tabular-nums text-muted">{index}</span>
       {title}
     </h2>
@@ -110,7 +110,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <p className="mt-4 max-w-2xl text-lg text-body">{cs.summary}</p>
 
         {/* At a glance: the whole story for a reader with thirty seconds. */}
-        <div className="mt-8 grid gap-6 rounded-[4px] border border-line bg-raised p-5 md:p-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-10">
+        <div className="mt-8 grid gap-6 rounded-[4px] border border-t-2 border-line border-t-accent bg-sunken p-5 md:p-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-10">
           <dl className="space-y-3 text-base">
             <div>
               <dt className="text-sm font-semibold text-ink">Problem</dt>
@@ -278,10 +278,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </div>
       </div>
 
-      <nav aria-label="Next case study" className="no-print mt-16 border-t border-ink pt-6">
+      <nav aria-label="Next case study" className="no-print mt-16 edge-card">
         <Link href={`/work/${next.slug}/`} className="group block">
           <span className="text-base text-muted">Next case study</span>
-          <span className="mt-1 block font-serif text-2xl text-ink group-hover:text-accent md:text-3xl">{next.name}</span>
+          <span className="mt-0.5 block text-xl font-bold text-accent-dark group-hover:underline">{next.name}</span>
         </Link>
       </nav>
     </article>

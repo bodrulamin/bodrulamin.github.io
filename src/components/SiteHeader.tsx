@@ -25,18 +25,18 @@ export function SiteHeader({ name, items }: { name: string; items: Item[] }) {
         Skip to content
       </a>
       <div className="shell flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="font-serif text-xl text-ink" aria-label={`${name}, home`}>
+        <Link href="/" className="text-lg font-bold text-accent-dark" aria-label={`${name}, home`}>
           {name}
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-7 text-base">
+          <ul className="flex items-center gap-0.5 rounded-[8px] bg-[#edf1f7] p-1 text-base">
             {items.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="text-muted transition-colors hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-1 aria-[current=page]:underline-offset-[0.45em]"
+                  className="block rounded-[6px] px-3 py-1 font-medium text-muted transition-colors hover:text-accent-dark aria-[current=page]:bg-paper aria-[current=page]:font-semibold aria-[current=page]:text-accent-dark aria-[current=page]:shadow-sm"
                 >
                   {item.label}
                 </Link>

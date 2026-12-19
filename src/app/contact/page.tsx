@@ -21,7 +21,7 @@ export default function ContactPage() {
       <div className="mt-12 grid gap-14 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-20">
         <aside>
           <h2 className="font-sans text-base font-semibold text-ink">Email</h2>
-          <p className="mt-2 font-serif text-2xl text-ink">
+          <p className="mt-2 font-semibold text-2xl text-ink">
             <a href={`mailto:${email}`} className="break-all hover:text-accent">
               {email}
             </a>

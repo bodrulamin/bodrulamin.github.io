@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { JetBrains_Mono, Newsreader, Schibsted_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BackToTop } from "@/components/BackToTop";
@@ -8,19 +8,10 @@ import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { nav, primaryEmail, profile } from "@/content/profile";
 import { getNotes } from "@/lib/notes";
 
-/** Editorial serif: headings and long-form reading. */
-const newsreader = Newsreader({
+/** Everything except code. */
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-newsreader",
-  axes: ["opsz"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-/** Interface text: navigation, labels, buttons, forms. */
-const schibsted = Schibsted_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-schibsted",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -52,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fafaf8",
+  themeColor: "#ffffff",
 };
 
 const personJsonLd = {
@@ -73,14 +64,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const email = primaryEmail();
 
   return (
-    <html lang="en" className={`${newsreader.variable} ${schibsted.variable} ${jetbrains.variable} antialiased`}>
+    <html lang="en" className={`${inter.variable} ${jetbrains.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
         <SiteHeader name={profile.name} items={items} />
-        <main id="main" className="flex-1">
+        <main id="main" className="sheet flex-1">
           {children}
         </main>
         <BackToTop />
-        <footer className="no-print mt-16 border-t border-line">
+        <footer className="no-print">
           <div className="shell flex flex-col gap-4 py-8 text-base text-muted md:flex-row md:items-center md:justify-between">
             <p>
               {profile.name}. Software engineer in {profile.location}.

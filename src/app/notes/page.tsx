@@ -61,7 +61,7 @@ export default function NotesPage() {
                   <span className="block">{n.readingMinutes} min read</span>
                 </span>
                 <span>
-                  <span className="font-serif text-2xl leading-snug text-ink group-hover:text-accent">
+                  <span className="font-semibold text-2xl leading-snug text-ink group-hover:text-accent">
                     {n.title}
                     {n.draft && <span className="ml-2 align-middle font-sans text-sm text-muted">(draft, not published)</span>}
                   </span>

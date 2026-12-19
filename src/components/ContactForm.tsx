@@ -86,7 +86,7 @@ export function ContactForm({ email, endpoint }: { email: string; endpoint: stri
         <button
           type="submit"
           disabled={state === "sending"}
-          className="inline-flex items-center rounded-[3px] border border-ink bg-ink px-5 py-2.5 font-medium text-paper transition-colors hover:border-accent hover:bg-accent disabled:opacity-60"
+          className="inline-flex items-center rounded-[6px] border border-accent bg-accent px-5 py-2.5 font-medium text-paper transition-colors hover:border-accent-dark hover:bg-accent-dark disabled:opacity-60"
         >
           {endpoint ? (state === "sending" ? "Sending…" : "Send message") : "Open in your email app"}
         </button>
