@@ -22,13 +22,11 @@ export const profile = {
   careerStartYear: 2022,
   careerStart: "May 2022",
   /** Shown under the name: the positioning line from the brief. */
-  positioning: "Full-stack engineer, strongest on the Java backend",
+  positioning: "Full-stack engineer, working mostly on the Java backend",
 
-  headline: "I engineer reliable full-stack systems for banking and SaaS.",
+  headline: "I build full-stack systems for banking and SaaS.",
   /** The tech line under the headline: the primary stack, in order. */
   techLine: ["Java", "Spring Boot", "Quarkus", "PostgreSQL", "Microservices", "Angular", "Next.js"],
-  /** The headline from the brief, kept for an easy switch. */
-  headlineAlt: "Building reliable software systems and scalable SaaS products.",
 
   intro:
     `Full-stack software engineer with ${yearsOfExperience()}+ years of professional experience building banking software, backend services and production systems in Java and Spring Boot, with Angular on the front end. Outside work I build independent projects from architecture to deployment: Quarkus APIs, Next.js web apps, Flutter mobile apps, payments and AI voice-call broadcasts.`,
@@ -39,10 +37,6 @@ export const profile = {
 
   focus: ["Java", "Spring Boot", "Quarkus", "Hibernate", "PostgreSQL", "Oracle"],
 
-  openToOpportunities: true,
-  /** Shown next to the status. Keep it honest and short. */
-  opportunityNote:
-    "Happy to talk about full-stack and backend engineering roles, in Bangladesh or remote.",
 
   email: "bodrulaminiu@gmail.com",
   /** A hello@bodrulamin.com address would look more professional. */

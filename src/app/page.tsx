@@ -5,7 +5,7 @@ import { caseStudies, otherWork } from "@/content/projects";
 import { experience, independentWork } from "@/content/experience";
 import { expertise } from "@/content/expertise";
 import { getNotes, formatDate } from "@/lib/notes";
-import { Button, ProjectGrid, SectionTitle, Status } from "@/components/ui";
+import { Button, ProjectGrid, SectionTitle } from "@/components/ui";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { period } from "@/lib/dates";
 
@@ -19,8 +19,7 @@ export default function Home() {
       <section className="shell pb-12 pt-10 md:pb-16 md:pt-14">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
           <div className="settle">
-            {profile.openToOpportunities && <Status />}
-            <p className="mt-5 text-[0.98rem] text-ink">
+            <p className="text-[0.98rem] text-ink">
               <span className="font-semibold">{profile.name}</span>, {profile.role}
               <span className="block text-muted sm:inline">
                 <span className="hidden sm:inline">. </span>
@@ -88,7 +87,7 @@ export default function Home() {
             </div>
             <div className="py-2.5">
               <dt className="text-muted">Based in</dt>
-              <dd className="mt-1 text-ink">{profile.location}, open to remote</dd>
+              <dd className="mt-1 text-ink">{profile.location}</dd>
             </div>
           </dl>
         </div>
@@ -243,10 +242,10 @@ export default function Home() {
       <section className="shell mt-16" aria-labelledby="contact">
         <div className="border-t border-ink pt-8 md:grid md:grid-cols-12 md:gap-12">
           <h2 id="contact" className="text-[clamp(1.9rem,1.4rem+2vw,2.9rem)] leading-[1.1] md:col-span-7">
-            Hiring for a full-stack or backend role? I&rsquo;d like to hear about it.
+            Get in touch
           </h2>
           <div className="mt-6 md:col-span-5 md:mt-1">
-            <p>{profile.opportunityNote}</p>
+            <p>Questions about a project, a case study or anything on this site are welcome. Email is the quickest way to reach me.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button href="/contact/">Get in touch</Button>
               <Button href="/resume/" variant="secondary">

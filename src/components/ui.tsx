@@ -2,19 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import type { CaseStudy, Screen } from "@/content/projects";
 
-/** "Open to conversations" with a steady green dot. */
-export function Status({ label = "Open to conversations" }: { label?: string }) {
-  return (
-    <span className="inline-flex items-center gap-2 text-[0.95rem] text-body">
-      <span className="relative inline-flex h-2.5 w-2.5" aria-hidden="true">
-        <span className="absolute inset-0 rounded-full bg-signal/25 scale-[1.9]" />
-        <span className="relative h-2.5 w-2.5 rounded-full bg-signal" />
-      </span>
-      {label}
-    </span>
-  );
-}
-
 type ButtonProps = {
   href: string;
   children: React.ReactNode;

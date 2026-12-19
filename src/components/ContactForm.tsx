@@ -67,7 +67,7 @@ export function ContactForm({ email, endpoint }: { email: string; endpoint: stri
       </div>
       <label className="block text-[0.95rem] font-medium text-ink">
         Subject
-        <input name="subject" placeholder="e.g. Senior backend role at your company" className={field} />
+        <input name="subject" placeholder="e.g. A question about one of the case studies" className={field} />
       </label>
       <label className="block text-[0.95rem] font-medium text-ink">
         Message

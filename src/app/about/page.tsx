@@ -6,7 +6,7 @@ import { PageHeader, SectionTitle } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "How Bodrul Amin got into software, and how he approaches backend and product engineering.",
+  description: "How I got into software, and how I approach backend and product engineering.",
   alternates: { canonical: "/about/" },
 };
 

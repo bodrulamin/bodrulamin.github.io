@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { profile, primaryEmail } from "@/content/profile";
 import { ContactForm } from "@/components/ContactForm";
 import { CopyEmail } from "@/components/CopyEmail";
-import { PageHeader, Status } from "@/components/ui";
+import { PageHeader } from "@/components/ui";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 
 export const metadata: Metadata = {
@@ -15,14 +15,7 @@ export default function ContactPage() {
   const email = primaryEmail();
   return (
     <div className="shell">
-      <PageHeader title="Contact" lede="The quickest way to reach me is email. For a role, a line about the team and the problem is plenty to start.">
-        {profile.openToOpportunities && (
-          <div className="mt-6">
-            <Status />
-            <p className="mt-2 text-[0.95rem] text-muted">{profile.opportunityNote}</p>
-          </div>
-        )}
-      </PageHeader>
+      <PageHeader title="Contact" lede="The quickest way to reach me is email. I read every message and reply as soon as I can." />
 
       <div className="mt-12 grid gap-14 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-20">
         <aside>
