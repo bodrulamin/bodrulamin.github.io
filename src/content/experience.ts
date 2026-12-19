@@ -7,6 +7,8 @@ export type Role = {
   location: Maybe<string>;
   start: Maybe<string>;
   end: string | null; // null = present
+  /** Titles held at this company, newest first, when there was a promotion. */
+  progression?: readonly { title: string; period: string }[];
   summary: string;
   responsibilities: readonly Maybe<string>[];
   /** Only outcomes that can be verified. */
@@ -25,6 +27,10 @@ export const experience: readonly Role[] = [
     location: "Mirpur-2, Dhaka",
     start: "May 2022",
     end: null,
+    progression: [
+      { title: "Software Engineer", period: "Aug 2024 – present" },
+      { title: "Assistant Software Engineer", period: "May 2022 – Jul 2024" },
+    ],
     summary:
       "Software engineer on AbabilNG, a large-scale Java platform for Islamic core banking, working mainly on its backend services and on the middleware that connects it to the SWIFT network.",
     responsibilities: [

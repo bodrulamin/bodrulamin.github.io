@@ -45,6 +45,17 @@ export default function ExperiencePage() {
                   r.company
                 )}
               </p>
+              {r.progression && (
+                <ol aria-label="Titles held" className="mt-3 space-y-0.5 text-[0.95rem]">
+                  {r.progression.map((t, i) => (
+                    <li key={t.title} className="flex flex-wrap gap-x-2">
+                      <span className={i === 0 ? "font-medium text-ink" : "text-body"}>{t.title}</span>
+                      <span className="tabular-nums text-muted">{t.period}</span>
+                      {i === 0 && r.progression!.length > 1 && <span className="text-muted">(promoted)</span>}
+                    </li>
+                  ))}
+                </ol>
+              )}
               <p className="mt-4 max-w-2xl">{r.summary}</p>
 
               <ul className="mt-5 max-w-2xl space-y-2">

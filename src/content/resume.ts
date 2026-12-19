@@ -32,7 +32,7 @@ export const resume = {
       company: "Millennium Information Solution Ltd.",
       href: "https://mislbd.com",
       role: "Software Engineer",
-      period: "May 2022 – Present",
+      period: "May 2022 – Present, promoted Aug 2024",
       points: [
         "Develop and maintain AbabilNG, a large-scale Java-based Islamic core banking platform",
         "Design and build microservices and RESTful APIs with Java, Spring Boot, Spring MVC, JPA and Hibernate",
