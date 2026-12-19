@@ -20,7 +20,7 @@ export default function ExperiencePage() {
     <div className="shell">
       <PageHeader
         title="Experience"
-        lede={`${yearsOfExperience()}+ years building backend systems in Java: core banking at Millennium Information Solution, and SaaS products designed, built and run alongside.`}
+        lede={`${yearsOfExperience()}+ years building backend systems in Java: core banking at Millennium Information Solution, and independent projects built in my own time.`}
       />
 
       <ol className="mt-4">
@@ -82,8 +82,8 @@ export default function ExperiencePage() {
         ))}
         <li className="grid gap-4 border-b border-line py-10 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-12">
           <div className="text-[0.95rem]">
-            <p className="text-ink">Alongside</p>
-            <p className="mt-1 text-muted">Independent</p>
+            <p className="text-ink">Outside work</p>
+            <p className="mt-1 text-muted">Own time</p>
           </div>
           <div>
             <h2 className="text-[1.75rem] leading-tight">{independentWork.title}</h2>

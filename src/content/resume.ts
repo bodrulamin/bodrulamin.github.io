@@ -25,7 +25,7 @@ export const resume = {
     location: "Bangladesh",
   },
 
-  summary: `Software engineer with ${yearsSinceMay2022()}+ years building enterprise software in Java, Spring Boot, microservices and relational databases. I work on AbabilNG, a large-scale Islamic core banking platform at Millennium Information Solution Ltd., across backend services, business logic, database work, security, performance and production support. Alongside it I design and build SaaS products, EduCSP and Shongothon.`,
+  summary: `Software engineer with ${yearsSinceMay2022()}+ years building enterprise software in Java, Spring Boot, microservices and relational databases. I work on AbabilNG, a large-scale Islamic core banking platform at Millennium Information Solution Ltd., across backend services, business logic, database work, security, performance and production support. Outside work I build independent projects, including EduCSP and Shongothon.`,
 
   experience: [
     {

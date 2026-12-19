@@ -26,7 +26,7 @@ const journey = [
   },
   {
     when: "Now",
-    text: "Alongside banking work, designing and building SaaS products: EduCSP, Shongothon, Revolop Commerce and HomeoChamber.",
+    text: "Alongside banking work, building independent projects in my own time: EduCSP, Shongothon, Revolop Commerce and HomeoChamber.",
   },
 ];
 
@@ -77,13 +77,13 @@ export default function AboutPage() {
             work on authorization with Spring Security and JWT, and help investigate production issues when they happen.
           </p>
           <p>
-            Outside it, I design and build SaaS products. That is where I learned the other half of the job: deciding what to build,
-            designing for many customers at once, and running the systems afterwards. EduCSP and Shongothon are both multi-tenant
+            Outside work, I build full-stack projects in my own time to go deeper into system design. That is where I learned the
+            other half of the job: designing for many customers at once, and keeping systems healthy after release. EduCSP and Shongothon are both multi-tenant
             products, and they made opposite tenancy choices for good reasons. The{" "}
             <Link href="/work/">case studies</Link> explain both.
           </p>
           <p>
-            I&rsquo;m now looking for a team where I can bring both sides: careful backend engineering and an owner&rsquo;s view of the product.
+            I&rsquo;m now looking for a full-time role where I can bring both: careful backend engineering and an end-to-end view of how systems are built and operated.
           </p>
         </div>
 
@@ -116,7 +116,7 @@ export default function AboutPage() {
         <SectionTitle id="interests">What I&rsquo;m interested in</SectionTitle>
         <p className="mt-4 max-w-2xl">
           Multi-tenant SaaS architecture, database design and performance, permission models for hierarchical organisations, and
-          the operational side of running small products well.
+          keeping production systems healthy.
         </p>
       </section>
     </div>

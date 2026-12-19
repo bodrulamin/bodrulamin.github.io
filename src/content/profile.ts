@@ -29,11 +29,11 @@ export const profile = {
   headlineAlt: "Building reliable software systems and scalable SaaS products.",
 
   intro:
-    `Software engineer with ${yearsOfExperience()}+ years in Java and Spring Boot. At Millennium Information Solution I work on AbabilNG, an Islamic core banking platform. Alongside it I design and build SaaS products end to end: EduCSP for schools, Shongothon for organisations that run through branches, Revolop Commerce for online shops and HomeoChamber for doctors.`,
+    `Software engineer with ${yearsOfExperience()}+ years in Java and Spring Boot. At Millennium Information Solution I work on AbabilNG, an Islamic core banking platform. Outside work I build independent projects end to end: EduCSP for schools, Shongothon for organisations that run through branches, Revolop Commerce for online shops and HomeoChamber for doctors.`,
 
   /** Short line used in metadata and social previews. */
   description:
-    `Bodrul Amin is a software engineer in Bangladesh with ${yearsOfExperience()}+ years building backend systems in Java and Spring Boot: core banking at Millennium Information Solution, and multi-tenant SaaS products such as EduCSP, Shongothon, Revolop Commerce and HomeoChamber.`,
+    `Bodrul Amin is a software engineer in Bangladesh with ${yearsOfExperience()}+ years building backend systems in Java and Spring Boot: core banking at Millennium Information Solution, and independent multi-tenant projects such as EduCSP, Shongothon, Revolop Commerce and HomeoChamber.`,
 
   focus: ["Java", "Spring Boot", "Quarkus", "Hibernate", "PostgreSQL", "Oracle"],
 

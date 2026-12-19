@@ -151,7 +151,7 @@ export default function Home() {
             </li>
           ))}
           <li className="grid gap-1 border-b border-line py-3.5 md:grid-cols-[12rem_1fr_auto] md:gap-8">
-            <p className="text-[0.95rem] text-muted">Alongside</p>
+            <p className="text-[0.95rem] text-muted">Outside work</p>
             <p className="text-ink">
               <span className="font-medium">{independentWork.title}</span>:{" "}
               {caseStudies.map((cs, i) => (

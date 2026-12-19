@@ -48,9 +48,9 @@ export const experience: readonly Role[] = [
  * repositories' commit history.
  */
 export const independentWork = {
-  title: "Independent SaaS product development",
+  title: "Independent projects",
   summary:
-    "Alongside my job I design, build and run SaaS products in production, from the architecture and the Java backend to the web and mobile apps and the deployments.",
+    "Full-stack products I build outside working hours to go deeper into system design, from the architecture and the Java backend to the web and mobile apps and the deployments.",
   products: ["educsp", "shongothon", "revolop-commerce"],
 } as const;
 
