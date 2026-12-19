@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { profile, primaryEmail } from "@/content/profile";
 import { ContactForm } from "@/components/ContactForm";
 import { CopyEmail } from "@/components/CopyEmail";
 import { PageHeader } from "@/components/ui";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
-  description: "Get in touch with Bodrul Amin about backend and full-stack software engineering roles.",
-  alternates: { canonical: "/contact/" },
-};
+  description:
+    "Contact Bodrul Amin, software engineer in Bangladesh, with questions about a project or a case study. Email is the quickest way.",
+  path: "/contact/",
+});
 
 export default function ContactPage() {
   const email = primaryEmail();

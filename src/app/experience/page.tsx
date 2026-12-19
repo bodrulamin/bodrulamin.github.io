@@ -1,19 +1,21 @@
-import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { certificates, education, experience, independentWork } from "@/content/experience";
 import { caseStudies } from "@/content/projects";
 import { yearsOfExperience } from "@/content/profile";
 import { known } from "@/lib/todo";
+import { expertise } from "@/content/expertise";
 import { PageHeader, SectionTitle } from "@/components/ui";
 import { Known } from "@/components/Todo";
 import { period } from "@/lib/dates";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Experience",
-  description: "Career timeline at Millennium Information Solution, with education and certificates.",
-  alternates: { canonical: "/experience/" },
-};
+export const metadata = pageMetadata({
+  title: "Experience in Java and core banking",
+  description:
+    "Software engineer at Millennium Information Solution since May 2022, working on core banking in Java and Spring Boot. Also education and certificates.",
+  path: "/experience/",
+});
 
 export default function ExperiencePage() {
   return (
@@ -26,7 +28,7 @@ export default function ExperiencePage() {
       <ol className="mt-4">
         {experience.map((r) => (
           <li key={r.company} className="grid gap-4 border-b border-line py-10 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-12">
-            <div className="text-[0.95rem]">
+            <div className="text-base">
               <p className="tabular-nums text-ink">
                 {period(r.start, r.end)}
               </p>
@@ -46,7 +48,7 @@ export default function ExperiencePage() {
                 )}
               </p>
               {r.progression && (
-                <ol aria-label="Titles held" className="mt-3 space-y-0.5 text-[0.95rem]">
+                <ol aria-label="Titles held" className="mt-3 space-y-0.5 text-base">
                   {r.progression.map((t, i) => (
                     <li key={t.title} className="flex flex-wrap gap-x-2">
                       <span className={i === 0 ? "font-medium text-ink" : "text-body"}>{t.title}</span>
@@ -87,12 +89,12 @@ export default function ExperiencePage() {
                 </div>
               )}
 
-              <p className="mt-6 text-[0.95rem] text-muted">{r.stack.join(", ")}</p>
+              <p className="mt-6 text-base text-muted">{r.stack.join(", ")}</p>
             </div>
           </li>
         ))}
         <li className="grid gap-4 border-b border-line py-10 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-12">
-          <div className="text-[0.95rem]">
+          <div className="text-base">
             <p className="text-ink">Outside work</p>
             <p className="mt-1 text-muted">Own time</p>
           </div>
@@ -105,14 +107,26 @@ export default function ExperiencePage() {
                   <Link href={`/work/${cs.slug}/`} className="link font-medium">
                     {cs.name}
                   </Link>
-                  <span className="ml-2 text-[0.95rem] text-muted">{cs.kind}</span>
-                  {known(cs.role) && <span className="mt-0.5 block text-[0.95rem]">{cs.role}.</span>}
+                  <span className="ml-2 text-base text-muted">{cs.kind}</span>
+                  {known(cs.role) && <span className="mt-0.5 block text-base">{cs.role}.</span>}
                 </li>
               ))}
             </ul>
           </div>
         </li>
       </ol>
+
+      <section className="mt-14" aria-labelledby="skills-used">
+        <SectionTitle id="skills-used">Where I used each skill</SectionTitle>
+        <dl className="mt-2">
+          {expertise.map((g) => (
+            <div key={g.group} className="grid gap-x-12 gap-y-1 border-b border-line py-3.5 md:grid-cols-[14rem_minmax(0,1fr)]">
+              <dt className="font-medium text-ink">{g.group}</dt>
+              <dd className="max-w-2xl text-base">{g.evidence}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <section className="mt-14 grid gap-10 md:grid-cols-2 md:gap-16" aria-label="Education and certificates">
         <div>
@@ -133,7 +147,7 @@ export default function ExperiencePage() {
                     e.institution
                   )}
                 </p>
-                <div className="mt-2 text-[0.95rem] text-muted">
+                <div className="mt-2 text-base text-muted">
                   <Known value={e.detail} render={(v) => v} />
                 </div>
               </li>
@@ -147,11 +161,11 @@ export default function ExperiencePage() {
               <li key={c.title} className="flex items-baseline justify-between gap-4 border-b border-line py-4">
                 <span className="text-ink">{c.title}</span>
                 {c.url ? (
-                  <a href={c.url} target="_blank" rel="noopener" className="link inline-flex items-center gap-1 text-[0.95rem]">
+                  <a href={c.url} target="_blank" rel="noopener" className="link inline-flex items-center gap-1 text-base">
                     {c.issuer} <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 ) : (
-                  <span className="text-[0.95rem] text-muted">{c.issuer}</span>
+                  <span className="text-base text-muted">{c.issuer}</span>
                 )}
               </li>
             ))}

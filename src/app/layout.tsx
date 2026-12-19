@@ -81,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <BackToTop />
         <footer className="no-print mt-16 border-t border-line">
-          <div className="shell flex flex-col gap-4 py-8 text-[0.95rem] text-muted md:flex-row md:items-center md:justify-between">
+          <div className="shell flex flex-col gap-4 py-8 text-base text-muted md:flex-row md:items-center md:justify-between">
             <p>
               {profile.name}. Software engineer in {profile.location}.
             </p>

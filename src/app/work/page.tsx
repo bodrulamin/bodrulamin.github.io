@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { caseStudies, otherWork } from "@/content/projects";
 import { PageHeader, ProjectGrid, SectionTitle } from "@/components/ui";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Case studies: EduCSP, Shongothon, Revolop Commerce and HomeoChamber, plus core banking work on AbabilNG.",
-  alternates: { canonical: "/work/" },
-};
+export const metadata = pageMetadata({
+  title: "Case studies and projects",
+  description:
+    "Case studies: EduCSP, Shongothon, Revolop Commerce and HomeoChamber, plus core banking work on AbabilNG.",
+  path: "/work/",
+});
 
 export default function WorkPage() {
   return (

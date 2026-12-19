@@ -1,8 +1,9 @@
 /**
  * Technical skills, grouped. Each group lists only what appears in real work
  * (resume, product repos). `evidence` says where, so the list stays honest
- * when it changes. `primary` marks the skills used every day, which the page
- * shows with more weight. No percentage bars: they measure nothing.
+ * when it changes; the Experience page shows it. `primary` marks the main
+ * skills, which the home page highlights: keep it to about six in total, or
+ * the highlight stops meaning anything. No percentage bars: they measure nothing.
  */
 export type SkillGroup = {
   group: string;
@@ -25,14 +26,13 @@ export const expertise: readonly SkillGroup[] = [
   },
   {
     group: "Frontend and mobile",
-    primary: ["Angular", "Next.js", "TypeScript"],
-    items: ["AngularJS", "PrimeNG", "TanStack Query", "JavaScript", "Flutter"],
+    primary: ["Angular"],
+    items: ["Next.js", "TypeScript", "AngularJS", "PrimeNG", "TanStack Query", "JavaScript", "Flutter"],
     evidence: "Angular at Millennium; Next.js in EduCSP, Revolop Commerce and HomeoChamber; Flutter in Shongothon",
   },
   {
     group: "Integrations",
-    primary: ["AI voice (ElevenLabs)", "Voice-call broadcast"],
-    items: ["SMS gateways", "SSLCommerz payments", "Courier API (Steadfast)", "Signed webhooks", "ZKTeco attendance devices"],
+    items: ["AI voice (ElevenLabs)", "Voice-call broadcast", "SMS gateways", "SSLCommerz payments", "Courier API (Steadfast)", "Signed webhooks", "ZKTeco attendance devices"],
     evidence: "ElevenLabs text-to-speech and bulk voice calls in EduCSP, Shongothon and HomeoChamber; payments and devices in EduCSP and Revolop Commerce",
   },
   {
@@ -43,14 +43,12 @@ export const expertise: readonly SkillGroup[] = [
   },
   {
     group: "Architecture",
-    primary: ["Microservices", "Multi-tenant SaaS"],
-    items: ["Database-per-tenant isolation", "Hierarchical access control", "Event-driven updates", "Shared platform libraries"],
+    items: ["Microservices", "Multi-tenant SaaS", "Database-per-tenant isolation", "Hierarchical access control", "Event-driven updates", "Shared platform libraries"],
     evidence: "AbabilNG, EduCSP, Shongothon, Revolop Commerce, HomeoChamber",
   },
   {
     group: "DevOps and tools",
-    primary: ["Docker", "GitLab CI"],
-    items: ["AWS (EC2, S3)", "Git", "Linux", "Cloudflare", "Traefik and Caddy", "Maven"],
+    items: ["Docker", "GitLab CI", "AWS (EC2, S3)", "Git", "Linux", "Cloudflare", "Traefik and Caddy", "Maven"],
     evidence: "Docker and CI/CD at Millennium; GitLab CI deployments for the independent projects",
   },
   {

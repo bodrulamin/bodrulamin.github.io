@@ -31,9 +31,9 @@ export const profile = {
   intro:
     `Full-stack software engineer with ${yearsOfExperience()}+ years of professional experience building banking software, backend services and production systems in Java and Spring Boot, with Angular on the front end. Outside work I build independent projects from architecture to deployment: Quarkus APIs, Next.js web apps, Flutter mobile apps, payments and AI voice-call broadcasts.`,
 
-  /** Short line used in metadata and social previews. */
+  /** Short line used in metadata and social previews. Keep it under about 155 characters. */
   description:
-    `Bodrul Amin is a software engineer in Bangladesh with ${yearsOfExperience()}+ years building full-stack systems with a Java and Spring Boot backend: core banking at Millennium Information Solution, and independent multi-tenant projects such as EduCSP, Shongothon, Revolop Commerce and HomeoChamber.`,
+    "Bodrul Amin is a software engineer in Bangladesh, building full-stack systems in Java and Spring Boot for core banking and multi-tenant SaaS.",
 
   focus: ["Java", "Spring Boot", "Quarkus", "Hibernate", "PostgreSQL", "Oracle"],
 

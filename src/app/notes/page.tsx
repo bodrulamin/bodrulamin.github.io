@@ -3,13 +3,16 @@ import Link from "next/link";
 import { getNotes, formatDate } from "@/lib/notes";
 import { PageHeader } from "@/components/ui";
 import { showTodos } from "@/lib/todo";
+import { pageMetadata } from "@/lib/metadata";
 
 export function generateMetadata(): Metadata {
   const published = getNotes().some((n) => !n.draft);
   return {
-    title: "Engineering notes",
-    description: "Notes on backend engineering, Java and Spring Boot, databases and SaaS architecture, from real projects.",
-    alternates: { canonical: "/notes/" },
+    ...pageMetadata({
+      title: "Engineering notes",
+      description: "Notes on backend engineering, Java and Spring Boot, databases and SaaS architecture, from real projects.",
+      path: "/notes/",
+    }),
     // Until a note is published the page has nothing to offer a search engine.
     ...(published ? {} : { robots: { index: false, follow: true } }),
   };
@@ -37,7 +40,7 @@ export default function NotesPage() {
         lede="Backend engineering, databases and SaaS architecture, written from projects I've worked on."
       />
       {showTodos && (
-        <aside className="mt-8 rounded-[4px] border border-todo-line bg-todo p-5 text-[0.95rem] text-ink">
+        <aside className="mt-8 rounded-[4px] border border-todo-line bg-todo p-5 text-base text-ink">
           <p className="font-semibold">Writing list (development only, never published)</p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             {planned.map((t) => (
@@ -53,14 +56,14 @@ export default function NotesPage() {
           {notes.map((n) => (
             <li key={n.slug} className="border-b border-line py-8">
               <Link href={`/notes/${n.slug}/`} className="group grid gap-2 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10">
-                <span className="text-[0.95rem] text-muted">
+                <span className="text-base text-muted">
                   {formatDate(n.date)}
                   <span className="block">{n.readingMinutes} min read</span>
                 </span>
                 <span>
                   <span className="font-serif text-2xl leading-snug text-ink group-hover:text-accent">
                     {n.title}
-                    {n.draft && <span className="ml-2 align-middle font-sans text-xs text-muted">(draft, not published)</span>}
+                    {n.draft && <span className="ml-2 align-middle font-sans text-sm text-muted">(draft, not published)</span>}
                   </span>
                   <span className="mt-2 block max-w-2xl">{n.summary}</span>
                   {n.tags.length > 0 && <span className="mt-3 block text-sm text-muted">{n.tags.join(", ")}</span>}

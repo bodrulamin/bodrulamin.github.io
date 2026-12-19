@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import { Download, Globe, Mail, MapPin, Phone, Printer } from "lucide-react";
 import { resume } from "@/content/resume";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { PrintButton } from "@/components/PrintButton";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Resume",
   description:
     "One-page resume of Bodrul Amin, software engineer: Java and Spring Boot, core banking at Millennium Information Solution, and SaaS products.",
-  alternates: { canonical: "/resume/" },
-};
+  path: "/resume/",
+});
 
 /** Section heading: small navy label with a rule that runs to the edge. */
 function Heading({ children }: { children: React.ReactNode }) {
@@ -40,12 +40,12 @@ export default function ResumePage() {
   return (
     <div className="resume-page px-0 pb-16 pt-6 sm:px-5 md:pt-10">
       <div className="no-print mx-auto mb-5 flex max-w-[210mm] flex-wrap items-center justify-between gap-3 px-5 sm:px-0">
-        <p className="text-[0.95rem] text-muted">One page. The PDF is printed from this same page.</p>
+        <p className="text-base text-muted">One page. The PDF is printed from this same page.</p>
         <div className="flex flex-wrap gap-2.5">
           <a
             href={resume.pdf}
             download="Bodrul_Amin_resume.pdf"
-            className="inline-flex items-center gap-2 rounded-[3px] border border-ink bg-ink px-4 py-2 text-[0.92rem] font-medium text-paper transition-colors hover:border-accent hover:bg-accent"
+            className="inline-flex items-center gap-2 rounded-[3px] border border-ink bg-ink px-4 py-2 text-base font-medium text-paper transition-colors hover:border-accent hover:bg-accent"
           >
             <Download size={15} aria-hidden="true" /> Download PDF
           </a>

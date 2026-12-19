@@ -15,7 +15,7 @@ export function Button({ href, children, variant = "primary", download, external
     variant === "primary"
       ? "bg-ink text-paper hover:bg-accent border-ink hover:border-accent"
       : "bg-transparent text-ink border-line-strong hover:border-ink";
-  const className = `inline-flex items-center gap-2 rounded-[3px] border px-5 py-2.5 text-[0.95rem] font-medium transition-colors ${cls}`;
+  const className = `inline-flex items-center gap-2 rounded-[3px] border px-5 py-2.5 text-base font-medium transition-colors ${cls}`;
   if (download || external || href.startsWith("http") || href.startsWith("mailto:")) {
     return (
       <a
@@ -40,7 +40,7 @@ export function PageHeader({ title, lede, children }: { title: string; lede?: st
   return (
     <header className="border-b border-line pb-8 pt-10 md:pb-10 md:pt-14">
       <h1 className="text-[clamp(2rem,1.5rem+2vw,3rem)] leading-[1.08] tracking-[-0.015em]">{title}</h1>
-      {lede && <p className="mt-4 max-w-2xl text-[1.0625rem] text-body md:text-lg">{lede}</p>}
+      {lede && <p className="mt-4 max-w-2xl text-lg text-body">{lede}</p>}
       {children}
     </header>
   );
@@ -50,7 +50,7 @@ export function PageHeader({ title, lede, children }: { title: string; lede?: st
 export function SectionTitle({ id, children, aside }: { id?: string; children: React.ReactNode; aside?: React.ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-6 border-t border-ink pt-4">
-      <h2 id={id} className="text-2xl md:text-[1.75rem]">
+      <h2 id={id} className="scroll-mt-24 text-2xl md:text-[1.75rem]">
         {children}
       </h2>
       {aside}
@@ -59,13 +59,13 @@ export function SectionTitle({ id, children, aside }: { id?: string; children: R
 }
 
 /**
- * Case studies as a compact grid: every project visible at once, one click
- * to the full write-up. Desktop covers are cropped to the top of the screen;
+ * Case studies two to a row, so the screenshots are large enough to read,
+ * with one click to the full write-up. Desktop covers are cropped to the top of the screen;
  * phone apps show two screens side by side on a tinted panel.
  */
 export function ProjectGrid({ projects, className = "" }: { projects: readonly CaseStudy[]; className?: string }) {
   return (
-    <ul className={`grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 ${className}`}>
+    <ul className={`grid gap-x-8 gap-y-12 sm:grid-cols-2 ${className}`}>
       {projects.map((cs, i) => (
         <li key={cs.slug}>
           <Link href={`/work/${cs.slug}/`} className="group block">
@@ -79,7 +79,7 @@ export function ProjectGrid({ projects, className = "" }: { projects: readonly C
                       alt=""
                       width={s.width}
                       height={s.height}
-                      sizes="140px"
+                      sizes="(min-width: 640px) 220px, 40vw"
                       className="h-[110%] w-auto self-start rounded-[12px] border border-line"
                     />
                   ))}
@@ -91,21 +91,27 @@ export function ProjectGrid({ projects, className = "" }: { projects: readonly C
                   width={cs.cover.width}
                   height={cs.cover.height}
                   priority={i === 0}
-                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 1152px) 528px, (min-width: 640px) 50vw, 100vw"
                   className="h-full w-full object-cover object-left-top transition-transform duration-300 group-hover:scale-[1.02]"
                 />
               )}
             </div>
-            <p className="mt-4 text-sm text-muted">
-              {cs.kind}
-              {cs.stage && <span className="ml-2 rounded-[3px] border border-todo-line bg-todo px-1.5 py-px text-[0.78rem] font-medium text-ink">{cs.stage.split(":")[0]}</span>}
-            </p>
-            <h3 className="mt-1 text-2xl leading-tight group-hover:text-accent">{cs.name}</h3>
-            <p className="mt-2 text-[0.98rem] leading-relaxed">{cs.summary}</p>
+            {/* The link sits at the right of the name, and drops below it when the two do not fit on one line. */}
+            <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <div className="flex items-center gap-2.5">
+                <h3 className="text-2xl leading-tight group-hover:text-accent">{cs.name}</h3>
+                {cs.stage && (
+                  <span className="whitespace-nowrap rounded-[3px] border border-todo-line bg-todo px-1.5 py-px text-sm font-medium text-ink">
+                    {cs.stage.split(":")[0]}
+                  </span>
+                )}
+              </div>
+              <span className="whitespace-nowrap text-base font-medium text-ink underline decoration-line-strong underline-offset-[0.35em] group-hover:decoration-ink">
+                Read the case study<span className="sr-only"> for {cs.name}</span>
+              </span>
+            </div>
+            <p className="mt-2 text-base leading-relaxed">{cs.summary}</p>
             <p className="mt-2 text-sm text-muted">{cs.stack.slice(0, 4).join(", ")}</p>
-            <span className="mt-3 inline-block text-[0.95rem] font-medium text-ink underline decoration-line-strong underline-offset-[0.35em] group-hover:decoration-ink">
-              Read the case study<span className="sr-only"> for {cs.name}</span>
-            </span>
           </Link>
         </li>
       ))}

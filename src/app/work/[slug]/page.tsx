@@ -7,6 +7,7 @@ import { Shot } from "@/components/ui";
 import { CaseStudyDiagram, hasDiagram } from "@/components/diagrams/CaseStudyDiagrams";
 import { CaseStudyNav } from "@/components/CaseStudyNav";
 import { Known } from "@/components/Todo";
+import { pageMetadata } from "@/lib/metadata";
 import { known, showTodos } from "@/lib/todo";
 
 export function generateStaticParams() {
@@ -17,18 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const cs = caseStudyBySlug(slug);
   if (!cs) return {};
-  return {
-    title: `${cs.name}: case study`,
-    description: cs.summary,
-    alternates: { canonical: `/work/${cs.slug}/` },
-    openGraph: {
-      title: `${cs.name}: case study`,
-      description: cs.summary,
-      url: `/work/${cs.slug}/`,
-      // Setting openGraph here replaces the site default, so the share image is repeated.
-      images: ["/og.png"],
-    },
-  };
+  return pageMetadata({ title: cs.seoTitle, description: cs.summary, path: `/work/${cs.slug}/` });
 }
 
 /** Design-doc sections. The order is the reading order, so numbering is real. */
@@ -76,7 +66,7 @@ function Section({
       <details className="group/d">
         <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 [&::-webkit-details-marker]:hidden">
           {heading}
-          <span className="inline-flex shrink-0 items-center gap-1 text-[0.92rem] text-muted group-hover/d:text-ink">
+          <span className="inline-flex shrink-0 items-center gap-1 text-base text-muted group-hover/d:text-ink">
             <span className="group-open/d:hidden">Show</span>
             <span className="hidden group-open/d:inline">Hide</span>
             <ChevronDown size={16} aria-hidden="true" className="transition-transform group-open/d:rotate-180" />
@@ -107,21 +97,21 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   return (
     <article className="shell">
       <header className="pt-8 md:pt-10">
-        <Link href="/work/" className="inline-flex items-center gap-1.5 text-[0.95rem] text-muted hover:text-ink">
+        <Link href="/work/" className="inline-flex items-center gap-1.5 text-base text-muted hover:text-ink">
           <ArrowLeft size={15} aria-hidden="true" /> All work
         </Link>
-        <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.95rem] text-muted">
+        <h1 className="mt-6 text-hero">{cs.name}</h1>
+        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted">
           {cs.kind}
           {cs.stage && (
-            <span className="rounded-[3px] border border-todo-line bg-todo px-2 py-px text-[0.85rem] font-medium text-ink">{cs.stage}</span>
+            <span className="rounded-[3px] border border-todo-line bg-todo px-2 py-px text-sm font-medium text-ink">{cs.stage}</span>
           )}
         </p>
-        <h1 className="mt-1 text-hero">{cs.name}</h1>
-        <p className="mt-4 max-w-2xl text-[1.0625rem] text-body md:text-lg">{cs.summary}</p>
+        <p className="mt-4 max-w-2xl text-lg text-body">{cs.summary}</p>
 
         {/* At a glance: the whole story for a reader with thirty seconds. */}
         <div className="mt-8 grid gap-6 rounded-[4px] border border-line bg-raised p-5 md:p-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-10">
-          <dl className="space-y-3 text-[0.98rem]">
+          <dl className="space-y-3 text-base">
             <div>
               <dt className="text-sm font-semibold text-ink">Problem</dt>
               <dd className="mt-0.5">{firstSentence(cs.problem)}</dd>
@@ -137,7 +127,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </div>
             )}
           </dl>
-          <dl className="space-y-3 border-line text-[0.95rem] lg:border-l lg:pl-10">
+          <dl className="space-y-3 border-line text-base lg:border-l lg:pl-10">
             {(known(cs.role) || showTodos) && (
               <div>
                 <dt className="text-muted">My role</dt>
@@ -185,7 +175,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         )}
       </div>
 
-      <div className="mt-10 grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16">
+      <div className="mt-10 grid gap-6 lg:grid-cols-[14.5rem_minmax(0,1fr)] lg:gap-10">
         <CaseStudyNav sections={SECTIONS} />
 
         <div className="min-w-0 space-y-10">
@@ -206,7 +196,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <CaseStudyDiagram slug={cs.slug} />
             ) : (
               <figure>
-                <pre className="overflow-x-auto rounded-[4px] border border-line bg-sunken p-5 font-mono text-[0.8rem] leading-[1.55] text-ink md:text-[0.85rem]">
+                <pre className="overflow-x-auto rounded-[4px] border border-line bg-sunken p-5 font-mono text-sm leading-[1.55] text-ink">
                   {cs.architecture.diagram}
                 </pre>
                 <figcaption className="sr-only">Architecture of {cs.name}</figcaption>
@@ -270,7 +260,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </Section>
 
           <Section index={8} id="screens" title="Screens">
-            <p className="mb-4 text-[0.95rem] text-muted">Captured from demo data. No customer information is shown. Scroll sideways for more.</p>
+            <p className="mb-4 text-base text-muted">Captured from demo data. No customer information is shown. Scroll sideways for more.</p>
             <div
               tabIndex={0}
               aria-label={`${cs.name} screenshots`}
@@ -290,7 +280,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
       <nav aria-label="Next case study" className="no-print mt-16 border-t border-ink pt-6">
         <Link href={`/work/${next.slug}/`} className="group block">
-          <span className="text-[0.95rem] text-muted">Next case study</span>
+          <span className="text-base text-muted">Next case study</span>
           <span className="mt-1 block font-serif text-2xl text-ink group-hover:text-accent md:text-3xl">{next.name}</span>
         </Link>
       </nav>

@@ -13,7 +13,7 @@ export function CopyEmail({ email }: { email: string }) {
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
       }}
-      className="mt-3 inline-flex items-center gap-1.5 text-[0.95rem] text-muted hover:text-ink"
+      className="mt-3 inline-flex items-center gap-1.5 text-base text-muted hover:text-ink"
     >
       {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
       <span aria-live="polite">{copied ? "Copied" : "Copy address"}</span>

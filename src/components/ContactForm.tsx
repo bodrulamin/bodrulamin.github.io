@@ -56,20 +56,20 @@ export function ContactForm({ email, endpoint }: { email: string; endpoint: stri
   return (
     <form onSubmit={onSubmit} className="grid gap-5" noValidate={false}>
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block text-[0.95rem] font-medium text-ink">
+        <label className="block text-base font-medium text-ink">
           Name
           <input name="name" required autoComplete="name" className={field} />
         </label>
-        <label className="block text-[0.95rem] font-medium text-ink">
+        <label className="block text-base font-medium text-ink">
           Email
           <input name="email" type="email" required autoComplete="email" className={field} />
         </label>
       </div>
-      <label className="block text-[0.95rem] font-medium text-ink">
+      <label className="block text-base font-medium text-ink">
         Subject
         <input name="subject" placeholder="e.g. A question about one of the case studies" className={field} />
       </label>
-      <label className="block text-[0.95rem] font-medium text-ink">
+      <label className="block text-base font-medium text-ink">
         Message
         <textarea name="message" required rows={6} className={field} />
       </label>
@@ -78,7 +78,7 @@ export function ContactForm({ email, endpoint }: { email: string; endpoint: stri
         <input name="website" tabIndex={-1} autoComplete="off" />
       </label>
       {state === "error" && (
-        <p role="alert" className="text-[0.95rem] text-red-700">
+        <p role="alert" className="text-base text-red-700">
           {error}
         </p>
       )}

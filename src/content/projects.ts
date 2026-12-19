@@ -25,6 +25,8 @@ export type CaseStudy = {
   slug: string;
   name: string;
   kind: string;
+  /** Page title for search results: the name, then what people would search for. */
+  seoTitle: string;
   /** Maturity, shown as a label when the product is not yet proven in use. */
   stage?: string;
   /** One line: what it is and who it's for. */
@@ -88,6 +90,7 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: "educsp",
     name: "EduCSP",
     kind: "Multi-tenant SaaS for education",
+    seoTitle: "EduCSP: multi-tenant school management SaaS",
     summary:
       "Admissions, attendance, fees, exams, guardian SMS and payroll in one system for schools, madrasas and coaching centres.",
     period: todo("When EduCSP started, and if it's still in active development, e.g. '2025 to present'"),
@@ -189,6 +192,7 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: "shongothon",
     name: "Shongothon",
     kind: "Organisation management platform",
+    seoTitle: "Shongothon: organisation management platform",
     summary:
       "Branches, committees and members for organisations that run through a national network, on Android and the web.",
     period: todo("When Shongothon started, e.g. '2024 to present'"),
@@ -296,6 +300,7 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: "revolop-commerce",
     name: "Revolop Commerce",
     kind: "E-commerce platform",
+    seoTitle: "Revolop Commerce: e-commerce platform in Java",
     summary:
       "A storefront, merchant console and API for running an online shop, with payments, courier delivery and stock control built in.",
     // From the commit history: the repositories start in June 2026, all commits Bodrul's.
@@ -419,6 +424,7 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: "homeochamber",
     name: "HomeoChamber",
     kind: "Practice management SaaS for doctors",
+    seoTitle: "HomeoChamber: software for homeopathic doctors",
     stage: "Early stage: live, no users yet",
     summary:
       "Patients, consultations, prescriptions and follow-up reminders for individual homeopathic doctors, in Bangla and English.",

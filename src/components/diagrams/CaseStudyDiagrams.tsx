@@ -36,7 +36,7 @@ function EduCSP() {
     <div className="space-y-6">
       <Fig title="Request path" caption="Every request is resolved to exactly one institution before it reaches a database.">
         <Box title="Browser" tone="muted">
-          <code className="font-mono text-[0.85rem]">&lt;institution&gt;.educsp.com</code>
+          <code className="font-mono text-sm">&lt;institution&gt;.educsp.com</code>
         </Box>
         <Down />
         <Box title="Next.js admin dashboard">TypeScript, built on the shared @revolop/core front-end library</Box>
@@ -48,7 +48,7 @@ function EduCSP() {
             <li>Issuer of the verified JWT</li>
             <li>Tenant subdomain</li>
             <li>
-              <code className="font-mono text-[0.82rem]">?tenant=</code> before login only
+              <code className="font-mono text-sm">?tenant=</code> before login only
             </li>
             <li>Platform tenant</li>
           </ol>
@@ -117,7 +117,7 @@ function Shongothon() {
         caption="Authority flows down the tree, never up. Example: a user assigned at a district branch asks to edit a member in a ward branch two levels below."
       >
         <div className="grid gap-6 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-8">
-          <ol aria-label="Example branch tree" className="space-y-2 text-[0.92rem]">
+          <ol aria-label="Example branch tree" className="space-y-2 text-base">
             <li>
               <Box title="Central" tone="muted">Not checked: above the user</Box>
             </li>
@@ -199,14 +199,14 @@ function RevolopCommerce() {
             { event: "Order shipped", onHand: "− qty", reserved: "− qty", note: "Units leave the warehouse." },
           ].map((r) => (
             <div key={r.event} className="rounded-[4px] border border-line-strong bg-raised px-4 py-3">
-              <p className="font-sans text-[0.95rem] font-semibold text-ink">{r.event}</p>
-              <dl className="mt-2 grid grid-cols-2 gap-1 text-[0.9rem]">
+              <p className="font-sans text-base font-semibold text-ink">{r.event}</p>
+              <dl className="mt-2 grid grid-cols-2 gap-1 text-sm">
                 <dt className="text-muted">On hand</dt>
-                <dd className="font-mono text-[0.85rem] text-ink">{r.onHand}</dd>
+                <dd className="font-mono text-sm text-ink">{r.onHand}</dd>
                 <dt className="text-muted">Reserved</dt>
-                <dd className="font-mono text-[0.85rem] text-ink">{r.reserved}</dd>
+                <dd className="font-mono text-sm text-ink">{r.reserved}</dd>
               </dl>
-              <p className="mt-2 text-[0.88rem]">{r.note}</p>
+              <p className="mt-2 text-base">{r.note}</p>
             </div>
           ))}
         </div>
@@ -252,7 +252,7 @@ function RevolopCommerce() {
 function HomeoChamber() {
   return (
     <div className="space-y-6">
-      <div className="rounded-[4px] border border-todo-line bg-todo px-4 py-3 text-[0.95rem] text-ink">
+      <div className="rounded-[4px] border border-todo-line bg-todo px-4 py-3 text-base text-ink">
         <p className="font-semibold">Early stage</p>
         <p className="mt-0.5">
           Live since December 2026 with no doctors using it yet. What follows is implemented and covered by automated tests, not

@@ -19,7 +19,7 @@ export default function Home() {
       <section className="shell pb-12 pt-10 md:pb-16 md:pt-14">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
           <div className="settle">
-            <p className="text-[0.98rem] text-ink">
+            <p className="text-base text-ink">
               <span className="font-semibold">{profile.name}</span>, {profile.role}
               <span className="block text-muted sm:inline">
                 <span className="hidden sm:inline">. </span>
@@ -29,12 +29,12 @@ export default function Home() {
             <h1 className="mt-3 max-w-[28ch] text-hero">{profile.headline}</h1>
             <ul aria-label="Primary stack" className="mt-5 flex flex-wrap gap-2">
               {profile.techLine.map((t) => (
-                <li key={t} className="rounded-[3px] border border-line-strong bg-raised px-2.5 py-0.5 text-[0.9rem] font-medium text-ink">
+                <li key={t} className="rounded-[3px] border border-line-strong bg-raised px-2.5 py-0.5 text-sm font-medium text-ink">
                   {t}
                 </li>
               ))}
             </ul>
-            <p className="mt-5 max-w-[38rem] text-[1.0625rem] leading-relaxed text-body md:text-lg">{profile.intro}</p>
+            <p className="mt-5 max-w-[38rem] text-lg leading-relaxed text-body">{profile.intro}</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button href="/work/">View engineering work</Button>
               <Button href={profile.resumePdf} variant="secondary" download="Bodrul_Amin_resume.pdf">
@@ -64,7 +64,7 @@ export default function Home() {
           </div>
 
           {/* A short spec sheet: the facts a recruiter scans for. */}
-          <dl className="settle-late self-end border-t border-ink text-[0.92rem]">
+          <dl className="settle-late self-end border-t border-ink text-base">
             <div className="border-b border-line py-2.5">
               <dt className="text-muted">Now</dt>
               <dd className="mt-1 space-y-1 text-ink">
@@ -98,7 +98,7 @@ export default function Home() {
         <SectionTitle
           id="work"
           aside={
-            <Link href="/work/" className="link text-[0.95rem]">
+            <Link href="/work/" className="link text-base">
               All work
             </Link>
           }
@@ -125,7 +125,7 @@ export default function Home() {
                   )}
                 </p>
                 <p className="text-sm text-muted">{w.context}</p>
-                <p className="mt-1 text-[0.95rem]">{w.body}</p>
+                <p className="mt-1 text-base">{w.body}</p>
               </li>
             ))}
           </ul>
@@ -137,7 +137,7 @@ export default function Home() {
         <SectionTitle
           id="experience"
           aside={
-            <Link href="/experience/" className="link text-[0.95rem]">
+            <Link href="/experience/" className="link text-base">
               Full experience
             </Link>
           }
@@ -147,17 +147,17 @@ export default function Home() {
         <ul className="mt-2">
           {experience.map((r) => (
             <li key={r.company} className="grid gap-1 border-b border-line py-3.5 md:grid-cols-[12rem_1fr_auto] md:gap-8">
-              <p className="text-[0.95rem] tabular-nums text-muted">
+              <p className="text-base tabular-nums text-muted">
                 {period(r.start, r.end)}
               </p>
               <p className="text-ink">
                 <span className="font-medium">{r.position}</span>, {r.company}
               </p>
-              <p className="text-[0.95rem] text-muted md:text-right">{r.stack.slice(0, 3).join(", ")}</p>
+              <p className="text-base text-muted md:text-right">{r.stack.slice(0, 3).join(", ")}</p>
             </li>
           ))}
           <li className="grid gap-1 border-b border-line py-3.5 md:grid-cols-[12rem_1fr_auto] md:gap-8">
-            <p className="text-[0.95rem] text-muted">Outside work</p>
+            <p className="text-base text-muted">Outside work</p>
             <p className="text-ink">
               <span className="font-medium">{independentWork.title}</span>:{" "}
               {caseStudies.map((cs, i) => (
@@ -169,37 +169,36 @@ export default function Home() {
                 </span>
               ))}
             </p>
-            <p className="text-[0.95rem] text-muted md:text-right">Java, Quarkus, PostgreSQL</p>
+            <p className="text-base text-muted md:text-right">Java, Quarkus, PostgreSQL</p>
           </li>
         </ul>
       </section>
 
       {/* Expertise */}
       <section className="shell mt-16" aria-labelledby="expertise">
-        <SectionTitle id="expertise">Technical skills</SectionTitle>
-        <p className="mt-3 text-[0.95rem] text-muted">
-          <span className="mr-1.5 rounded-[3px] border border-accent bg-accent-soft px-1.5 py-px text-[0.85rem] font-semibold text-ink">Highlighted</span>
-          skills are the ones I use every day. Each group says where it was used.
-        </p>
+        <SectionTitle
+          id="expertise"
+          aside={
+            <Link href="/experience/#skills-used" className="link text-base">
+              Where I used them
+            </Link>
+          }
+        >
+          Technical skills
+        </SectionTitle>
+        <p className="mt-3 text-base text-muted">The highlighted ones are my main skills.</p>
         <dl className="mt-2">
           {expertise.map((g) => (
-            <div key={g.group} className="grid gap-x-8 gap-y-2 border-b border-line py-3.5 md:grid-cols-[13rem_1fr]">
-              <dt className="font-sans font-semibold text-ink">{g.group}</dt>
-              <dd>
-                <ul className="flex flex-wrap gap-1.5" aria-label={g.group}>
-                  {g.primary?.map((t) => (
-                    <li key={t} className="rounded-[3px] border border-accent bg-accent-soft px-2 py-0.5 text-[0.92rem] font-semibold text-ink">
-                      {t}
-                      <span className="sr-only"> (daily)</span>
-                    </li>
-                  ))}
-                  {g.items.map((t) => (
-                    <li key={t} className="rounded-[3px] border border-line bg-raised px-2 py-0.5 text-[0.92rem] text-body">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-1.5 text-sm text-muted">Used in: {g.evidence}</p>
+            <div key={g.group} className="grid gap-x-8 gap-y-1 border-b border-line py-3.5 md:grid-cols-[13rem_1fr]">
+              <dt className="font-semibold text-ink">{g.group}</dt>
+              <dd className="max-w-3xl">
+                {g.primary?.map((t) => (
+                  <span key={t}>
+                    <strong className="mr-1 rounded-[3px] bg-accent-soft px-1.5 py-0.5 font-semibold text-ink">{t}</strong>
+                    <span className="sr-only">,</span>{" "}
+                  </span>
+                ))}
+                {g.items.join(", ")}
               </dd>
             </div>
           ))}
@@ -212,7 +211,7 @@ export default function Home() {
           <SectionTitle
             id="notes"
             aside={
-              <Link href="/notes/" className="link text-[0.95rem]">
+              <Link href="/notes/" className="link text-base">
                 All notes
               </Link>
             }
@@ -223,13 +222,13 @@ export default function Home() {
             {notes.map((n) => (
               <li key={n.slug} className="border-b border-line py-4">
                 <Link href={`/notes/${n.slug}/`} className="group grid gap-2 md:grid-cols-[12rem_1fr] md:gap-8">
-                  <span className="text-[0.95rem] text-muted">{formatDate(n.date)}</span>
+                  <span className="text-base text-muted">{formatDate(n.date)}</span>
                   <span>
                     <span className="font-serif text-xl text-ink group-hover:text-accent">
                       {n.title}
-                      {n.draft && <span className="ml-2 align-middle font-sans text-xs text-muted">(draft)</span>}
+                      {n.draft && <span className="ml-2 align-middle font-sans text-sm text-muted">(draft)</span>}
                     </span>
-                    <span className="mt-1 block text-[0.98rem]">{n.summary}</span>
+                    <span className="mt-1 block text-base">{n.summary}</span>
                   </span>
                 </Link>
               </li>

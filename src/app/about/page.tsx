@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/content/profile";
 import { PageHeader, SectionTitle } from "@/components/ui";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
-  description: "How I got into software, and how I approach backend and product engineering.",
-  alternates: { canonical: "/about/" },
-};
+  description:
+    "How I got into software, and how I approach backend and product engineering.",
+  path: "/about/",
+});
 
 /**
  * The journey is built from dated facts. The "How I work" points are drawn
@@ -62,7 +63,7 @@ export default function AboutPage() {
             className="h-16 w-16 rounded-full border border-line object-cover"
             priority
           />
-          <p className="max-w-xl text-[1.0625rem] md:text-lg">
+          <p className="max-w-xl text-lg">
             I&rsquo;m a backend-focused software engineer in {profile.location}. I like systems that keep working when nobody is watching
             them, and I like being responsible for them after launch.
           </p>
@@ -106,7 +107,7 @@ export default function AboutPage() {
           {principles.map((p) => (
             <div key={p.title}>
               <h3 className="text-lg">{p.title}</h3>
-              <p className="mt-1 text-[0.98rem] leading-relaxed">{p.body}</p>
+              <p className="mt-1 text-base leading-relaxed">{p.body}</p>
             </div>
           ))}
         </div>

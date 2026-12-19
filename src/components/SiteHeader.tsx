@@ -30,7 +30,7 @@ export function SiteHeader({ name, items }: { name: string; items: Item[] }) {
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-7 text-[0.95rem]">
+          <ul className="flex items-center gap-7 text-base">
             {items.map((item) => (
               <li key={item.href}>
                 <Link

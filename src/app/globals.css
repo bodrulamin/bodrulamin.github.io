@@ -5,6 +5,10 @@
  * used only for the "open to opportunities" status. Type does the work:
  * Newsreader (serif) for headings and long-form, Schibsted Grotesk for the
  * interface, JetBrains Mono for code only.
+ *
+ * Small text has two sizes: text-base (16px) for descriptions and interface
+ * text, text-sm (14px) for labels, captions and badges. Body text is 18px.
+ * The resume sheet keeps its own sizes, because it has to fit one A4 page.
  */
 @theme {
   --color-paper: #fafaf8;
@@ -44,7 +48,7 @@
   }
   body {
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     line-height: 1.6;
     text-rendering: optimizeLegibility;
   }
@@ -100,7 +104,7 @@
   /* Long-form text: notes and case study bodies. */
   .prose {
     font-family: var(--font-serif);
-    font-size: 1.125rem;
+    font-size: 1.1875rem;
     line-height: 1.65;
     color: var(--color-body);
     max-width: 40rem;

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui";
 export default function NotFound() {
   return (
     <div className="shell py-24 md:py-32">
-      <p className="text-[0.95rem] text-muted">404</p>
+      <p className="text-base text-muted">404</p>
       <h1 className="mt-3 max-w-[18ch] text-display">This page isn&rsquo;t here.</h1>
       <p className="mt-6 max-w-xl text-lg">
         The link may be old or mistyped. Everything on the site is reachable from the pages below.
@@ -15,7 +15,7 @@ export default function NotFound() {
           See my work
         </Button>
       </div>
-      <p className="mt-10 text-[0.95rem]">
+      <p className="mt-10 text-base">
         Looking for something specific? <Link className="link" href="/contact/">Ask me</Link>.
       </p>
     </div>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getNote, getNotes, formatDate } from "@/lib/notes";
 import { profile } from "@/content/profile";
+import { pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   const notes = getNotes();
@@ -16,10 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const note = await getNote(slug);
   if (!note) return {};
   return {
-    title: note.meta.title,
-    description: note.meta.summary,
-    alternates: { canonical: `/notes/${slug}/` },
-    openGraph: { type: "article", title: note.meta.title, description: note.meta.summary, publishedTime: note.meta.date },
+    ...pageMetadata({
+      title: note.meta.title,
+      description: note.meta.summary,
+      path: `/notes/${slug}/`,
+      publishedTime: note.meta.date,
+    }),
     robots: note.meta.draft ? { index: false } : undefined,
   };
 }
@@ -41,18 +44,18 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
   return (
     <article className="shell">
       <header className="mx-auto max-w-[40rem] pt-10 md:pt-14">
-        <Link href="/notes/" className="inline-flex items-center gap-1.5 text-[0.95rem] text-muted hover:text-ink">
+        <Link href="/notes/" className="inline-flex items-center gap-1.5 text-base text-muted hover:text-ink">
           <ArrowLeft size={15} aria-hidden="true" /> All notes
         </Link>
         <h1 className="mt-10 text-[clamp(2rem,1.5rem+2.2vw,3rem)] leading-[1.1] tracking-[-0.015em]">{note.meta.title}</h1>
         <p className="mt-5 text-lg">{note.meta.summary}</p>
-        <p className="mt-6 border-b border-line pb-6 text-[0.95rem] text-muted">
+        <p className="mt-6 border-b border-line pb-6 text-base text-muted">
           {formatDate(note.meta.date)}, {note.meta.readingMinutes} min read
           {note.meta.tags.length > 0 && <> &middot; {note.meta.tags.join(", ")}</>}
         </p>
       </header>
       <div className="prose mx-auto mt-10" dangerouslySetInnerHTML={{ __html: note.html }} />
-      <footer className="mx-auto mt-16 max-w-[40rem] border-t border-ink pt-6 text-[0.95rem]">
+      <footer className="mx-auto mt-16 max-w-[40rem] border-t border-ink pt-6 text-base">
         <p>
           Written by {profile.name}. Questions or corrections are welcome at{" "}
           <a className="link" href={`mailto:${profile.email}`}>

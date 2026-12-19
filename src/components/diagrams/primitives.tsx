@@ -29,11 +29,11 @@ export function Box({
 }) {
   return (
     <div className={`min-w-0 rounded-[4px] border px-4 py-3 ${toneClass[tone]} ${className}`}>
-      <p className="flex items-center gap-2 font-sans text-[0.95rem] font-semibold leading-snug text-ink">
+      <p className="flex items-center gap-2 font-sans text-base font-semibold leading-snug text-ink">
         {tone === "db" && <Database size={15} aria-hidden="true" className="shrink-0 text-accent" />}
         {title}
       </p>
-      {children && <div className="mt-1 text-[0.88rem] leading-snug text-body">{children}</div>}
+      {children && <div className="mt-1 text-base leading-snug text-body">{children}</div>}
     </div>
   );
 }
@@ -41,7 +41,7 @@ export function Box({
 /** A downward connector with an optional label: what travels along it. */
 export function Down({ label }: { label?: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-center gap-2 py-1.5 text-[0.82rem] text-muted" aria-hidden={label ? undefined : true}>
+    <div className="flex items-center justify-center gap-2 py-1.5 text-sm text-muted" aria-hidden={label ? undefined : true}>
       <ArrowDown size={16} aria-hidden="true" className="shrink-0 text-line-strong" />
       {label && <span>{label}</span>}
     </div>
@@ -66,11 +66,11 @@ export function Steps({
         <li key={i}>
           {i > 0 && <Down />}
           <div className={`flex gap-3 rounded-[4px] border px-4 py-3 ${toneClass[s.tone ?? "default"]}`}>
-            <span className="mt-px w-5 shrink-0 font-sans text-[0.9rem] font-semibold tabular-nums text-accent">{i + 1}</span>
+            <span className="mt-px w-5 shrink-0 font-sans text-base font-semibold leading-snug tabular-nums text-accent">{i + 1}</span>
             <div className="min-w-0">
-              {s.actor && <p className="text-[0.8rem] text-muted">{s.actor}</p>}
-              <p className="font-sans text-[0.95rem] font-semibold leading-snug text-ink">{s.title}</p>
-              {s.body && <div className="mt-1 text-[0.88rem] leading-snug text-body">{s.body}</div>}
+              {s.actor && <p className="text-sm text-muted">{s.actor}</p>}
+              <p className="font-sans text-base font-semibold leading-snug text-ink">{s.title}</p>
+              {s.body && <div className="mt-1 text-base leading-snug text-body">{s.body}</div>}
             </div>
           </div>
         </li>
@@ -84,7 +84,7 @@ export function Fig({ title, caption, children }: { title: string; caption?: Rea
   return (
     <figure className="rounded-[4px] border border-line bg-paper p-4 md:p-6">
       <h3 className="font-sans text-base font-semibold text-ink">{title}</h3>
-      {caption && <p className="mt-1 max-w-2xl text-[0.92rem] text-muted">{caption}</p>}
+      {caption && <p className="mt-1 max-w-2xl text-base text-muted">{caption}</p>}
       <div className="mt-5">{children}</div>
     </figure>
   );
@@ -92,5 +92,5 @@ export function Fig({ title, caption, children }: { title: string; caption?: Rea
 
 /** A small aside inside a diagram: a rule the picture depends on. */
 export function Note({ children }: { children: React.ReactNode }) {
-  return <p className="mt-4 border-l-2 border-accent pl-3 text-[0.9rem] leading-snug text-body">{children}</p>;
+  return <p className="mt-4 border-l-2 border-accent pl-3 text-base leading-snug text-body">{children}</p>;
 }
