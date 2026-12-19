@@ -26,7 +26,7 @@ export const experience: readonly Role[] = [
     start: "May 2022",
     end: null,
     summary:
-      "Backend engineer on AbabilNG, a large-scale Java platform for Islamic core banking, and on the middleware that connects it to the SWIFT network.",
+      "Software engineer on AbabilNG, a large-scale Java platform for Islamic core banking, working mainly on its backend services and on the middleware that connects it to the SWIFT network.",
     responsibilities: [
       "Build and maintain microservices and REST APIs for core banking modules in Java, Spring Boot, Spring MVC, JPA and Hibernate",
       "Turn banking rules into business logic, with validation, authorization and data access for each workflow",

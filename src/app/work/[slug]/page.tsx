@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
 import { caseStudies, caseStudyBySlug } from "@/content/projects";
 import { Shot } from "@/components/ui";
+import { CaseStudyDiagram, hasDiagram } from "@/components/diagrams/CaseStudyDiagrams";
 import { CaseStudyNav } from "@/components/CaseStudyNav";
 import { Known } from "@/components/Todo";
 import { known, showTodos } from "@/lib/todo";
@@ -109,7 +110,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <Link href="/work/" className="inline-flex items-center gap-1.5 text-[0.95rem] text-muted hover:text-ink">
           <ArrowLeft size={15} aria-hidden="true" /> All work
         </Link>
-        <p className="mt-6 text-[0.95rem] text-muted">{cs.kind}</p>
+        <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.95rem] text-muted">
+          {cs.kind}
+          {cs.stage && (
+            <span className="rounded-[3px] border border-todo-line bg-todo px-2 py-px text-[0.85rem] font-medium text-ink">{cs.stage}</span>
+          )}
+        </p>
         <h1 className="mt-1 text-hero">{cs.name}</h1>
         <p className="mt-4 max-w-2xl text-[1.0625rem] text-body md:text-lg">{cs.summary}</p>
 
@@ -195,14 +201,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <p className="prose">{cs.solution}</p>
           </Section>
 
-          <Section index={4} id="architecture" collapsible title="Architecture">
-            <figure>
-              <pre className="overflow-x-auto rounded-[4px] border border-line bg-sunken p-5 font-mono text-[0.8rem] leading-[1.55] text-ink md:text-[0.85rem]">
-                {cs.architecture.diagram}
-              </pre>
-              <figcaption className="sr-only">Architecture of {cs.name}</figcaption>
-            </figure>
-            <ul className="mt-6 max-w-2xl list-disc space-y-2 pl-5">
+          <Section index={4} id="architecture" title="Architecture">
+            {hasDiagram(cs.slug) ? (
+              <CaseStudyDiagram slug={cs.slug} />
+            ) : (
+              <figure>
+                <pre className="overflow-x-auto rounded-[4px] border border-line bg-sunken p-5 font-mono text-[0.8rem] leading-[1.55] text-ink md:text-[0.85rem]">
+                  {cs.architecture.diagram}
+                </pre>
+                <figcaption className="sr-only">Architecture of {cs.name}</figcaption>
+              </figure>
+            )}
+            <h3 className="mt-8 font-sans text-base font-semibold text-ink">Notes</h3>
+            <ul className="mt-2 max-w-2xl list-disc space-y-2 pl-5">
               {cs.architecture.notes.map((n) => (
                 <li key={n}>{n}</li>
               ))}

@@ -1,54 +1,61 @@
 /**
- * Technical expertise, grouped. Each group lists only what appears in real
- * work (resume, product repos). `evidence` says where, so the list stays
- * honest when it changes.
+ * Technical skills, grouped. Each group lists only what appears in real work
+ * (resume, product repos). `evidence` says where, so the list stays honest
+ * when it changes. `primary` marks the skills used every day, which the page
+ * shows with more weight. No percentage bars: they measure nothing.
  */
-export const expertise = [
+export type SkillGroup = {
+  group: string;
+  primary?: readonly string[];
+  items: readonly string[];
+  evidence: string;
+};
+
+export const expertise: readonly SkillGroup[] = [
   {
-    group: "Core backend engineering",
-    items: [
-      "REST API design",
-      "Business logic and validation",
-      "Authentication and authorization",
-      "Financial message processing (SWIFT)",
-      "Production support and debugging",
-    ],
-    evidence: "AbabilNG, SWIFT middleware, EduCSP, Shongothon, Revolop Commerce",
+    group: "Primary backend",
+    primary: ["Java", "Spring Boot", "Quarkus"],
+    items: ["Spring MVC", "SQL"],
+    evidence: "Java and Spring Boot daily at Millennium since 2022; Quarkus in EduCSP, Shongothon, Revolop Commerce and HomeoChamber",
   },
   {
-    group: "Programming languages",
-    items: ["Java", "SQL", "TypeScript", "JavaScript", "Dart"],
-    evidence: "Java daily since 2022",
+    group: "Backend technologies",
+    items: ["Hibernate", "JPA and Spring Data", "Hibernate Panache", "REST APIs", "Spring Security", "JWT", "Role-based access control", "Flyway"],
+    evidence: "AbabilNG, SWIFT middleware and the independent projects",
   },
   {
-    group: "Frameworks and libraries",
-    items: ["Spring Boot", "Spring MVC", "Spring Security", "Spring Data JPA", "Hibernate", "Quarkus", "Angular", "Next.js", "Flutter"],
-    evidence: "Spring at Millennium; Quarkus, Hibernate Panache and Next.js in EduCSP and Revolop Commerce; Flutter in Shongothon",
+    group: "Frontend and mobile",
+    primary: ["Angular", "Next.js", "TypeScript"],
+    items: ["AngularJS", "PrimeNG", "TanStack Query", "JavaScript", "Flutter"],
+    evidence: "Angular at Millennium; Next.js in EduCSP, Revolop Commerce and HomeoChamber; Flutter in Shongothon",
   },
   {
-    group: "Database engineering",
-    items: ["PostgreSQL", "Oracle", "MySQL", "Schema design", "Query optimisation", "Database-per-tenant isolation"],
-    evidence: "Core banking SQL at Millennium, one PostgreSQL database per institution in EduCSP",
+    group: "Integrations",
+    primary: ["AI voice (ElevenLabs)", "Voice-call broadcast"],
+    items: ["SMS gateways", "SSLCommerz payments", "Courier API (Steadfast)", "Signed webhooks", "ZKTeco attendance devices"],
+    evidence: "ElevenLabs text-to-speech and bulk voice calls in EduCSP, Shongothon and HomeoChamber; payments and devices in EduCSP and Revolop Commerce",
   },
   {
-    group: "Software architecture",
-    items: [
-      "Microservices",
-      "Multi-tenant SaaS",
-      "Role-based and hierarchical access control",
-      "Shared platform libraries",
-      "Event-driven updates inside a service",
-    ],
-    evidence: "AbabilNG, EduCSP, Shongothon, Revolop Core, Revolop Commerce inventory",
+    group: "Databases",
+    primary: ["PostgreSQL", "Oracle"],
+    items: ["MySQL", "Schema design", "Query optimisation", "Row-level security"],
+    evidence: "Core banking SQL at Millennium; PostgreSQL in every independent project",
   },
   {
-    group: "Infrastructure and DevOps",
-    items: ["Docker", "GitLab CI", "Linux servers", "Caddy and Traefik", "Cloudflare", "AWS EC2 and S3"],
-    evidence: "Revolop Commerce, EduCSP and Shongothon deployments",
+    group: "Architecture",
+    primary: ["Microservices", "Multi-tenant SaaS"],
+    items: ["Database-per-tenant isolation", "Hierarchical access control", "Event-driven updates", "Shared platform libraries"],
+    evidence: "AbabilNG, EduCSP, Shongothon, Revolop Commerce, HomeoChamber",
   },
   {
-    group: "Testing and development tools",
-    items: ["JUnit 5", "Quarkus integration tests", "REST Assured", "Maven", "Git"],
-    evidence: "Test suites in EduCSP, Shongothon, Revolop Commerce and Revolop Core",
+    group: "DevOps and tools",
+    primary: ["Docker", "GitLab CI"],
+    items: ["AWS (EC2, S3)", "Git", "Linux", "Cloudflare", "Traefik and Caddy", "Maven"],
+    evidence: "Docker and CI/CD at Millennium; GitLab CI deployments for the independent projects",
   },
-] as const;
+  {
+    group: "Testing",
+    items: ["JUnit 5", "REST Assured", "Quarkus integration tests"],
+    evidence: "Test suites in EduCSP, Shongothon, Revolop Commerce and HomeoChamber",
+  },
+];

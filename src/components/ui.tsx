@@ -109,7 +109,10 @@ export function ProjectGrid({ projects, className = "" }: { projects: readonly C
                 />
               )}
             </div>
-            <p className="mt-4 text-sm text-muted">{cs.kind}</p>
+            <p className="mt-4 text-sm text-muted">
+              {cs.kind}
+              {cs.stage && <span className="ml-2 rounded-[3px] border border-todo-line bg-todo px-1.5 py-px text-[0.78rem] font-medium text-ink">{cs.stage.split(":")[0]}</span>}
+            </p>
             <h3 className="mt-1 text-2xl leading-tight group-hover:text-accent">{cs.name}</h3>
             <p className="mt-2 text-[0.98rem] leading-relaxed">{cs.summary}</p>
             <p className="mt-2 text-sm text-muted">{cs.stack.slice(0, 4).join(", ")}</p>

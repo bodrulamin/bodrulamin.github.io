@@ -25,6 +25,8 @@ export type CaseStudy = {
   slug: string;
   name: string;
   kind: string;
+  /** Maturity, shown as a label when the product is not yet proven in use. */
+  stage?: string;
   /** One line: what it is and who it's for. */
   summary: string;
   period: Maybe<string>;
@@ -35,7 +37,7 @@ export type CaseStudy = {
   overview: string;
   problem: string;
   solution: string;
-  /** Plain-text diagram, rendered in a monospace figure. */
+  /** Plain-text fallback diagram; case studies with a drawn diagram (components/diagrams) show that instead. */
   architecture: { diagram: string; notes: readonly string[] };
   challenges: readonly { title: string; body: string }[];
   decisions: readonly { decision: string; why: string; tradeoff: string }[];
@@ -92,7 +94,7 @@ export const caseStudies: readonly CaseStudy[] = [
     // From the commit history: every commit in the EduCSP repositories and Revolop Core is Bodrul's.
     role: "Sole developer: architecture, Quarkus API, Next.js admin app and the shared Revolop Core library",
     links: [{ label: "educsp.com", href: "https://educsp.com" }],
-    stack: ["Java", "Quarkus", "Hibernate", "PostgreSQL", "Next.js", "TypeScript", "Revolop Core"],
+    stack: ["Java", "Quarkus", "Hibernate", "PostgreSQL", "Next.js", "TypeScript", "ElevenLabs", "Revolop Core"],
     cover: educspShot(
       "dashboard",
       "EduCSP admin dashboard with quick actions, today's attendance, classes running now and bills due",
@@ -140,6 +142,10 @@ export const caseStudies: readonly CaseStudy[] = [
         body: "Institutions are moving from a shared domain with an institution code at login to their own subdomains. Both paths are supported at once, and the resolver order above is what lets them coexist.",
       },
       {
+        title: "Voice calls to guardians, written as text",
+        body: "A school types a message and ElevenLabs speaks it, or records one with the microphone. The clip is registered once with the voice-call gateway and broadcast to a list of guardians as one campaign. The length is measured on the server because it decides the price, the same text in the same voice is reused instead of paid for twice, and unanswered calls are refunded through a ledger whose references make a retried refund a no-op.",
+      },
+      {
         title: "One model for very different institutions",
         body: "Schools, coaching centres and madrasas organise students differently. Instead of a code path per type, a small set of generic concepts (session, level, group, class offering) is configured per institution.",
       },
@@ -163,7 +169,7 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
     outcomes: [
       "In production at educsp.com, with each institution on its own subdomain",
-      "Integrated with SSLCommerz for online fee payment, ZKTeco fingerprint, card and face terminals for attendance, and SMS for guardians",
+      "Integrated with SSLCommerz for online fee payment, ZKTeco fingerprint, card and face terminals for attendance, SMS, and AI voice-call broadcasts to guardians (ElevenLabs text-to-speech)",
       todo("Usage you can verify and are happy to publish, e.g. number of institutions or students"),
     ],
     screens: [
@@ -193,7 +199,7 @@ export const caseStudies: readonly CaseStudy[] = [
       { label: "Web app", href: "https://app.shongothon.com" },
       { label: "Google Play (Lite)", href: "https://play.google.com/store/apps/details?id=com.shongothon.lite" },
     ],
-    stack: ["Java", "Quarkus", "PostgreSQL", "Flutter", "Cloudflare Workers", "GitLab CI"],
+    stack: ["Java", "Quarkus", "PostgreSQL", "Flutter", "ElevenLabs", "Cloudflare Workers", "GitLab CI"],
     cover: play(
       "home",
       "Home screen of a fictional organisation: its committee and division branches with member counts",
@@ -220,7 +226,7 @@ export const caseStudies: readonly CaseStudy[] = [
                        branch tree via parent_branch_id`,
       notes: [
         "Users can belong to several organisations, so the token carries identity only and the organisation context travels in a request header.",
-        "GET requests are cached by an interceptor in the app, network-first, so recently seen data stays readable on a weak connection.",
+        "Reads go through an offline-first interceptor in the app: saved responses answer at once or when the network fails, and every write marks them stale, so recently seen data stays readable on a weak connection.",
         "The website and the web app are served from Cloudflare; the API and database run on a separate server deployed by GitLab CI.",
       ],
     },
@@ -236,6 +242,10 @@ export const caseStudies: readonly CaseStudy[] = [
       {
         title: "A branded app without a separate codebase",
         body: "Some organisations want an app under their own name and logo. A thin WebView shell is built per client from a small config file (name, application ID, colour, logo, starting branch). It opens the shared web app, so every web deploy reaches all of them at once; the shell is rebuilt only when it changes.",
+      },
+      {
+        title: "Voice broadcasts down the branch tree",
+        body: "An officer can call everyone at their branch and below with a recorded message or one written as text and spoken by ElevenLabs. Every send checks the VOICE_CALL_SEND right and re-checks each recipient against the branch tree. The sender pays from their own balance, can ring the people who did not answer once more, or add numbers to a call that is already running.",
       },
       {
         title: "Testing on real-shaped data without real side effects",
@@ -261,6 +271,7 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
     outcomes: [
       "Live at app.shongothon.com, with Shongothon Lite on Google Play",
+      "Bulk SMS and AI voice-call broadcasts (ElevenLabs text-to-speech) from any branch to the members under it",
       "Shongothon Lite sends notices, voice messages and PDF circulars to chosen branch levels and posts, shows who has seen each one, and reminds the rest by SMS",
       "Branded apps delivered to client organisations from the same codebase",
       todo("Usage you can verify and are happy to publish, e.g. organisations or members on the platform"),
@@ -408,13 +419,14 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: "homeochamber",
     name: "HomeoChamber",
     kind: "Practice management SaaS for doctors",
+    stage: "Early stage: live, no users yet",
     summary:
       "Patients, consultations, prescriptions and follow-up reminders for individual homeopathic doctors, in Bangla and English.",
     // From the commit history: the repository starts on 1 December 2026, every commit Bodrul's.
     period: "December 2026 to present",
     role: "Sole developer: architecture, Quarkus API, Next.js web app and deployment",
     links: [{ label: "homeo.revolop.com", href: "https://homeo.revolop.com" }],
-    stack: ["Java 25", "Quarkus", "Hibernate Panache", "PostgreSQL", "Flyway", "Next.js", "TypeScript", "TanStack Query", "Docker", "GitLab CI"],
+    stack: ["Java 25", "Quarkus", "Hibernate Panache", "PostgreSQL", "Flyway", "Next.js", "TypeScript", "TanStack Query", "ElevenLabs", "Docker", "GitLab CI"],
     cover: hc("dash", "Today screen in Bangla, with a box to start the next patient's prescription", "Today. Demo doctor with made-up patients."),
     overview:
       "HomeoChamber is a self-service SaaS for a homeopathic doctor's chamber: patient records, consultations, a prescription builder, print designs for the doctor's own pad, and follow-up reminders by SMS and voice call. A doctor signs up, gets a 14-day trial and subscribes online. It is record-keeping software: the doctor makes every clinical decision.",
@@ -461,7 +473,7 @@ export const caseStudies: readonly CaseStudy[] = [
       },
       {
         title: "Reminder calls that stay cheap",
-        body: "Each patient's SMS is personal. The voice call plays one general message per doctor, generated by text-to-speech once per wording and reused for every call, so the cost does not grow with each patient. Unanswered calls are refunded.",
+        body: "Each patient's SMS is personal. The voice call plays one general message per doctor, generated by ElevenLabs text-to-speech once per wording and language and reused for every call, so the cost does not grow with each patient. Unanswered calls are refunded.",
       },
     ],
     decisions: [

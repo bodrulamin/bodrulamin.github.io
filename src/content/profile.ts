@@ -22,25 +22,27 @@ export const profile = {
   careerStartYear: 2022,
   careerStart: "May 2022",
   /** Shown under the name: the positioning line from the brief. */
-  positioning: "Java and Spring Boot backend engineering for banking and SaaS systems",
+  positioning: "Full-stack engineer, strongest on the Java backend",
 
-  headline: "I build backend systems for banking platforms and SaaS products.",
+  headline: "I engineer reliable full-stack systems for banking and SaaS.",
+  /** The tech line under the headline: the primary stack, in order. */
+  techLine: ["Java", "Spring Boot", "Quarkus", "PostgreSQL", "Microservices", "Angular", "Next.js"],
   /** The headline from the brief, kept for an easy switch. */
   headlineAlt: "Building reliable software systems and scalable SaaS products.",
 
   intro:
-    `Software engineer with ${yearsOfExperience()}+ years in Java and Spring Boot. At Millennium Information Solution I work on AbabilNG, an Islamic core banking platform. Outside work I build independent projects end to end: EduCSP for schools, Shongothon for organisations that run through branches, Revolop Commerce for online shops and HomeoChamber for doctors.`,
+    `Full-stack software engineer with ${yearsOfExperience()}+ years of professional experience building banking software, backend services and production systems in Java and Spring Boot, with Angular on the front end. Outside work I build independent projects from architecture to deployment: Quarkus APIs, Next.js web apps, Flutter mobile apps, payments and AI voice-call broadcasts.`,
 
   /** Short line used in metadata and social previews. */
   description:
-    `Bodrul Amin is a software engineer in Bangladesh with ${yearsOfExperience()}+ years building backend systems in Java and Spring Boot: core banking at Millennium Information Solution, and independent multi-tenant projects such as EduCSP, Shongothon, Revolop Commerce and HomeoChamber.`,
+    `Bodrul Amin is a software engineer in Bangladesh with ${yearsOfExperience()}+ years building full-stack systems with a Java and Spring Boot backend: core banking at Millennium Information Solution, and independent multi-tenant projects such as EduCSP, Shongothon, Revolop Commerce and HomeoChamber.`,
 
   focus: ["Java", "Spring Boot", "Quarkus", "Hibernate", "PostgreSQL", "Oracle"],
 
   openToOpportunities: true,
   /** Shown next to the status. Keep it honest and short. */
   opportunityNote:
-    "Happy to talk about backend engineering roles, in Bangladesh or remote.",
+    "Happy to talk about full-stack and backend engineering roles, in Bangladesh or remote.",
 
   email: "bodrulaminiu@gmail.com",
   /** A hello@bodrulamin.com address would look more professional. */

@@ -14,7 +14,7 @@ function yearsSinceMay2022(now = new Date()) {
 export const resume = {
   name: "Bodrul Amin",
   title: "Software Engineer",
-  focus: "Java, Spring Boot and backend systems for banking and SaaS",
+  focus: "Full-stack: Java and Spring Boot backends, Angular and Next.js front ends, for banking and SaaS",
 
   contact: {
     phone: "+8801725717136",
@@ -25,7 +25,7 @@ export const resume = {
     location: "Bangladesh",
   },
 
-  summary: `Software engineer with ${yearsSinceMay2022()}+ years building enterprise software in Java, Spring Boot, microservices and relational databases. I work on AbabilNG, a large-scale Islamic core banking platform at Millennium Information Solution Ltd., across backend services, business logic, database work, security, performance and production support. Outside work I build independent projects, including EduCSP and Shongothon.`,
+  summary: `Full-stack software engineer with ${yearsSinceMay2022()}+ years building enterprise software in Java, Spring Boot, microservices, relational databases and Angular. I work on AbabilNG, a large-scale Islamic core banking platform at Millennium Information Solution Ltd., across backend services, business logic, database work, security, performance and production support. Outside work I build independent projects, including EduCSP and Shongothon.`,
 
   experience: [
     {

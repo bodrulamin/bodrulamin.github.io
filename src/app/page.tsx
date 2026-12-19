@@ -27,12 +27,19 @@ export default function Home() {
                 {profile.positioning}
               </span>
             </p>
-            <h1 className="mt-3 max-w-[26ch] text-hero">{profile.headline}</h1>
+            <h1 className="mt-3 max-w-[28ch] text-hero">{profile.headline}</h1>
+            <ul aria-label="Primary stack" className="mt-5 flex flex-wrap gap-2">
+              {profile.techLine.map((t) => (
+                <li key={t} className="rounded-[3px] border border-line-strong bg-raised px-2.5 py-0.5 text-[0.9rem] font-medium text-ink">
+                  {t}
+                </li>
+              ))}
+            </ul>
             <p className="mt-5 max-w-[38rem] text-[1.0625rem] leading-relaxed text-body md:text-lg">{profile.intro}</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Button href="/work/">View my work</Button>
+              <Button href="/work/">View engineering work</Button>
               <Button href={profile.resumePdf} variant="secondary" download="Bodrul_Amin_resume.pdf">
-                <Download size={16} aria-hidden="true" /> Download resume
+                <Download size={16} aria-hidden="true" /> Download resume (PDF)
               </Button>
               <span className="ml-1 flex items-center gap-1">
                 <a
@@ -170,14 +177,30 @@ export default function Home() {
 
       {/* Expertise */}
       <section className="shell mt-16" aria-labelledby="expertise">
-        <SectionTitle id="expertise">Technical expertise</SectionTitle>
+        <SectionTitle id="expertise">Technical skills</SectionTitle>
+        <p className="mt-3 text-[0.95rem] text-muted">
+          <span className="mr-1.5 rounded-[3px] border border-accent bg-accent-soft px-1.5 py-px text-[0.85rem] font-semibold text-ink">Highlighted</span>
+          skills are the ones I use every day. Each group says where it was used.
+        </p>
         <dl className="mt-2">
           {expertise.map((g) => (
-            <div key={g.group} className="grid gap-x-8 gap-y-1 border-b border-line py-3 md:grid-cols-[13rem_1fr]">
+            <div key={g.group} className="grid gap-x-8 gap-y-2 border-b border-line py-3.5 md:grid-cols-[13rem_1fr]">
               <dt className="font-sans font-semibold text-ink">{g.group}</dt>
-              <dd className="text-[0.98rem]">
-                {g.items.join(", ")}
-                <span className="block text-sm text-muted">In: {g.evidence}</span>
+              <dd>
+                <ul className="flex flex-wrap gap-1.5" aria-label={g.group}>
+                  {g.primary?.map((t) => (
+                    <li key={t} className="rounded-[3px] border border-accent bg-accent-soft px-2 py-0.5 text-[0.92rem] font-semibold text-ink">
+                      {t}
+                      <span className="sr-only"> (daily)</span>
+                    </li>
+                  ))}
+                  {g.items.map((t) => (
+                    <li key={t} className="rounded-[3px] border border-line bg-raised px-2 py-0.5 text-[0.92rem] text-body">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-1.5 text-sm text-muted">Used in: {g.evidence}</p>
               </dd>
             </div>
           ))}
@@ -220,7 +243,7 @@ export default function Home() {
       <section className="shell mt-16" aria-labelledby="contact">
         <div className="border-t border-ink pt-8 md:grid md:grid-cols-12 md:gap-12">
           <h2 id="contact" className="text-[clamp(1.9rem,1.4rem+2vw,2.9rem)] leading-[1.1] md:col-span-7">
-            Hiring for a backend or full-stack role? I&rsquo;d like to hear about it.
+            Hiring for a full-stack or backend role? I&rsquo;d like to hear about it.
           </h2>
           <div className="mt-6 md:col-span-5 md:mt-1">
             <p>{profile.opportunityNote}</p>
