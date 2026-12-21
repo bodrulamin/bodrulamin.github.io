@@ -82,13 +82,14 @@ export const resume = {
 
   skills: [
     { group: "Languages", items: "Java, SQL, TypeScript, JavaScript" },
-    { group: "Backend", items: "Spring Boot, Spring MVC, Spring Data, Spring Security, JPA, Hibernate, Quarkus, REST, JWT" },
+    { group: "Backend", items: "Spring Boot, Spring Security, JPA, Hibernate, Quarkus, REST APIs" },
     { group: "Architecture", items: "Microservices, RabbitMQ, Kafka" },
     { group: "Databases", items: "Oracle, PostgreSQL, MySQL" },
-    { group: "Frontend", items: "Angular, React, Next.js, HTML5, CSS3, PrimeNG, Flutter" },
-    { group: "Testing", items: "JUnit 5, Mockito, Postman, manual testing" },
-    { group: "DevOps and cloud", items: "Docker, CI/CD, Git, Linux, AWS (EC2, S3, RDS, Lambda, IAM)" },
-    { group: "AI tools", items: "Claude Code, Codex, reviewing AI-generated code" },
+    { group: "Frontend", items: "Angular, React, Next.js, Flutter" },
+    { group: "Testing", items: "JUnit 5, Mockito" },
+    { group: "DevOps and cloud", items: "Docker, CI/CD, AWS (EC2, S3, RDS, Lambda, IAM)" },
+    { group: "AI tools", items: "Claude Code, Codex" },
+    { group: "Practices", items: "Requirement analysis, technical documentation, code review" },
   ],
 
   training: {
