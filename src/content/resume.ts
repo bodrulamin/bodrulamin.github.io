@@ -82,12 +82,13 @@ export const resume = {
 
   skills: [
     { group: "Languages", items: "Java, SQL, TypeScript, JavaScript" },
-    { group: "Backend", items: "Spring Boot, Spring MVC, Spring Data, JPA, Hibernate, Quarkus, REST APIs" },
-    { group: "Architecture", items: "Microservices, Clean Architecture, enterprise application design" },
-    { group: "Security", items: "Spring Security, JWT, role-based access control" },
+    { group: "Backend", items: "Spring Boot, Spring MVC, Spring Data, Spring Security, JPA, Hibernate, Quarkus, REST, JWT" },
+    { group: "Architecture", items: "Microservices, RabbitMQ, Kafka" },
     { group: "Databases", items: "Oracle, PostgreSQL, MySQL" },
-    { group: "Frontend", items: "Angular, AngularJS, PrimeNG, Flutter" },
-    { group: "DevOps and cloud", items: "Docker, CI/CD, Git, Linux, AWS (EC2, S3)" },
+    { group: "Frontend", items: "Angular, React, Next.js, HTML5, CSS3, PrimeNG, Flutter" },
+    { group: "Testing", items: "JUnit 5, Mockito, Postman, manual testing" },
+    { group: "DevOps and cloud", items: "Docker, CI/CD, Git, Linux, AWS (EC2, S3, RDS, Lambda, IAM)" },
+    { group: "AI tools", items: "Claude Code, Codex, reviewing AI-generated code" },
   ],
 
   training: {
@@ -95,7 +96,7 @@ export const resume = {
     href: "https://www.isdb-bisew.org",
     course: "Enterprise Systems Analysis & Design (JEE)",
     hours: "940 hours",
-    text: "Fully funded, competitive programme: Spring Boot, Spring Security, Spring Data, Hibernate, UML, microservices design, Oracle and Angular.",
+    text: "Fully funded: Spring, Hibernate, UML, microservices.",
   },
 
   education: { name: "Islamic University, Kushtia", degree: "BSc and MSc" },
